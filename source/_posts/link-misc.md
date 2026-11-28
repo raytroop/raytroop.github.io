@@ -43,24 +43,6 @@ Both Unipolar and Bipolar NRZ signal lacks embedded clock information, which pos
 
 
 
-## Baseline Wander
-
-> David A. Johns, ECE1392H - Integrated Circuits for Digital Communications - Fall 2001 [[Equalization](https://www.eecg.utoronto.ca/~johns/ece1392/slides/equalization.pdf)]
-
-![image-20260228231334894](link-misc/image-20260228231334894.png)
-
-![image-20260228231511629](link-misc/image-20260228231511629.png)
-
----
-
-> Pete Anslow, Ciena. Baseline wander with FEC [[https://www.ieee802.org/3/bs/public/17_05/anslow_3bs_03_0517.pdf](https://www.ieee802.org/3/bs/public/17_05/anslow_3bs_03_0517.pdf)]
->
-> Vladimir Dmitriev-Zdorov. Baseline Wander, its Time Domain and Statistical Analysis [[https://ibis.org/summits/feb19/dmitriev-zdorov.pdf](https://ibis.org/summits/feb19/dmitriev-zdorov.pdf)]
->
-> Pavel Zivny, Tektronix. Baseline Wander: Systematic Approach to Rapid Simulation and Measurement  [[pdf](https://swb.skku.edu/emc/infromation.do?mode=download&articleNo=21945&attachNo=19834)]
->
-> Update on Performance Studies of 100 Gigabit Ethernet Enabled by Advanced Modulation Formats [[https://www.ieee802.org/3/bm/public/sep12/wei_01_0912_optx.pdf](https://www.ieee802.org/3/bm/public/sep12/wei_01_0912_optx.pdf)]
-
 
 
 

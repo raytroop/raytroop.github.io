@@ -149,6 +149,74 @@ Extensive work on DFEs has produced a multitude of architectures, which can be b
 
 
 
+
+
+## Baseline Wander Compensation (BLWC)
+
+> David A. Johns, ECE1392H - Integrated Circuits for Digital Communications - Fall 2001 [[Equalization](https://www.eecg.utoronto.ca/~johns/ece1392/slides/equalization.pdf)]
+>
+> Pete Anslow, Ciena. Baseline wander with FEC [[https://www.ieee802.org/3/bs/public/17_05/anslow_3bs_03_0517.pdf](https://www.ieee802.org/3/bs/public/17_05/anslow_3bs_03_0517.pdf)]
+>
+> Vladimir Dmitriev-Zdorov. Baseline Wander, its Time Domain and Statistical Analysis [[https://ibis.org/summits/feb19/dmitriev-zdorov.pdf](https://ibis.org/summits/feb19/dmitriev-zdorov.pdf)]
+>
+> Pavel Zivny, Tektronix. DesignCon 2019. Baseline Wander: Systematic Approach to Rapid Simulation and Measurement  [[pdf](https://swb.skku.edu/emc/infromation.do?mode=download&articleNo=21945&attachNo=19834)]
+>
+> Update on Performance Studies of 100 Gigabit Ethernet Enabled by Advanced Modulation Formats [[https://www.ieee802.org/3/bm/public/sep12/wei_01_0912_optx.pdf](https://www.ieee802.org/3/bm/public/sep12/wei_01_0912_optx.pdf)]
+>
+> N. Na, D. M. Dreps and J. A. Hejase, "DC wander effect of DC blocking capacitors on PCIe Gen3 signal integrity," *2013 IEEE 63rd Electronic Components and Technology Conference*, Las Vegas, NV, USA, 2013, pp. 2063-2068 [[https://sci-hub.ru/10.1109/ECTC.2013.6575863](https://sci-hub.ru/10.1109/ECTC.2013.6575863)]
+>
+> SERDES design in advanced CMOS technologies [[https://indico.dfa.unipd.it/event/749/contributions/833/attachments/1068/2139/DDays_D1_L2_Cervelli.pdf](https://indico.dfa.unipd.it/event/749/contributions/833/attachments/1068/2139/DDays_D1_L2_Cervelli.pdf)]
+>
+> A. Sheikholeslami, "AC Coupling and Baseline Wander [Circuit Intuitions]," in IEEE Solid-State Circuits Magazine, vol. 13, no. 3, pp. 13-16, Summer 2021 [[https://sci-hub.ru/10.1109/MSSC.2021.3088964](https://sci-hub.ru/10.1109/MSSC.2021.3088964)]
+>
+> U. Singh et al., "8.6 A 280mW 112Gb/s PAM-4/NRZ Transceiver for Low-Power IOs in 5nm FinFET Technology," 2026 IEEE International Solid-State Circuits Conference (ISSCC), San Francisco, CA, USA, 2026, pp. 144-146, doi: 10.1109/ISSCC49663.2026.11409174.
+>
+> —, "A 280-mW, 112-Gb/s PAM-4/NRZ Transceiver for Low-Power IOs in 5-nm FinFET Technology," in IEEE Journal of Solid-State Circuits, doi: 10.1109/JSSC.2026.3743919
+
+<span style="color:white; background-color:black">**why on-die AC coupling**</span>
+
+![image-20261128231855315](rx/image-20261128231855315.png)
+
+
+
+![image-20260228231334894](rx/image-20260228231334894.png)
+
+![image-20260228231511629](rx/image-20260228231511629.png)
+
+
+
+
+
+---
+
+> M. Pisati *et al*., "6.3 A Sub-250mW 1-to-56Gb/s Continuous-Range PAM-4 42.5dB IL ADC/DAC-Based Transceiver in 7nm FinFET," *2019 IEEE International Solid-State Circuits Conference - (ISSCC)*, San Francisco, CA, USA, 2019, pp. 116-118 [[https://sci-hub.ru/10.1109/ISSCC.2019.8662428](https://sci-hub.ru/10.1109/ISSCC.2019.8662428)]
+>
+> —, "A 243-mW 1.25–56-Gb/s Continuous Range PAM-4 42.5-dB IL ADC/DAC-Based Transceiver in 7-nm FinFET," in *IEEE Journal of Solid-State Circuits*, vol. 55, no. 1, pp. 6-18, Jan. 2020 [[https://sci-hub.ru/10.1109/JSSC.2019.2936307](https://sci-hub.ru/10.1109/JSSC.2019.2936307)]
+>
+> N. Ghittori, C. Nani, and G. Cesura, "Baseline wander compensation in SerDes transceivers," U.S. Patent 10 554 449 B1, Feb. 4, 2020. [[https://patents.google.com/patent/US10554449B1/en](https://patents.google.com/patent/US10554449B1/en)]
+>
+> S. P. Kotagiri and A. V. Malipatil, “Adaptation of gain of baseline wander signal,” U.S. Patent 9 306 775, Apr. 5, 2016. [[https://patents.google.com/patent/US9306775B1/en](https://patents.google.com/patent/US9306775B1/en)]
+
+<span style="color:white; background-color:black">**compenstaion in analog domain**</span>
+
+![image-20261128223418886](rx/image-20261128223418886.png)
+
+![image-20261128224338211](rx/image-20261128224338211.png)
+
+![image-20261128224353198](rx/image-20261128224353198.png)
+
+
+
+---
+
+> C. Liu, Y. Chen, Y. Guo and J. Wu, "A Fully Digital Baseline Wander Compensation Method in ADC-Based High-Speed Serdes Receiver," *2025 IEEE 68th International Midwest Symposium on Circuits and Systems (MWSCAS)*, Lansing/E. Lansing, MI, USA, 2025, pp. 961-965 [[https://sci-net.xyz/10.1109/MWSCAS53549.2025.11244440](https://sci-net.xyz/10.1109/MWSCAS53549.2025.11244440)]
+
+<span style="color:white; background-color:black">**compenstaion in digtal domain**</span>
+
+
+
+
+
 ## reference
 
 T. Chan Carusone, T. O. Dickson, S. Palermo, S. Shekhar and M. Mansuri, "Modern Wireline Transceivers," in *IEEE Journal of Solid-State Circuits*, vol. 61, no. 2, pp. 395-422, Feb. 2026 [[https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=11311714](https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=11311714)]

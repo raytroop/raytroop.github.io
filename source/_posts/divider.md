@@ -7,6 +7,8 @@ categories:
 mathjax: true
 ---
 
+<span style="background-color:yellow">**Divider should operate correctly up to the maximum output clock frequency of interest plus some margin**</span>
+
 
 
 ## Asynchronous vs Synchronous Divider
@@ -47,11 +49,25 @@ mathjax: true
 
 ## Dual-Modulus Dividers
 
+**MC**: **m**odulus **c**ontrol
+
 <span style="color:blue">***divide-by-2/3***</span>
 
 ![image-20260815211327476](divider/image-20260815211327476.png)
 
 ![image-20261101174453523](divider/image-20261101174453523.png)
+
+
+
+<span style="color:blue">***divide-by-3/4***</span>
+
+![image-20261128193540620](divider/image-20261128193540620.png)
+
+
+
+
+
+
 
 <span style="color:blue">***divide-by-3 w/ 50% duty cycle***</span>
 
@@ -98,10 +114,6 @@ Use one mode bit $M$: **$M=0$ selects divide-by-4; $M=1$ selects divide-by-5**
 
 ## Multi-Modulus Dividers (MMD)
 
-> B. Razavi, "The Design of a Millimeter-Wave Frequency Divider [The Analog Mind]," in *IEEE Solid-State Circuits Magazine*, vol. 14, no. 4, pp. 6-16, Fall 2022 [[https://www.seas.ucla.edu/brweb/papers/Journals/BR_SSCM_Fall_2022.pdf](https://www.seas.ucla.edu/brweb/papers/Journals/BR_SSCM_Fall_2022.pdf)]
->
-> —, "The Design of a Millimeter-Wave Frequency Synthesizer [The Analog Mind]," in *IEEE Solid-State Circuits Magazine*, vol. 15, no. 2, pp. 6-13, Spring 2023 [[https://www.seas.ucla.edu/brweb/papers/Journals/BR_SSCM_2_2023.pdf](https://www.seas.ucla.edu/brweb/papers/Journals/BR_SSCM_2_2023.pdf)]
-
 ***wide-range programmable divider using a <span style="color:blue">cascade of divide-by-2/3s</span>***
 
 ![image-20260815214721784](divider/image-20260815214721784.png)
@@ -118,7 +130,51 @@ Use one mode bit $M$: **$M=0$ selects divide-by-4; $M=1$ selects divide-by-5**
 
 
 
-## divide-by-1.5
+## divide by 2/3
+
+![image-20261128164022042](divider/image-20261128164022042.png)
+
+![div-3.drawio](divider/div-3.drawio.svg)
+
+reset is not needed thanks to $Q_1\overline{Q_2}=00$ not in state transition
+
+![image-20261128192754489](divider/image-20261128192754489.png)
+
+
+
+<span style="color:blue"> ***Divide-by-5***</span>
+
+![image-20261128201125282](divider/image-20261128201125282.png)
+
+![div-5.drawio](divider/div-5.drawio.svg)
+
+<span style="background-color:yellow">All eight cases reach the **same five-state cycle pattern**</span>
+
+![div5-all-initial-states.drawio](divider/div5-all-initial-states.drawio.svg)
+
+
+
+---
+
+
+
+![image-20261128202920541](divider/image-20261128202920541.png)
+
+![fig15-33-divide-by-five.drawio](divider/fig15-33-divide-by-five.drawio.svg)
+
+Using the figure’s bit order $(Q_1,\overline{Q_2},\overline{Q_3})$, the repeating cycle is
+
+$$
+011 \rightarrow 101 \rightarrow 010 \rightarrow 110 \rightarrow 100 \rightarrow 011
+$$
+
+The three states outside the cycle enter it on the first CK rising edge: `000 → 011`, `001 → 010`, and `111 → 101`
+
+
+
+
+
+## divide by 1.5
 
 > US9065449B2 High-speed divide-by-1.5 circuit with 50 percent duty cycle [[https://patents.google.com/patent/US9065449B2](https://patents.google.com/patent/US9065449B2)]
 >
@@ -272,5 +328,55 @@ $$
 
 
 
+
+
+## Synchronous Counter using DFF
+
+> Ring-Counter,Johnson-Counter [[https://igulms.iqdigit.com/storage/15810/Ring-Counter,Johnson-Counter.pdf](https://igulms.iqdigit.com/storage/15810/Ring-Counter,Johnson-Counter.pdf)]
+
+<span style="color:white; background-color:black">**counter as FSM**</span>
+
+![image-20261101171306105](divider/image-20261101171306105.png)
+
+![image-20261101171839832](divider/image-20261101171839832.png)
+
+![image-20261101173106754](divider/image-20261101173106754.png)
+
+
+
+<span style="color:white; background-color:black">**ring counter**</span>, a.k.a. <span style="color:white; background-color:black">**one-hot counter**</span>
+
+connects the output of the **last shift register** to the first shift register input and circulates a single one (or zero) bit around the ring
+
+![4-bit ring counter using four D-type flip flops. Synchronous clock and reset line shown.](divider/500px-Overbeck_Counter_4bit.svg.pngutm_source=en.wikipedia.png)
+
+<span style="background-color:yellow">If $N$ flip-flop are there, then it counts $\color{red}N$ states</span>
+
+
+
+<span style="color:white; background-color:black">**Johnson counter**</span>, a.k.a. <span style="color:white; background-color:black">**twisted ring counter**</span>
+
+connects the **last shift register's complemented output** to the input of the first register and circulates a stream of ones followed by zeros around the ring
+
+![4-bit Johnson counter using four D-type flip flops. Synchronous clock and reset line shown.](divider/500px-Johnson_Counter_4bit.svg.pngutm_source=en.wikipedia.png)
+
+<span style="background-color:yellow">If $N$ flip-flop are there, then it counts $\color{red}2N$ states</span>
+
+
+
+![blog_asset_1784665144352_vx05no](divider/blog_asset_1784665144352_vx05no.jpg)
+
+
+<span style="color:blue">counter can be used as clock divider</span>
+
+![johnsoncounter-div](divider/johnsoncounter-div.svg)
+
+
+
+
+
 ## reference
 
+B. Razavi, "The Design of a Millimeter-Wave Frequency Divider [The Analog Mind]," in *IEEE Solid-State Circuits Magazine*, vol. 14, no. 4, pp. 6-16, Fall 2022 [[https://www.seas.ucla.edu/brweb/papers/Journals/BR_SSCM_Fall_2022.pdf](https://www.seas.ucla.edu/brweb/papers/Journals/BR_SSCM_Fall_2022.pdf)]
+
+—, "The Design of a Millimeter-Wave Frequency Synthesizer [The Analog Mind]," in *IEEE Solid-State Circuits Magazine*, vol. 15, no. 2, pp. 6-13, Spring 2023 [[https://www.seas.ucla.edu/brweb/papers/Journals/BR_SSCM_2_2023.pdf](https://www.seas.ucla.edu/brweb/papers/Journals/BR_SSCM_2_2023.pdf)]

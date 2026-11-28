@@ -221,47 +221,6 @@ endmodule
 
 
 
-## Synchronous Counter with D Flip-Flops
-
-> Ring-Counter,Johnson-Counter [[https://igulms.iqdigit.com/storage/15810/Ring-Counter,Johnson-Counter.pdf](https://igulms.iqdigit.com/storage/15810/Ring-Counter,Johnson-Counter.pdf)]
-
-<span style="color:white; background-color:black">**counter as FSM**</span>
-
-![image-20261101171306105](dsp2asic/image-20261101171306105.png)
-
-![image-20261101171839832](dsp2asic/image-20261101171839832.png)
-
-![image-20261101173106754](dsp2asic/image-20261101173106754.png)
-
-
-
-<span style="color:white; background-color:black">**ring counter**</span>, a.k.a. <span style="color:white; background-color:black">**one-hot counter**</span>
-
-connects the output of the **last shift register** to the first shift register input and circulates a single one (or zero) bit around the ring
-
-![4-bit ring counter using four D-type flip flops. Synchronous clock and reset line shown.](dsp2asic/500px-Overbeck_Counter_4bit.svg.pngutm_source=en.wikipedia.png)
-
-<span style="background-color:yellow">If $N$ flip-flop are there, then it counts $\color{red}N$ states</span>
-
-
-
-<span style="color:white; background-color:black">**Johnson counter**</span>, a.k.a. <span style="color:white; background-color:black">**twisted ring counter**</span>
-
-connects the **last shift register's complemented output** to the input of the first register and circulates a stream of ones followed by zeros around the ring
-
-![4-bit Johnson counter using four D-type flip flops. Synchronous clock and reset line shown.](dsp2asic/500px-Johnson_Counter_4bit.svg.pngutm_source=en.wikipedia.png)
-
-<span style="background-color:yellow">If $N$ flip-flop are there, then it counts $\color{red}2N$ states</span>
-
-
-
-![blog_asset_1784665144352_vx05no](dsp2asic/blog_asset_1784665144352_vx05no.jpg)
-
-
-<span style="color:blue">counter can be used as clock divider</span>
-
-![johnsoncounter-div](dsp2asic/johnsoncounter-div.svg)
-
 
 
 ## MASH 1-1-1 in DSP

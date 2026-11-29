@@ -57,6 +57,8 @@ mathjax: true
 
 ![image-20261101174453523](divider/image-20261101174453523.png)
 
+![image-20261129174320472](divider/image-20261129174320472.png)
+
 
 
 <span style="color:blue">***divide-by-3/4***</span>
@@ -112,21 +114,59 @@ Use one mode bit $M$: **$M=0$ selects divide-by-4; $M=1$ selects divide-by-5**
 
 
 
-## Multi-Modulus Dividers (MMD)
+## Vaucher's modular MMD
 
-***wide-range programmable divider using a <span style="color:blue">cascade of divide-by-2/3s</span>***
+> C. S. Vaucher, I. Ferencic, M. Locher, S. Sedvallson, U. Voegeli and Z. Wang, "A family of low-power truly modular programmable dividers in standard 0.35-/spl mu/m CMOS technology," in *IEEE Journal of Solid-State Circuits*, vol. 35, no. 7, pp. 1039-1045, July 2000 [[https://sci-hub.ru/10.1109/4.848214](https://sci-hub.ru/10.1109/4.848214)]
+>
+> —, *Architectures for RF Frequency Synthesizers*. New York, NY, USA: Springer, 2002.
 
-![image-20260815214721784](divider/image-20260815214721784.png)
+Popular MMD topologies include the **pulse-swallow counter** and **Vaucher’s structure**. Used for our millimeter-wave design, the latter also lends itself to loop scaling much more easily. This is due to its **modular form**
 
-<span style="background-color:yellow">***extra one cycle delay*** vs ***reducing accumulated noise*** from the last retiming DFF</span>
+The Vaucher divider is a modular topology incorporating a **cascade of ÷2/3 stages** and providing a
+programmable divide ratio
 
-![image-20260815221958790](divider/image-20260815221958790.png)
+![image-20261129205915382](divider/image-20261129205915382.png)
+
+$\div 2/3$ cell
+
+| B    | MC   | div ratio |
+| ---- | ---- | --------- |
+| 0    | 0    | 2         |
+| 0    | 1    | 2         |
+| 1    | 0    | 2         |
+| 1    | 1    | 3         |
+
+
+
+![image-20261130000630190](divider/image-20261130000630190.png)
+
+**“With extended division range” means the same MMD can produce smaller divide ratios by shortening the effective chain of 2/3 cells.** For example, a basic five-cell chain covers **÷32 to ÷63**. If the extension lets cell 3, 4, or 5 serve as the last effective cell, the same hardware covers **every integer from ÷8 to ÷63**
+
+
+
+---
+
+![vaucher-mmd](divider/vaucher-mmd.svg)
 
 
 
 ---
 
 ![image-20261101175602291](divider/image-20261101175602291.png)
+
+
+
+---
+
+> Q. J. Gu and Z. Gao, "A CMOS High Speed Multi-Modulus Divider With Retiming for Jitter Suppression," in *IEEE Microwave and Wireless Components Letters*, vol. 23, no. 10, pp. 554-556, Oct. 2013, doi: 10.1109/LMWC.2013.2248080 [[https://www.ece.ucdavis.edu/hsics/wp-content/uploads/sites/4/2015/04/2013_A-CMOS-High-Speed-Multi-Modulus-Divider-With-Retiming-for-Jitter-Suppression.pdf](https://www.ece.ucdavis.edu/hsics/wp-content/uploads/sites/4/2015/04/2013_A-CMOS-High-Speed-Multi-Modulus-Divider-With-Retiming-for-Jitter-Suppression.pdf)]
+
+<span style="color:white; background-color:black"**Multi-Modulus Divider With Retiming**</span>
+
+![image-20260815214721784](divider/image-20260815214721784.png)
+
+<span style="background-color:yellow">***extra one cycle delay*** vs ***reducing accumulated noise*** from the last retiming DFF</span>
+
+![image-20260815221958790](divider/image-20260815221958790.png)
 
 
 

@@ -219,7 +219,7 @@ For a single-bit quantizer ($m=1$), the guard bit is the adder carry-out.
 
 ![image-20260307120745402](ddsm/image-20260307120745402.png)
 
-
+![image-20261129211247787](ddsm/image-20261129211247787.png)
 
 
 

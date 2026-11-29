@@ -291,6 +291,24 @@ A **sampled pxf** analysis can be used to simulate the *deterministic jitter* of
 
 
 
+## CML-to-CMOS
+
+![image-20261129211605244](clock-dist/image-20261129211605244.png)
+
+
+
+## CML Clock Buffer
+
+![image-20261129212654252](clock-dist/image-20261129212654252.png)
+
+![image-20261129212742480](clock-dist/image-20261129212742480.png)
+
+![image-20261129212942362](clock-dist/image-20261129212942362.png)
+
+
+
+
+
 ## reference
 
 Nicola Da Dalt, Intel. ISSCC 2017 Forum: High-Performance Clock Generation and Distribution in Very-High-Speed Wireline Transceivers

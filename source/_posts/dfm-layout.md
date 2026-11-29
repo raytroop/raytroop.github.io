@@ -418,6 +418,12 @@ PWSTRAP = {PP & OD} not NW
 
 ## Antenna Effect
 
+> pulsic.com, Analog layout – Stop the antenna effect from destroying your circuit [[link](https://pulsic.com/analog-layout-stop-the-antenna-effect-from-destroying-your-circuit/)]
+>
+> Prof. Adam Teman, Digital VLSI Design. 2. The Manufacturing Process [[https://enicslabs.com/academic-courses/digital-integrated-circuits-english/](https://enicslabs.com/academic-courses/digital-integrated-circuits-english/)]
+>
+> Zongjian Chen, Processing and Reliability Issues That Impact Design Practice. [[https://web.stanford.edu/class/archive/ee/ee371/ee371.1066/lectures/Old/lect_15_2up.pdf](https://web.stanford.edu/class/archive/ee/ee371/ee371.1066/lectures/Old/lect_15_2up.pdf)]
+
 The **antenna effect** is a common name for the effects of *charge accumulation* in *isolated nodes* of an integrated circuit ***during its processing***
 
 > This effect is also sometimes called "*Plasma Induced Damage"*, *"Process Induced Damage" (PID)* or *"charging effect"*
@@ -427,6 +433,14 @@ The **antenna effect** is a common name for the effects of *charge accumulation*
 ![ ](dfm-layout/pastedimage1708001758231v2.png)
 
 > This **accumulation of charge** is usually, and *misleadingly*, called the **antenna effect**.
+
+
+
+
+
+![image-20261129160723534](dfm-layout/image-20261129160723534.png)
+
+![image-20261129160738056](dfm-layout/image-20261129160738056.png)
 
 
 
@@ -469,14 +483,6 @@ Diode helps dissipate charges accumulated on metal. Diode should be placed as ne
 ![image-20250719083520735](dfm-layout/image-20250719083520735.png)
 
 
-
----
-
-> pulsic.com, Analog layout – Stop the antenna effect from destroying your circuit [[link](https://pulsic.com/analog-layout-stop-the-antenna-effect-from-destroying-your-circuit/)]
->
-> Prof. Adam Teman, Digital VLSI Design. Lecture-10-The-Manufacturing-Process [[pdf](https://www.eng.biu.ac.il/temanad/files/2017/02/Lecture-10-The-Manufacturing-Process.pdf)]
->
-> Zongjian Chen, Processing and Reliability Issues That Impact Design Practice. [[https://web.stanford.edu/class/archive/ee/ee371/ee371.1066/lectures/Old/lect_15_2up.pdf](https://web.stanford.edu/class/archive/ee/ee371/ee371.1066/lectures/Old/lect_15_2up.pdf)]
 
 
 
@@ -1269,6 +1275,8 @@ Noman Hai, How to Think About FinFET Layout (Conceptual Walkthrough) [[https://y
 ---
 
 Mikael Sahrling, Layout Techniques for Integrated Circuit Designers 1st Edition , Artech House 2022
+
+A. M. Sodagar, *Fundamentals of Integrated Circuit Layout Design*. Hoboken, NJ, USA: Wiley-IEEE Press, 2026.
 
 LAYOUT, [EE6350 VLSI Design Lab](http://www.ee.columbia.edu/~kinget/EE6350_S16/)  SMART TEMPERATURE SENSOR  URL: [https://www.ee.columbia.edu/~kinget/EE6350_S16/06_TEMPSENS_Sukanya_Vani/layout.html](https://www.ee.columbia.edu/~kinget/EE6350_S16/06_TEMPSENS_Sukanya_Vani/layout.html)
 

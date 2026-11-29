@@ -104,7 +104,7 @@ Use one mode bit $M$: **$M=0$ selects divide-by-4; $M=1$ selects divide-by-5**
 
 ![image-20260815213540694](divider/image-20260815213540694.png)
 
-
+![image-20261129102730099](divider/image-20261129102730099.png)
 
 <span style="color:blue"> ***Divide-by-15/16***</span>
 
@@ -330,9 +330,13 @@ $$
 
 
 
-## Synchronous Counter using DFF
+## modulo-$M$ Counter
 
 > Ring-Counter,Johnson-Counter [[https://igulms.iqdigit.com/storage/15810/Ring-Counter,Johnson-Counter.pdf](https://igulms.iqdigit.com/storage/15810/Ring-Counter,Johnson-Counter.pdf)]
+
+![image-20261129110057147](divider/image-20261129110057147.png)
+
+
 
 <span style="color:white; background-color:black">**counter as FSM**</span>
 
@@ -344,7 +348,7 @@ $$
 
 
 
-<span style="color:white; background-color:black">**ring counter**</span>, a.k.a. <span style="color:white; background-color:black">**one-hot counter**</span>
+<span style="color:white; background-color:black">**straightring   counter**</span>, a.k.a. <span style="color:white; background-color:black">**one-hot counter**</span>
 
 connects the output of the **last shift register** to the first shift register input and circulates a single one (or zero) bit around the ring
 
@@ -373,6 +377,20 @@ connects the **last shift register's complemented output** to the input of the f
 
 
 
+---
+
+![image-20261129110818017](divider/image-20261129110818017.png)
+
+![image-20261129110936991](divider/image-20261129110936991.png)
+
+
+
+---
+
+![image-20261129113425773](divider/image-20261129113425773.png)
+
+
+
 
 
 ## reference
@@ -380,3 +398,11 @@ connects the **last shift register's complemented output** to the input of the f
 B. Razavi, "The Design of a Millimeter-Wave Frequency Divider [The Analog Mind]," in *IEEE Solid-State Circuits Magazine*, vol. 14, no. 4, pp. 6-16, Fall 2022 [[https://www.seas.ucla.edu/brweb/papers/Journals/BR_SSCM_Fall_2022.pdf](https://www.seas.ucla.edu/brweb/papers/Journals/BR_SSCM_Fall_2022.pdf)]
 
 —, "The Design of a Millimeter-Wave Frequency Synthesizer [The Analog Mind]," in *IEEE Solid-State Circuits Magazine*, vol. 15, no. 2, pp. 6-13, Spring 2023 [[https://www.seas.ucla.edu/brweb/papers/Journals/BR_SSCM_2_2023.pdf](https://www.seas.ucla.edu/brweb/papers/Journals/BR_SSCM_2_2023.pdf)]
+
+---
+
+Lacaita, Andrea Leonardo, Salvatore Levantino, and Carlo Samori. *Integrated frequency synthesizers for wireless systems*. Cambridge University Press, 2007
+
+Darabi H. Radio Frequency Integrated Circuits and Systems. 2nd ed. Cambridge University Press; 2020.
+
+Razavi, Behzad. Design of CMOS Phase-Locked Loops: From Circuit Level to Architecture Level. Cambridge University Press; 2020.

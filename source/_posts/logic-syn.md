@@ -4,6 +4,7 @@ date: 2023-04-05 22:14:09
 tags:
 categories:
 - digital
+mathjax: true
 ---
 
 

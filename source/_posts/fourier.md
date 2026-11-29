@@ -983,7 +983,7 @@ $$
 
 > Balu Santhanam. ECE-539: Digital Signal Processing: Zero padding and Resolution [[http://ece-research.unm.edu/bsanthan/ece539/zero_pad.pdf](http://ece-research.unm.edu/bsanthan/ece539/zero_pad.pdf)]
 >
-> David Castro PiñolDavid Castro Piñol. 𝗭𝗲𝗿𝗼 𝗣𝗮𝗱𝗱𝗶𝗻𝗴 𝗗𝗼𝗲𝘀𝗻’𝘁 𝗜𝗺𝗽𝗿𝗼𝘃𝗲 𝗦𝗽𝗲𝗰𝘁𝗿𝗮𝗹 𝗥𝗲𝘀𝗼𝗹𝘂𝘁𝗶𝗼𝗻 [[link](https://www.linkedin.com/posts/signal-processing-castro-pinyol_signalprocessing-dsp-fft-activity-7416358321533861890-yakP?utm_source=share&utm_medium=member_desktop&rcm=ACoAAD-cuiIBDJ62eh9q3qTSSdslYXr-XMd8TGw)]
+> David Castro PiñolDavid Castro Piñol. **Zero Padding Doesn’t Improve Spectral Resolution** [[link](https://www.linkedin.com/posts/signal-processing-castro-pinyol_signalprocessing-dsp-fft-activity-7416358321533861890-yakP?utm_source=share&utm_medium=member_desktop&rcm=ACoAAD-cuiIBDJ62eh9q3qTSSdslYXr-XMd8TGw)]
 
 ***Zero padding improves frequency grid resolution, not spectral resolution***
 

@@ -144,10 +144,14 @@ $\div 2/3$ cell
 
 ---
 
+![image-20261101175602291](divider/image-20261101175602291.png)
+
+
 ![wide-range-mmd.drawio](divider/wide-range-mmd.drawio.svg)
 
 In this ÷13 example, **the third stage divides $F_{O2}$ by 3 on every output cycle**. Its modulus-control input is tied high, so $P_2=1$ selects ÷3 continuously
 
+$p$:  programming input
 
 
 ---
@@ -164,17 +168,12 @@ In this ÷13 example, **the third stage divides $F_{O2}$ by 3 on every output cy
 
 
 
----
-
-![image-20261101175602291](divider/image-20261101175602291.png)
-
-
 
 ---
 
 > Q. J. Gu and Z. Gao, "A CMOS High Speed Multi-Modulus Divider With Retiming for Jitter Suppression," in *IEEE Microwave and Wireless Components Letters*, vol. 23, no. 10, pp. 554-556, Oct. 2013, doi: 10.1109/LMWC.2013.2248080 [[https://www.ece.ucdavis.edu/hsics/wp-content/uploads/sites/4/2015/04/2013_A-CMOS-High-Speed-Multi-Modulus-Divider-With-Retiming-for-Jitter-Suppression.pdf](https://www.ece.ucdavis.edu/hsics/wp-content/uploads/sites/4/2015/04/2013_A-CMOS-High-Speed-Multi-Modulus-Divider-With-Retiming-for-Jitter-Suppression.pdf)]
 
-<span style="color:white; background-color:black"**Multi-Modulus Divider With Retiming**</span>
+<span style="color:white; background-color:black">**Multi-Modulus Divider With Retiming**</span>
 
 ![image-20260815214721784](divider/image-20260815214721784.png)
 

@@ -47,7 +47,9 @@ mathjax: true
 
 
 
-## Dual-Modulus Dividers
+## Dual-Modulus Dividers (Prescaler)
+
+> 【锁相环 PLL 第26讲 姹紫嫣红 Prescalers】 [[https://www.bilibili.com/video/BV1Dm411D7yo](https://www.bilibili.com/video/BV1Dm411D7yo)]
 
 **MC**: **m**odulus **c**ontrol
 
@@ -119,6 +121,8 @@ Use one mode bit $M$: **$M=0$ selects divide-by-4; $M=1$ selects divide-by-5**
 > C. S. Vaucher, I. Ferencic, M. Locher, S. Sedvallson, U. Voegeli and Z. Wang, "A family of low-power truly modular programmable dividers in standard 0.35-/spl mu/m CMOS technology," in *IEEE Journal of Solid-State Circuits*, vol. 35, no. 7, pp. 1039-1045, July 2000 [[https://sci-hub.ru/10.1109/4.848214](https://sci-hub.ru/10.1109/4.848214)]
 >
 > —, *Architectures for RF Frequency Synthesizers*. New York, NY, USA: Springer, 2002.
+>
+> 【锁相环 PLL 第27讲 瓜熟蒂落 Wide Range Modulus】[[https://www.bilibili.com/video/BV1P2421F7Vs/](https://www.bilibili.com/video/BV1P2421F7Vs/)]
 
 Popular MMD topologies include the **pulse-swallow counter** and **Vaucher’s structure**. Used for our millimeter-wave design, the latter also lends itself to loop scaling much more easily. This is due to its **modular form**
 
@@ -138,13 +142,23 @@ $\div 2/3$ cell
 
 
 
-![image-20261130000630190](divider/image-20261130000630190.png)
+---
 
-**“With extended division range” means the same MMD can produce smaller divide ratios by shortening the effective chain of 2/3 cells.** For example, a basic five-cell chain covers **÷32 to ÷63**. If the extension lets cell 3, 4, or 5 serve as the last effective cell, the same hardware covers **every integer from ÷8 to ÷63**
+![wide-range-mmd.drawio](divider/wide-range-mmd.drawio.svg)
+
+In this ÷13 example, **the third stage divides $F_{O2}$ by 3 on every output cycle**. Its modulus-control input is tied high, so $P_2=1$ selects ÷3 continuously
 
 
 
 ---
+
+<span style="color:white; background-color:black">**With extended division range**</span>
+
+**“With extended division range” means the same MMD can produce smaller divide ratios by shortening the effective chain of 2/3 cells.** For example, a basic five-cell chain covers **÷32 to ÷63**. If the extension lets cell 3, 4, or 5 serve as the last effective cell, the same hardware covers **every integer from ÷8 to ÷63**
+
+![image-20261130000630190](divider/image-20261130000630190.png)
+
+
 
 ![vaucher-mmd](divider/vaucher-mmd.svg)
 

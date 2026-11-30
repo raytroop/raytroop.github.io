@@ -792,7 +792,7 @@ $$
 
 ---
 
-<span style="color:white; background-color:black">**Limited VCO Tuning Range**</span>
+<span style="color:white; background-color:black">**JTOL due to Limited VCO Tuning Range**</span>
 
 ![image-20261122153624378](eq-cdr/image-20261122153624378.png)
 
@@ -804,7 +804,7 @@ $$
 
 
 
-## Slew-rate limited JTOL in BB-CDR
+## Slew-rate limited BB-CDR
 
 > C. Kromer, G. Sialm, C. Menolfi, M. Schmatz, F. Ellinger and H. Jackel, "18.1 A 25Gb/s CDR in 90nm CMOS for High-Density Interconnects," *2006 IEEE International Solid State Circuits Conference - Digest of Technical Papers*, San Francisco, CA, USA, 2006, pp. 1266-1275 [[https://sci-hub.ru/10.1109/ISSCC.2006.1696174](https://sci-hub.ru/10.1109/ISSCC.2006.1696174)]
 >

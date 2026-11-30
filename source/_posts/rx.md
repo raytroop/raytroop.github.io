@@ -172,11 +172,8 @@ Extensive work on DFEs has produced a multitude of architectures, which can be b
 > U. Singh et al., "8.6 A 280mW 112Gb/s PAM-4/NRZ Transceiver for Low-Power IOs in 5nm FinFET Technology," 2026 IEEE International Solid-State Circuits Conference (ISSCC), San Francisco, CA, USA, 2026, pp. 144-146, doi: 10.1109/ISSCC49663.2026.11409174.
 >
 > —, "A 280-mW, 112-Gb/s PAM-4/NRZ Transceiver for Low-Power IOs in 5-nm FinFET Technology," in IEEE Journal of Solid-State Circuits, doi: 10.1109/JSSC.2026.3743919
-
-<span style="color:white; background-color:black">**why on-die AC coupling**</span>
-
-![image-20261128231855315](rx/image-20261128231855315.png)
-
+>
+> Why DC Coupling or AC Coupling between TX & RX in Serial Interface? [[https://youtu.be/f87cSjKhyrc](https://youtu.be/f87cSjKhyrc)]
 
 
 ![image-20260228231334894](rx/image-20260228231334894.png)
@@ -185,6 +182,43 @@ Extensive work on DFEs has produced a multitude of architectures, which can be b
 
 
 
+
+<span style="color:white; background-color:black">**why on-die AC coupling**</span>
+
+![image-20261128231855315](rx/image-20261128231855315.png)
+
+
+
+The PCB-level AC-coupling capacitor is approximately $C_{\mathrm{AC,PCB}}=200~\mathrm{nF}$. Assuming equal TX and RX termination resistances of $R_{\mathrm{T,TX}}=R_{\mathrm{T,RX}}=50~\Omega$, the HPF corner frequency is given by
+
+$$
+f_{\mathrm{c,PCB}} =
+\frac{1}{2\pi C_{\mathrm{AC,PCB}}
+(R_{\mathrm{T,TX}}+R_{\mathrm{T,RX}})}.
+$$
+
+Substituting the component values,
+
+$$
+f_{\mathrm{c,PCB}} =
+\frac{1}{2\pi(200~\mathrm{nF})(50+50)~\Omega}
+\approx 7.96~\mathrm{kHz}.
+$$
+
+For the on-chip AC-coupling implementation, assuming an AC-coupling capacitance of $C_{\mathrm{AC,on-chip}}=10~\mathrm{pF}$ and a common-mode resistance of $R_{\mathrm{CM}}=400~\mathrm{k\Omega}$, the HPF corner frequency is expressed as
+
+$$
+f_{\mathrm{c,on-chip}} =
+\frac{1}{2\pi R_{\mathrm{CM}}C_{\mathrm{AC,on-chip}}}.
+$$
+
+Substituting the component values,
+
+$$
+f_{\mathrm{c,on-chip}} =
+\frac{1}{2\pi(400~\mathrm{k\Omega})(10~\mathrm{pF})}
+\approx 39.8~\mathrm{kHz}.
+$$
 
 
 ---

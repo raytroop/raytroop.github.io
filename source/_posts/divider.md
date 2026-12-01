@@ -272,6 +272,12 @@ For example, with **$p_2p_1p_0=010$ (÷10)**, all three $Q_4$ outputs pulse at $
 
 This is how each cell can **propagate the end-of-cycle pulse through $Q_4$** while its program bit independently controls whether $Q_3$ enables a local ÷3 interval.
 
+
+
+In Vaucher’s Fig. 4 $D_4=\mathrm{modin}\land Q_2$. **In steady state, $Q_2=0$ masks only part of the incoming $\mathrm{modin}$ pulse.** When $Q_2$ goes high, \(\mathrm{modin}\) is still high. Once Dlatch 4 opens, $Q_4=\mathrm{modout}$ goes high and passes the end-of-cycle pulse **one cell back toward $F_\text{in}$**.
+
+
+
 ![vaucher-div8-p000.drawio](divider/vaucher-div8-p000.drawio.svg)
 
 ![vaucher-div9-p001.drawio](divider/vaucher-div9-p001.drawio.svg)

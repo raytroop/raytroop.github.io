@@ -193,6 +193,8 @@ reset is not needed thanks to $Q_1\overline{Q_2}=00$ not in state transition
 
 ![image-20261128192754489](divider/image-20261128192754489.png)
 
+![div3-dot](divider/div3-dot.svg)
+
 
 
 <span style="color:blue"> ***Divide-by-5***</span>

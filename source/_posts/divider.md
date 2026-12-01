@@ -116,6 +116,68 @@ Use one mode bit $M$: **$M=0$ selects divide-by-4; $M=1$ selects divide-by-5**
 
 
 
+## divide by 2/3
+
+![image-20261128164022042](divider/image-20261128164022042.png)
+
+*Fig 1(a) timing diagram*
+
+![div-3.drawio](divider/div-3.drawio.svg)
+
+**reset is not avoided** due to $Q_1\overline{Q_2}=00$ not in state transition
+
+With the state written as $Q_1Q_2$, Fig. 1(a) is a two-bit Johnson counter that skips `01`.
+
+*Fig 1(b) timing diagram* $\text{MC}=1$
+
+![div3_MMD.drawio](divider/div3_MMD.drawio.svg)
+
+In Fig. 1(b) , $Q_1$ is $Q_2$ delayed by one clock; The second AND gate sets $Q_2$ high only when both $Q_2$ and its delayed copy are low
+
+| Circuit                    | State variables     | Repeating sequence  |
+| -------------------------- | ------------------- | ------------------- |
+| Fig. 1(a)                  | $Q_1Q_2$            | `00 → 10 → 11 → 00` |
+| Fig. 1(b), $\mathrm{MC}=1$ | $\overline{Q_1}Q_2$ | `00 → 10 → 11 → 00` |
+| Fig. 1(b), $\mathrm{MC}=1$ | $Q_1Q_2$            | `00 → 01 → 10 → 00` |
+
+![image-20261128192754489](divider/image-20261128192754489.png)
+
+![div3-dot](divider/div3-dot.svg)
+
+
+
+<span style="color:blue"> ***Divide-by-5***</span>
+
+![image-20261128201125282](divider/image-20261128201125282.png)
+
+![div-5.drawio](divider/div-5.drawio.svg)
+
+<span style="background-color:yellow">All eight cases reach the **same five-state cycle pattern**</span>
+
+![div5-all-initial-states.drawio](divider/div5-all-initial-states.drawio.svg)
+
+
+
+---
+
+
+
+![image-20261128202920541](divider/image-20261128202920541.png)
+
+![fig15-33-divide-by-five.drawio](divider/fig15-33-divide-by-five.drawio.svg)
+
+Using the figure’s bit order $(Q_1,\overline{Q_2},\overline{Q_3})$, the repeating cycle is
+
+$$
+011 \rightarrow 101 \rightarrow 010 \rightarrow 110 \rightarrow 100 \rightarrow 011
+$$
+
+The three states outside the cycle enter it on the first CK rising edge: `000 → 011`, `001 → 010`, and `111 → 101`
+
+
+
+
+
 ## Vaucher's modular MMD
 
 > C. S. Vaucher, I. Ferencic, M. Locher, S. Sedvallson, U. Voegeli and Z. Wang, "A family of low-power truly modular programmable dividers in standard 0.35-/spl mu/m CMOS technology," in *IEEE Journal of Solid-State Circuits*, vol. 35, no. 7, pp. 1039-1045, July 2000 [[https://sci-hub.ru/10.1109/4.848214](https://sci-hub.ru/10.1109/4.848214)]
@@ -227,66 +289,6 @@ This is how each cell can **propagate the end-of-cycle pulse through $Q_4$** whi
 <span style="color:blue">use OR to combine narrow pulse to wide pulse to correct duty cycle</span>
 
 
-
-
-
-## divide by 2/3
-
-![image-20261128164022042](divider/image-20261128164022042.png)
-
-*Fig 1(a) timing diagram*
-
-![div-3.drawio](divider/div-3.drawio.svg)
-
-**reset is not avoided** due to $Q_1\overline{Q_2}=00$ not in state transition
-
-With the state written as $Q_1Q_2$, Fig. 1(a) is a two-bit Johnson counter that skips `01`.
-
-*Fig 1(b) timing diagram* $\text{MC}=1$
-
-![div3_MMD.drawio](divider/div3_MMD.drawio.svg)
-
-In Fig. 1(b) , $Q_1$ is $Q_2$ delayed by one clock; The second AND gate sets $Q_2$ high only when both $Q_2$ and its delayed copy are low
-
-| Circuit                    | State variables     | Repeating sequence  |
-| -------------------------- | ------------------- | ------------------- |
-| Fig. 1(a)                  | $Q_1Q_2$            | `00 → 10 → 11 → 00` |
-| Fig. 1(b), $\mathrm{MC}=1$ | $\overline{Q_1}Q_2$ | `00 → 10 → 11 → 00` |
-| Fig. 1(b), $\mathrm{MC}=1$ | $Q_1Q_2$            | `00 → 01 → 10 → 00` |
-
-![image-20261128192754489](divider/image-20261128192754489.png)
-
-![div3-dot](divider/div3-dot.svg)
-
-
-
-<span style="color:blue"> ***Divide-by-5***</span>
-
-![image-20261128201125282](divider/image-20261128201125282.png)
-
-![div-5.drawio](divider/div-5.drawio.svg)
-
-<span style="background-color:yellow">All eight cases reach the **same five-state cycle pattern**</span>
-
-![div5-all-initial-states.drawio](divider/div5-all-initial-states.drawio.svg)
-
-
-
----
-
-
-
-![image-20261128202920541](divider/image-20261128202920541.png)
-
-![fig15-33-divide-by-five.drawio](divider/fig15-33-divide-by-five.drawio.svg)
-
-Using the figure’s bit order $(Q_1,\overline{Q_2},\overline{Q_3})$, the repeating cycle is
-
-$$
-011 \rightarrow 101 \rightarrow 010 \rightarrow 110 \rightarrow 100 \rightarrow 011
-$$
-
-The three states outside the cycle enter it on the first CK rising edge: `000 → 011`, `001 → 010`, and `111 → 101`
 
 
 

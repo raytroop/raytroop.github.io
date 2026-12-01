@@ -187,9 +187,16 @@ $p$:  programming input
 
 ![image-20261128164022042](divider/image-20261128164022042.png)
 
+*Fig 1(a) timing diagram*
+
 ![div-3.drawio](divider/div-3.drawio.svg)
 
 reset is not needed thanks to $Q_1\overline{Q_2}=00$ not in state transition
+
+*Fig 1(b) timing diagram* $\text{MC}=1$
+
+![div3_MMD.drawio](divider/div3_MMD.drawio.svg)
+
 
 ![image-20261128192754489](divider/image-20261128192754489.png)
 

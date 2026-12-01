@@ -129,38 +129,46 @@ Popular MMD topologies include the **pulse-swallow counter** and **Vaucher’s s
 The Vaucher divider is a modular topology incorporating a **cascade of ÷2/3 stages** and providing a
 programmable divide ratio
 
+
+
+
+
 ![image-20261129205915382](divider/image-20261129205915382.png)
 
-$\div 2/3$ cell
+*Fig 1(b)* $\div 2/3$ cell
 
 | B    | MC   | div ratio |
 | ---- | ---- | --------- |
-| 0    | 0    | 2         |
-| 0    | 1    | 2         |
-| 1    | 0    | 2         |
-| 1    | 1    | 3         |
+| 0    | 0    | *2*       |
+| 0    | 1    | *2*       |
+| 1    | 0    | *2*       |
+| 1    | 1    | **3**     |
 
 
 
 ---
 
-![image-20261101175602291](divider/image-20261101175602291.png)
+
+
+![image-20261201221808100](divider/image-20261201221808100.png)
 
 
 ![wide-range-mmd.drawio](divider/wide-range-mmd.drawio.svg)
 
 In this ÷13 example, **the third stage divides $F_{O2}$ by 3 on every output cycle**. Its modulus-control input is tied high, so $P_2=1$ selects ÷3 continuously
 
-$p$:  programming input
+$P_i$:  programming input
+
+
 
 
 ---
 
 <span style="color:white; background-color:black">**With extended division range**</span>
 
-**“With extended division range” means the same MMD can produce smaller divide ratios by shortening the effective chain of 2/3 cells.** For example, a basic five-cell chain covers **÷32 to ÷63**. If the extension lets cell 3, 4, or 5 serve as the last effective cell, the same hardware covers **every integer from ÷8 to ÷63**
+**“With extended division range” means the same MMD can produce smaller divide ratios by <span style="color:blue">shortening the effective chain of 2/3 cells</span>.** For example, a basic five-cell chain covers **÷32 to ÷63**. If the extension lets cell 3, 4, or 5 serve as the last effective cell, the same hardware covers **every integer from ÷8 to ÷63**
 
-![image-20261130000630190](divider/image-20261130000630190.png)
+![image-20261201213927081](divider/image-20261201213927081.png)
 
 
 
@@ -183,6 +191,45 @@ $p$:  programming input
 
 
 
+---
+
+<span style="color:white; background-color:black">**duty cycle expander**</span>
+
+<span style="color:blue">For Vaucher’s MMD with a **fixed divide word**, the initial state can change **which input-clock edge produces the first output pulse**. The divider can enter the same repeating cycle at different points. **You need a reset or equivalent synchronization if you require a repeatable starting phase.**</span>
+
+![image-20261202002631574](divider/image-20261202002631574.png)
+
+In Vaucher’s Fig. 4, Dlatch 3 receives $D_3=p\land Q_4$ and is transparent while the **local clock is low**.
+
+| Cell’s program bit | $Q_3$ in steady state                                        | Relationship to $Q_4$                                        |
+| ------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
+| $p=1$              | Dlatch 3 passes the $Q_4$ pulse during its transparent phase. | Both produce one pulse per MMD cycle. Their edges can occur at different times. |
+| $p=0$              | Dlatch 3 clears $Q_3$ on its next transparent phase and holds it low thereafter. | $Q_4=\mathrm{modout}$ still pulses once per MMD cycle.       |
+
+For example, with **$p_2p_1p_0=010$ (÷10)**, all three $Q_4$ outputs pulse at $f_\text{in}/10$ **Only cell 2’s $Q_3$** also pulses at $f_\text{in}/10$, because $p_1=1$. The $Q_3$ outputs of cells 1 and 3 stay low.
+
+This is how each cell can **propagate the end-of-cycle pulse through $Q_4$** while its program bit independently controls whether $Q_3$ enables a local ÷3 interval.
+
+![vaucher-div8-p000.drawio](divider/vaucher-div8-p000.drawio.svg)
+
+![vaucher-div9-p001.drawio](divider/vaucher-div9-p001.drawio.svg)
+
+![vaucher-div10-p010.drawio](divider/vaucher-div10-p010.drawio.svg)
+
+![vaucher-div12-p100.drawio](divider/vaucher-div12-p100.drawio.svg)
+
+![vaucher-div15-p111.drawio](divider/vaucher-div15-p111.drawio.svg)
+
+
+
+---
+
+<span style="color:blue">use OR to combine narrow pulse to wide pulse to correct duty cycle</span>
+
+
+
+
+
 ## divide by 2/3
 
 ![image-20261128164022042](divider/image-20261128164022042.png)
@@ -191,12 +238,21 @@ $p$:  programming input
 
 ![div-3.drawio](divider/div-3.drawio.svg)
 
-reset is not needed thanks to $Q_1\overline{Q_2}=00$ not in state transition
+**reset is not avoided** due to $Q_1\overline{Q_2}=00$ not in state transition
+
+With the state written as $Q_1Q_2$, Fig. 1(a) is a two-bit Johnson counter that skips `01`.
 
 *Fig 1(b) timing diagram* $\text{MC}=1$
 
 ![div3_MMD.drawio](divider/div3_MMD.drawio.svg)
 
+In Fig. 1(b) , $Q_1$ is $Q_2$ delayed by one clock; The second AND gate sets $Q_2$ high only when both $Q_2$ and its delayed copy are low
+
+| Circuit                    | State variables     | Repeating sequence  |
+| -------------------------- | ------------------- | ------------------- |
+| Fig. 1(a)                  | $Q_1Q_2$            | `00 → 10 → 11 → 00` |
+| Fig. 1(b), $\mathrm{MC}=1$ | $\overline{Q_1}Q_2$ | `00 → 10 → 11 → 00` |
+| Fig. 1(b), $\mathrm{MC}=1$ | $Q_1Q_2$            | `00 → 01 → 10 → 00` |
 
 ![image-20261128192754489](divider/image-20261128192754489.png)
 

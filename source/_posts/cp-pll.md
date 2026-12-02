@@ -256,7 +256,13 @@ Vice versa, if If Up pulse arrives $\Delta T$ after the Dn pulse, the steady-sta
 
 ![image-20260426171720182](cp-pll/image-20260426171720182.png)
 
----
+
+
+
+
+
+
+
 
 ---
 
@@ -268,11 +274,58 @@ Vice versa, if If Up pulse arrives $\Delta T$ after the Dn pulse, the steady-sta
 >
 > D. Turker et al., "A 7.4-to-14GHz PLL with 54fsrms jitter in 16nm FinFET for integrated RF-data-converter SoCs," 2018 IEEE International Solid-State Circuits Conference - (ISSCC), San Francisco, CA, USA, 2018 [[https://sci-hub.ru/10.1109/ISSCC.2018.8310342](https://sci-hub.ru/10.1109/ISSCC.2018.8310342)]
 
-***charge pump with amplifier***
+<span style="color:white; background-color:black">**charge pump with amplifier**</span>
 
 ![](cp-pll/image-20260426171545204.png)
 
 ![image-20260808005243795](cp-pll/image-20260808005243795.png)
+
+
+
+
+
+### LPF leakage or unbalanced off current
+
+> W. Rhee, "Design of high-performance CMOS charge pumps in phase-locked loops," *1999 IEEE International Symposium on Circuits and Systems (ISCAS)*, Orlando, FL, USA, 1999, pp. 545-548 vol.2 [[pdf](https://citeseerx.ist.psu.edu/document?repid=rep1&type=pdf&doi=3006edc15fdef2e71674d4170c10c62fd69f96a3)]
+>
+> —. Yu, Z., 2024. *Phase-Locked Loops: System Perspectives and Circuit Design Aspects*. John Wiley & Sons
+
+![image-20241222192007824](cp-pll/image-20241222192007824.png)
+
+
+
+![image-20261202235007846](cp-pll/image-20261202235007846.png)
+
+Then, the *peak* frequency deviation $\Delta f$
+$$
+\Delta f = a_1 \cdot K_v = 2I_\text{leak}R_1 K_v
+$$
+DJ is
+$$
+\text{DJ}_\text{pk-pk} = \frac{2\Delta f}{f_m}\frac{1}{\omega_{ref}}=\frac{\Delta f }{\pi f_m}T_{ref} ~ \text{[sec]}
+$$
+
+
+
+> [[https://lpsa.swarthmore.edu/Fourier/Series/ExFS.html](https://lpsa.swarthmore.edu/Fourier/Series/ExFS.html)]
+>
+> ![image-20241222200158107](cp-pll/image-20241222200158107.png)
+
+
+
+
+
+---
+
+![image-20240907123938255](cp-pll/image-20240907123938255.png)
+
+
+
+
+
+
+
+
 
 
 
@@ -301,46 +354,6 @@ Vice versa, if If Up pulse arrives $\Delta T$ after the Dn pulse, the steady-sta
 ![image-20240907124029346](cp-pll/image-20240907124029346.png)
 
 ![image-20240907124018476](cp-pll/image-20240907124018476.png)
-
-
-
-## LPF leakage
-
-![image-20241222192007824](cp-pll/image-20241222192007824.png)
-
-
-
-For the sake of simplicity, $V_{ctr}$ looks like a rectangular pulse with an amplitude of $I_{CP}R_1$ and a duty ratio of ($I_{leak}/I_{CP}$), whose first coefficient of Fourier series is
-
-![image-20241222200514941](cp-pll/image-20241222200514941.png)
-
-where $I_\text{leak} \ll I_{CP}$ is assumed
-
-Then, the *peak* frequency deviation $\Delta f$
-$$
-\Delta f = a_1 \cdot K_v = 2I_\text{leak}R_1 K_v
-$$
-using narrowband FM approximation, we have 
-$$
-P_\text{spur} = 20\log\left(\frac{\Delta f}{2f_\text{ref}}\right) = 20\log\left(\frac{I_\text{leak}R_1 K_v}{f_\text{ref}}\right)
-$$
-
-
-
-
-> W. Rhee, "Design of high-performance CMOS charge pumps in phase-locked loops," *1999 IEEE International Symposium on Circuits and Systems (ISCAS)*, Orlando, FL, USA, 1999, pp. 545-548 vol.2 [[pdf](https://citeseerx.ist.psu.edu/document?repid=rep1&type=pdf&doi=3006edc15fdef2e71674d4170c10c62fd69f96a3)]
->
-> —. Yu, Z., 2024. *Phase-Locked Loops: System Perspectives and Circuit Design Aspects*. John Wiley & Sons
-
-
-
----
-
-![image-20241222200158107](cp-pll/image-20241222200158107.png)
-
-> [[https://lpsa.swarthmore.edu/Fourier/Series/ExFS.html](https://lpsa.swarthmore.edu/Fourier/Series/ExFS.html)]
-
-
 
 
 

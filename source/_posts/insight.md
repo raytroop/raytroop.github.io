@@ -577,19 +577,6 @@ R_2'  &= S_{R_2}^T  T | _{R_1=8000, R_2=2000} = 1280
 
 
 
-## Level Shifters (LS)
-
-> Bernhard Wicht, ISSCC2020 T2: Analog Building Blocks of DC-DC Converters
->
-> Y. Li, J. Zhao, Y. Liu and G. Wang, "A Comprehensive Study on the Design Methodology of Level Shifter Circuits," in IEEE Transactions on Circuits and Systems I: Regular Papers, vol. 70, no. 1, pp. 302-314, Jan. 2023 [[https://sci-net.xyz/10.1109/TCSI.2022.3213981](https://sci-net.xyz/10.1109/TCSI.2022.3213981)]
-
-![image-20261109175551364](insight/image-20261109175551364.png)
-
-![lvl](insight/lvl.svg)
-
-
-
-
 ## TIA
 
 ![tia](insight/tia.svg)

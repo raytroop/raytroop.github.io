@@ -450,7 +450,7 @@ Use a small $g_m/I_D$ (strong inversion) for high $r_o$, i.e., a high Early volt
 
 > Armin Tajalli, 27 August 2024, *Algorithmic Analog Design C/ID: A Design Oriented FET Modeling and Design Approach* [[https://lcas.ece.utah.edu/wp-content/uploads/sites/91/2024/10/Introduction-to-CID-Algorithm-in-Circuit-Design.pdf](https://lcas.ece.utah.edu/wp-content/uploads/sites/91/2024/10/Introduction-to-CID-Algorithm-in-Circuit-Design.pdf)]
 >
-> —, CICC 2026 Circuit Insights, *C over ID Approach in Transistor Sizing*
+> —, CICC 2026 Circuit Insights, *C over ID Approach in Transistor Sizing* [[https://youtu.be/GVUQUloctTc](https://youtu.be/GVUQUloctTc)]
 
 ![image-20260607141930767](ana-tech/image-20260607141930767.png)
 

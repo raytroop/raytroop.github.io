@@ -47,7 +47,7 @@ mathjax: true
 
 
 
-## Dual-Modulus Dividers (Prescaler)
+## Dual Modulus Prescaler (DMP)
 
 > 【锁相环 PLL 第26讲 姹紫嫣红 Prescalers】 [[https://www.bilibili.com/video/BV1Dm411D7yo](https://www.bilibili.com/video/BV1Dm411D7yo)]
 
@@ -185,11 +185,11 @@ The three states outside the cycle enter it on the first CK rising edge: `000 �
 > —, *Architectures for RF Frequency Synthesizers*. New York, NY, USA: Springer, 2002.
 >
 > 【锁相环 PLL 第27讲 瓜熟蒂落 Wide Range Modulus】[[https://www.bilibili.com/video/BV1P2421F7Vs/](https://www.bilibili.com/video/BV1P2421F7Vs/)]
+>
 
 Popular MMD topologies include the **pulse-swallow counter** and **Vaucher’s structure**. Used for our millimeter-wave design, the latter also lends itself to loop scaling much more easily. This is due to its **modular form**
 
-The Vaucher divider is a modular topology incorporating a **cascade of ÷2/3 stages** and providing a
-programmable divide ratio
+A major advantage of this architecture is the lack of long delay loops since feedback is only present between adjacent cells
 
 
 
@@ -226,7 +226,7 @@ $P_i$:  programming input
 
 ---
 
-<span style="color:white; background-color:black">**With extended division range**</span>
+<span style="color:white; background-color:black">**extended division range architecture**</span>
 
 **“With extended division range” means the same MMD can produce smaller divide ratios by <span style="color:blue">shortening the effective chain of 2/3 cells</span>.** For example, a basic five-cell chain covers **÷32 to ÷63**. If the extension lets cell 3, 4, or 5 serve as the last effective cell, the same hardware covers **every integer from ÷8 to ÷63**
 
@@ -257,7 +257,7 @@ $P_i$:  programming input
 
 <span style="color:white; background-color:black">**duty cycle expander**</span>
 
-<span style="color:blue">For Vaucher’s MMD with a **fixed divide word**, the initial state can change **which input-clock edge produces the first output pulse**. The divider can enter the same repeating cycle at different points. **You need a reset or equivalent synchronization if you require a repeatable starting phase.**</span>
+<span style="color:blue">use OR to combine narrow pulse to wide pulse to correct duty cycle</span>
 
 ![image-20261202002631574](divider/image-20261202002631574.png)
 
@@ -288,15 +288,33 @@ In Vaucher’s Fig. 4 $D_4=\mathrm{modin}\land Q_2$. **In steady state, $Q_2=0$ 
 
 ![vaucher-div15-p111.drawio](divider/vaucher-div15-p111.drawio.svg)
 
+<span style="color:blue">For Vaucher’s MMD with a **fixed divide word**, the initial state can change **which input-clock edge produces the first output pulse**. The divider can enter the same repeating cycle at different points. **You need a reset or equivalent synchronization if you require a repeatable starting phase.**</span>
+
+
+
 
 
 ---
 
-<span style="color:blue">use OR to combine narrow pulse to wide pulse to correct duty cycle</span>
+> S. B. Sleiman, J. G. Atallah, S. Rodriguez, A. Rusu and M. Ismail, "Wide-division-range high-speed fully programmable frequency divider," *2008 Joint 6th International IEEE Northeast Workshop on Circuits and Systems and TAISA Conference*, Montreal, QC, Canada, 2008, pp. 17-20 [[https://sci-hub.ru/10.1109/NEWCAS.2008.4606310](https://sci-hub.ru/10.1109/NEWCAS.2008.4606310)]
+
+<span style="color:white; background-color:black">**output from the modout of the 2nd cell**</span>
+
+![image-20261202212744977](divider/image-20261202212744977.png)
+
+![image-20261202213022868](divider/image-20261202213022868.png)
 
 
 
+---
 
+> C. Marcu, "LO Generation and Distribution for 60GHz Phased Array Transceivers," Ph.D. dissertation, Dept. Elect. Eng. Comput. Sci., Univ. California, Berkeley, Berkeley, CA, USA, 2011. [Online]. Available: [[https://www2.eecs.berkeley.edu/Pubs/TechRpts/2011/Archive/EECS-2011-132.pdf](https://www2.eecs.berkeley.edu/Pubs/TechRpts/2011/Archive/EECS-2011-132.pdf)] 
+
+<span style="color:white; background-color:black">**$P_i$ lock in**</span>
+
+![image-20261202223110577](divider/image-20261202223110577.png)
+
+![image-20261202223244168](divider/image-20261202223244168.png)
 
 
 

@@ -325,6 +325,8 @@ Assuming that the total current accumulates at $C_2$
 ![Ion_mis_Ioff.drawio](cp-pll/Ion_mis_Ioff.drawio.svg)
 
 
+Non-balanced current adds deterministic jitter to VCO output clock
+
 
 ### Incomplete Settling
 

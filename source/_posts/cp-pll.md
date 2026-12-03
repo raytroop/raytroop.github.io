@@ -246,7 +246,7 @@ Vice versa, if If Up pulse arrives $\Delta T$ after the Dn pulse, the steady-sta
 
 
 
-### Current Sources Mismatch
+### on-state Mismatch
 
 ![image-20241222174620713](cp-pll/image-20241222174620713.png)
 
@@ -284,7 +284,7 @@ Vice versa, if If Up pulse arrives $\Delta T$ after the Dn pulse, the steady-sta
 
 
 
-### LPF leakage or unbalanced off current
+### LPF leakage
 
 > W. Rhee, "Design of high-performance CMOS charge pumps in phase-locked loops," *1999 IEEE International Symposium on Circuits and Systems (ISCAS)*, Orlando, FL, USA, 1999, pp. 545-548 vol.2 [[pdf](https://citeseerx.ist.psu.edu/document?repid=rep1&type=pdf&doi=3006edc15fdef2e71674d4170c10c62fd69f96a3)]
 >
@@ -315,33 +315,27 @@ $$
 
 
 
----
+### off-state leakage
 
 ![image-20240907123938255](cp-pll/image-20240907123938255.png)
 
 
+Assuming that the total current accumulates at $C_2$
+
+![Ion_mis_Ioff.drawio](cp-pll/Ion_mis_Ioff.drawio.svg)
 
 
-
-
-
-
-
-
-
-## off-state leakage
-
-*TODO* &#128197;
 
 ### Incomplete Settling
-
-*TODO* &#128197;
-
-
 
 > W. Rhee, "Design of high-performance CMOS charge pumps in phase-locked loops," *1999 IEEE International Symposium on Circuits and Systems (ISCAS)*, Orlando, FL, USA, 1999, pp. 545-548 vol.2 [[pdf](https://citeseerx.ist.psu.edu/document?repid=rep1&type=pdf&doi=3006edc15fdef2e71674d4170c10c62fd69f96a3)]
 >
 > Cowan G. *Mixed-Signal CMOS for Wireline Communication: Transistor-Level and System-Level Design Considerations*. Cambridge University Press; 2024
+
+
+
+*TODO* &#128197;
+
 
 
 

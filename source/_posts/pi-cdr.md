@@ -430,7 +430,21 @@ plt.show()
 
 
 
-### PI rotation (dynamic operation)
+### Deterministic Jitter
+
+> E. Monaco, G. Anzalone, G. Albasini, S. Erba, M. Bassi and A. Mazzanti, "A 2–11 GHz 7-Bit High-Linearity Phase Rotator Based on Wideband Injection-Locking Multi-Phase Generation for High-Speed Serial Links in 28-nm CMOS FDSOI," in *IEEE Journal of Solid-State Circuits*, vol. 52, no. 7, pp. 1739-1752, July 2017 [[https://sci-hub.jp/10.1109/JSSC.2017.2702742](https://sci-hub.jp/10.1109/JSSC.2017.2702742)]
+
+
+
+![image-20261025184806969](pi-cdr/image-20261025184806969.png)
+$$
+\boxed{\color{red}|\text{DJ}| \leq T_{LSB} (1+\max(\text{DNL}) + \text{INL}_\text{pk-pk})}
+$$
+
+![DJ_PI_DNL_INL_QN.drawio](pi-cdr/DJ_PI_DNL_INL_QN.drawio.svg)
+
+
+### PI rotation (dynamic operation) & rotation spur
 
 ![image-20260919083229868](pi-cdr/image-20260919083229868.png)
 
@@ -451,21 +465,6 @@ $$
 ---
 
 ![image-2026-10-13_12-46](pi-cdr/image-2026-10-13_12-46.png)
-
-
-
-### Deterministic Jitter & rotation spur
-
-> E. Monaco, G. Anzalone, G. Albasini, S. Erba, M. Bassi and A. Mazzanti, "A 2–11 GHz 7-Bit High-Linearity Phase Rotator Based on Wideband Injection-Locking Multi-Phase Generation for High-Speed Serial Links in 28-nm CMOS FDSOI," in *IEEE Journal of Solid-State Circuits*, vol. 52, no. 7, pp. 1739-1752, July 2017 [[https://sci-hub.jp/10.1109/JSSC.2017.2702742](https://sci-hub.jp/10.1109/JSSC.2017.2702742)]
-
-
-
-![image-20261025184806969](pi-cdr/image-20261025184806969.png)
-$$
-\boxed{\color{red}|\text{DJ}| \leq T_{LSB} (1+\max(\text{DNL}) + \text{INL}_\text{pk-pk})}
-$$
-
-![DJ_PI_DNL_INL_QN.drawio](pi-cdr/DJ_PI_DNL_INL_QN.drawio.svg)
 
 
 

@@ -8,8 +8,10 @@ mathjax: true
 ---
 
 
+Fixed-point (FXP) hardware implementation
 
-## FFE in DSP
+
+## digital FFE
 
 > M. A. Kossel *et al*., "8.3 An 8b DAC-Based SST TX Using Metal Gate Resistors with 1.4pJ/b Efficiency at 112Gb/s PAM-4 and 8-Tap FFE in 7nm CMOS," *2021 IEEE International Solid-State Circuits Conference (ISSCC)*, San Francisco, CA, USA, 2021, pp. 130-132 [[https://sci-hub.ru/10.1109/ISSCC42613.2021.9365784](https://sci-hub.ru/10.1109/ISSCC42613.2021.9365784)]
 >
@@ -27,30 +29,10 @@ mathjax: true
 
 
 
-## 1+αD partial FFE response
-
-> D. Pfaff *et al*., "7.3 A 224Gb/s 3pJ/b 40dB Insertion Loss Transceiver in 3nm FinFET CMOS," *2024 IEEE International Solid-State Circuits Conference (ISSCC)*, San Francisco, CA, USA, 2024, pp. 128-130 [[https://sci-net.xyz/10.1109/ISSCC49657.2024.10454537](https://sci-net.xyz/10.1109/ISSCC49657.2024.10454537)]
->
-> Synopsys PHY IP PCIe7 PHY x4 for TSMC 3PFF Databook, *dwc_pcie7phy_tsmc3pff_x4ns* — Product Code: J132-0, PHY Version: 1.05a February 23, 2026 [[https://bbs.eetop.cn/thread-996408-1-1.html](https://bbs.eetop.cn/thread-996408-1-1.html)]
->
-> S. Palermo, S. Hoyos, S. Cai, S. Kiran and Y. Zhu, "Analog-to-Digital Converter-Based Serial Links: An Overview," in IEEE Solid-State Circuits Magazine, vol. 10, no. 3, pp. 35-47, Summer 2018 [[https://sci-hub.ru/10.1109/MSSC.2018.2844603](https://sci-hub.ru/10.1109/MSSC.2018.2844603)]
->
-> Y. Choi et al., "A Low-Latency Reconstruction-Based Symbol Error Correction for PAM-4 DSP-Based Wireline Receivers," in IEEE Transactions on Circuits and Systems I: Regular Papers, vol. 73, no. 11, pp. 7703-7716, Nov. 2026, doi: 10.1109/TCSI.2026.3722199.
-
-
-<span style="background-color:yellow">**Full State MLSD**, **Reduced State MLSD**</span>
-
-![image-20261030000416472](dsp2asic/image-20261030000416472.png)
-
-![image-20261030000537331](dsp2asic/image-20261030000537331-1793290420270-3.png)
 
 
 
-![image-20261117235950522](dsp2asic/image-20261117235950522.png)
-
-
-
-## DFE in DSP
+## digital DFE
 
 > Synopsys Italia, Tech Talk: Introduction to DSP-based SerDes [[https://youtu.be/puEP0DlVZGI](https://youtu.be/puEP0DlVZGI)]
 >
@@ -58,9 +40,11 @@ mathjax: true
 
 
 
-### Loop-Unrolling DFE
+### Loop-Unrolled DFE (LU-DFE)
 
 > Y. Lu and E. Alon, "Design Techniques for a 66 Gb/s 46 mW 3-Tap Decision Feedback Equalizer in 65 nm CMOS," in IEEE Journal of Solid-State Circuits, vol. 48, no. 12, pp. 3243-3257, Dec. 2013 [[https://sci-hub.ru/10.1109/JSSC.2013.2278804](https://sci-hub.ru/10.1109/JSSC.2013.2278804)]
+>
+> S. Kasturia and J. H. Winters, "Techniques for high-speed implementation of nonlinear cancellation," in IEEE Journal on Selected Areas in Communications, vol. 9, no. 5, pp. 711-717, June 1991 [[http://www.jackwinters.com/00087640.pdf](http://www.jackwinters.com/00087640.pdf)]
 
 ![image-20250525191101301](dsp2asic/image-20250525191101301.png)
 
@@ -68,9 +52,11 @@ Corresponding to the three distinct voltage thresholds in the *PAM4* systems, it
 
 
 
-### Look-Ahead DFE
+### Look-Ahead DFE (LA-DFE)
 
 > K. K. Parhi, "Pipelining of parallel multiplexer loops and decision feedback equalizers," 2004 IEEE International Conference on Acoustics, Speech, and Signal Processing, Montreal, QC, Canada, 2004, pp. V-21 [[https://sci-hub.ru/10.1109/ICASSP.2004.1327037](https://sci-hub.ru/10.1109/ICASSP.2004.1327037)]
+>
+> —, "Design of multigigabit multiplexer-loop-based decision feedback equalizers," in IEEE Transactions on Very Large Scale Integration (VLSI) Systems, vol. 13, no. 4, pp. 489-493, April 2005
 
 ![image-20261030001716855](dsp2asic/image-20261030001716855.png)
 
@@ -78,6 +64,10 @@ The look-ahead multiplexing technique brings the key benefit that the timing con
 
 ![image-20250525192228275](dsp2asic/image-20250525192228275.png)
 
+
+### Look-Break DFE (LB-DFE)
+
+> D. Kim et al., "A Loop-Break Decision Feedback Equalizer for DAC/ADC-DSP-Based Wireline Transceivers," in IEEE Transactions on Circuits and Systems I: Regular Papers, vol. 71, no. 11, pp. 5115-5128, Nov. 2024 [[https://sci-net.xyz/10.1109/TCSI.2024.3435696](https://sci-net.xyz/10.1109/TCSI.2024.3435696)]
 
 
 
@@ -93,11 +83,36 @@ The look-ahead multiplexing technique brings the key benefit that the timing con
 ![image-20261028220745240](dsp2asic/image-20261028220745240.png)
 
 
+## 1+αD partial FFE response
+
+> D. Pfaff *et al*., "7.3 A 224Gb/s 3pJ/b 40dB Insertion Loss Transceiver in 3nm FinFET CMOS," *2024 IEEE International Solid-State Circuits Conference (ISSCC)*, San Francisco, CA, USA, 2024, pp. 128-130 [[https://sci-net.xyz/10.1109/ISSCC49657.2024.10454537](https://sci-net.xyz/10.1109/ISSCC49657.2024.10454537)]
+>
+> Synopsys PHY IP PCIe7 PHY x4 for TSMC 3PFF Databook, *dwc_pcie7phy_tsmc3pff_x4ns* — Product Code: J132-0, PHY Version: 1.05a February 23, 2026 [[https://bbs.eetop.cn/thread-996408-1-1.html](https://bbs.eetop.cn/thread-996408-1-1.html)]
+>
+> Y. Choi et al., "A Low-Latency Reconstruction-Based Symbol Error Correction for PAM-4 DSP-Based Wireline Receivers," in IEEE Transactions on Circuits and Systems I: Regular Papers, vol. 73, no. 11, pp. 7703-7716, Nov. 2026, doi: 10.1109/TCSI.2026.3722199.
 
 
-## MLSE (MLSD) in DSP
+
+![image-20261117235950522](dsp2asic/image-20261117235950522.png)
+
+
+## MLSE (MLSD) implementation
 
 > D. Kwon, D. Kim, Y. Choi, Y. Leblebici and G. Kim, "Fixed-Point Implementation Analysis of MLSE Receiver DSP for High-Speed Wireline Transceivers," 2026 IEEE International Symposium on Circuits and Systems (ISCAS), Shanghai, China, 2026, pp. 2076-2080, doi: 10.1109/ISCAS66217.2026.11562189.
+>
+> D. Pfaff *et al*., "7.3 A 224Gb/s 3pJ/b 40dB Insertion Loss Transceiver in 3nm FinFET CMOS," *2024 IEEE International Solid-State Circuits Conference (ISSCC)*, San Francisco, CA, USA, 2024, pp. 128-130 [[https://sci-net.xyz/10.1109/ISSCC49657.2024.10454537](https://sci-net.xyz/10.1109/ISSCC49657.2024.10454537)]
+>
+> S. Song, K. D. Choo, T. Chen, S. Jang, M. P. Flynn and Z. Zhang, "A Maximum-Likelihood Sequence Detection Powered ADC-Based Serial Link," in IEEE Transactions on Circuits and Systems I: Regular Papers, vol. 65, no. 7, pp. 2269-2278, July 2018 [[https://sci-hub.ru/10.1109/TCSI.2017.2775619](https://sci-hub.ru/10.1109/TCSI.2017.2775619)]
+>
+> H. Yueksel et al., "Design Techniques for High-Speed Multi-Level Viterbi Detectors and Trellis-Coded-Modulation Decoders," in IEEE Transactions on Circuits and Systems I: Regular Papers, vol. 65, no. 10, pp. 3529-3542, Oct. 2018 [[https://sci-hub.ru/10.1109/TCSI.2018.2803735](https://sci-hub.ru/10.1109/TCSI.2018.2803735)]
+
+
+<span style="color:white; background-color:black">**Full State MLSD**, **Reduced State MLSD**</span>
+
+![image-20261030000416472](dsp2asic/image-20261030000416472.png)
+
+![image-20261030000537331](dsp2asic/image-20261030000537331-1793290420270-3.png)
+
 
 
 
@@ -526,6 +541,7 @@ Chen, Kuan-Chang (2022) *Energy-Efficient Receiver Design for High-Speed Interco
 
 —, "A 60-Gb/s PAM4 Wireline Receiver With 2-Tap Direct Decision Feedback Equalization Employing Track-and-Regenerate Slicers in 28-nm CMOS," in IEEE Journal of Solid-State Circuits, vol. 56, no. 3, pp. 750-762, March 2021, [[https://sci-hub.ru/10.1109/JSSC.2020.3025285](https://sci-hub.ru/10.1109/JSSC.2020.3025285)]
 
+S. Palermo, S. Hoyos, S. Cai, S. Kiran and Y. Zhu, "Analog-to-Digital Converter-Based Serial Links: An Overview," in IEEE Solid-State Circuits Magazine, vol. 10, no. 3, pp. 35-47, Summer 2018 [[https://sci-hub.ru/10.1109/MSSC.2018.2844603](https://sci-hub.ru/10.1109/MSSC.2018.2844603)]
 
 K. K. Mishra, Advanced Chip Design: Practical Examples in Verilog. CreateSpace Independent Publishing Platform, 2013
 
@@ -549,6 +565,4 @@ Keshab K. Parhi [[http://www.ece.umn.edu/users/parhi/](http://www.ece.umn.edu/us
 
 E-Hung Chen, MTK, ISSCC 2026 Forum *F2.3: State-of-the-Art 200+ Gb/s Electrical and Optical Interconnects*
 
----
 
-G. Kim *et al*., "Parallel Implementation Technique of Digital Equalizer for Ultra-High-Speed Wireline Receiver," *2018 IEEE International Symposium on Circuits and Systems (ISCAS)*, Florence, Italy, 2018, pp. 1-5 [[https://sci-hub.ru/10.1109/ISCAS.2018.8350924](https://sci-hub.ru/10.1109/ISCAS.2018.8350924)]

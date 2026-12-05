@@ -113,7 +113,7 @@ To further **relax the timing constraint of a feedback loop involving multiplexe
 
 
 
-
+![image-20261205163629869](dsp2asic/image-20261205163629869.png)
 
 ### Look-Break DFE (LB-DFE)
 

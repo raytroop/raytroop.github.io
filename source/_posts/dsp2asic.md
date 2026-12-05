@@ -19,11 +19,16 @@ mathjax: true
 >
 > Y. Choi, S. Jang and G. Kim, "Area Optimization of the Feed-Forward Equalizer for ADC-Based High-Speed Wireline Receiver Using Channel Characteristics," 2024 International Conference on Electronics, Information, and Communication (ICEIC), Taipei, Taiwan, 2024, pp. 1-3 [[https://sci-net.xyz/10.1109/ICEIC61013.2024.10457088](https://sci-net.xyz/10.1109/ICEIC61013.2024.10457088)]
 
+**FFE is a symbol-by-symbol linear equalizer** with an architecture **independent of the modulation**
+**format**. The digital FFE is implemented in a parallel manner with a slice count that often matches or exceeds the ADC time-interleaving factor
+
 ![image-20261028222012681](dsp2asic/image-20261028222012681.png)
 
 ![image-20261030002000362](dsp2asic/image-20261030002000362.png)
 
 
+
+![image-20261205155703119](dsp2asic/image-20261205155703119.png)
 
 
 
@@ -61,6 +66,11 @@ where assuming $h_\text{CTLE}[k]$ is reflection cursor
 >
 > S. Jang, J. Lee, Y. Choi, D. Kim and G. Kim, "Recent Advances in Ultrahigh-Speed Wireline Receivers With ADC-DSP-Based Equalizers," in IEEE Open Journal of the Solid-State Circuits Society, vol. 4, pp. 290-304, 2024 [[https://ieeexplore.ieee.org/document/10767763](https://ieeexplore.ieee.org/document/10767763)]
 
+**DFE is a nonlinear equalizer** that directly subtracts ISI based on previous symbol decisions. Unlike an FFE,
+**meeting the critical timing paths in DFE is difficult due to the feedback paths** and the **inability to perform pipelining in a straightforward manner**
+
+![image-20261205155621560](dsp2asic/image-20261205155621560.png)
+
 
 
 ### Loop-Unrolled DFE (LU-DFE)
@@ -71,7 +81,7 @@ where assuming $h_\text{CTLE}[k]$ is reflection cursor
 
 ![image-20261204203106621](dsp2asic/image-20261204203106621.png)
 
-![image-20261204203533777](dsp2asic/image-20261204203533777.png)
+![image-20261205162303477](dsp2asic/image-20261205162303477.png)
 
 <span style="color:blue">Note that the adders in the pre-computation part can be replaced by adding an offset to each comparator, however, this does not bring any practical difference in terms of logical complexity and area</span>
 
@@ -79,19 +89,30 @@ where assuming $h_\text{CTLE}[k]$ is reflection cursor
 
 Corresponding to the three distinct voltage thresholds in the *PAM4* systems, it would need *12 slicers, 3 multiplexers*, and *one thermometer-to-binary decoder* in each deserialized data path, even if only one tap of the DFE is unrolled
 
+---
+
+![image-20261205160212059](dsp2asic/image-20261205160212059.png)
+
 
 
 ### Look-Ahead DFE (LA-DFE)
 
 > K. K. Parhi, "Pipelining of parallel multiplexer loops and decision feedback equalizers," 2004 IEEE International Conference on Acoustics, Speech, and Signal Processing, Montreal, QC, Canada, 2004, pp. V-21 [[https://sci-hub.ru/10.1109/ICASSP.2004.1327037](https://sci-hub.ru/10.1109/ICASSP.2004.1327037)]
 >
-> —, "Design of multigigabit multiplexer-loop-based decision feedback equalizers," in IEEE Transactions on Very Large Scale Integration (VLSI) Systems, vol. 13, no. 4, pp. 489-493, April 2005
+> —, "Design of multigigabit multiplexer-loop-based decision feedback equalizers," in IEEE Transactions on Very Large Scale Integration (VLSI) Systems, vol. 13, no. 4, pp. 489-493, April 2005 [[https://sci-hub.ru/10.1109/TVLSI.2004.842935](https://sci-hub.ru/10.1109/TVLSI.2004.842935)]
+
+a.k.a. <span style="background-color:yellow">**Look-Ahead Multiplexing DFE**</span>
+
+To further **relax the timing constraint of a feedback loop involving multiplexers**, the lookahead multiplexing technique has been developed — <span style="color:blue">**Look-ahead** architecture **reduces the mux count in the loop critical path**</span>
 
 ![image-20261030001716855](dsp2asic/image-20261030001716855.png)
 
-The look-ahead multiplexing technique brings the key benefit that the timing constraint can be significantly relaxed, as the iteration bound is ***doubled*** at the expense of extra hardware
 
-![image-20250525192228275](dsp2asic/image-20250525192228275.png)
+
+![image-20261205163037303](dsp2asic/image-20261205163037303.png)
+
+
+
 
 
 ### Look-Break DFE (LB-DFE)
@@ -602,16 +623,15 @@ with everything in the same units (<span style="color:blue">LSB₈²</span> is c
 
 
 
-
 ## reference
+
+S. Palermo, S. Hoyos, S. Cai, S. Kiran and Y. Zhu, "Analog-to-Digital Converter-Based Serial Links: An Overview," in IEEE Solid-State Circuits Magazine, vol. 10, no. 3, pp. 35-47, Summer 2018 [[https://sci-hub.ru/10.1109/MSSC.2018.2844603](https://sci-hub.ru/10.1109/MSSC.2018.2844603)]
 
 Chen, Kuan-Chang (2022) *Energy-Efficient Receiver Design for High-Speed Interconnects.* Dissertation (Ph.D.), California Institute of Technology. [[https://thesis.caltech.edu/14318/09/chen_kuan-chang_2022_thesis_final.pdf](https://thesis.caltech.edu/14318/09/chen_kuan-chang_2022_thesis_final.pdf)]
 
 —, "A 60-Gb/s PAM4 Wireline Receiver with 2-Tap Direct Decision Feedback Equalization Employing Track-and-Regenerate Slicers in 28-nm CMOS," 2020 IEEE Custom Integrated Circuits Conference (CICC), Boston, MA, USA, 2020, pp. 1-4, [[https://sci-hub.ru/10.1109/CICC48029.2020.9075948](https://sci-hub.ru/10.1109/CICC48029.2020.9075948)]
 
 —, "A 60-Gb/s PAM4 Wireline Receiver With 2-Tap Direct Decision Feedback Equalization Employing Track-and-Regenerate Slicers in 28-nm CMOS," in IEEE Journal of Solid-State Circuits, vol. 56, no. 3, pp. 750-762, March 2021, [[https://sci-hub.ru/10.1109/JSSC.2020.3025285](https://sci-hub.ru/10.1109/JSSC.2020.3025285)]
-
-S. Palermo, S. Hoyos, S. Cai, S. Kiran and Y. Zhu, "Analog-to-Digital Converter-Based Serial Links: An Overview," in IEEE Solid-State Circuits Magazine, vol. 10, no. 3, pp. 35-47, Summer 2018 [[https://sci-hub.ru/10.1109/MSSC.2018.2844603](https://sci-hub.ru/10.1109/MSSC.2018.2844603)]
 
 E-Hung Chen, MTK, ISSCC 2026 Forum *F2.3: State-of-the-Art 200+ Gb/s Electrical and Optical Interconnects*
 
@@ -621,7 +641,7 @@ B. Parhami, Computer Arithmetic: Algorithms and Hardware Designs, 2nd ed. New Yo
 
 K. K. Mishra, Advanced Chip Design: Practical Examples in Verilog. CreateSpace Independent Publishing Platform, 2013
 
-Brown, Stephen, and Zvonko Vranesic. Fundamentals of Digital Logic with Verilog Design. 3rd ed., McGraw-Hill Higher Education, 2014. [[https://daskalakispiros.com/files/Ebooks/Fundamentals_of_Digital_Logic_with_Verilog_Design_(3rd_edition)__ebook3000.pdf](https://daskalakispiros.com/files/Ebooks/Fundamentals_of_Digital_Logic_with_Verilog_Design_(3rd_edition)__ebook3000.pdf)]
+Brown, Stephen, and Zvonko Vranesic. Fundamentals of Digital Logic with Verilog Design. 3rd ed., McGraw-Hill Higher Education, 2014. [[pdf](https://daskalakispiros.com/files/Ebooks/Fundamentals_of_Digital_Logic_with_Verilog_Design_(3rd_edition)__ebook3000.pdf)]
 
 X. Yang, Integrated Circuit Design: IC Design Flow and Project-Based Learning, 1st edition. Boca Raton: CRC Press, 2024
 

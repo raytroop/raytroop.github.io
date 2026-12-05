@@ -679,9 +679,9 @@ which need **1 subtraction** and **2 multiplication**
 
 Eq. 3 is equivalent with
 $$
-\Delta T_n =  \text{ERR}_\text{n}\textcolor{red}{\times} (\text{D}_\text{n-1} \textcolor{red}{-} \text{D}_\text{n+1})
+\boxed{\Delta T_n =  \text{ERR}_\text{n}\textcolor{red}{\times} (\text{D}_\text{n-1} \textcolor{red}{-} \text{D}_\text{n+1})}
 $$
-**which save 1 multiplication operation**
+**which save 1 multiplication**
 
 
 

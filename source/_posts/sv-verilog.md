@@ -9,6 +9,20 @@ mathjax: true
 
 
 
+## Sign Extension In Verilog
+
+> [[https://www.ece.ucdavis.edu/~bbaas/281/notes/Handout.sign.extension.pdf]](https://www.ece.ucdavis.edu/~bbaas/281/notes/Handout.sign.extension.pdf)
+
+![image-20260815014502338](sv-verilog/image-20260815014502338.png)
+
+![image-20260815014531762](sv-verilog/image-20260815014531762.png)
+
+![image-20260815015049513](sv-verilog/image-20260815015049513.png)
+
+
+
+
+
 ## Bit patterns, signedness, and literals
 
 An $N$-bit vector has the following ranges:

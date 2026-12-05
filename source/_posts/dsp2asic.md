@@ -19,11 +19,25 @@ Fixed-point (FXP) hardware implementation
 >
 > Y. Choi, S. Jang and G. Kim, "Area Optimization of the Feed-Forward Equalizer for ADC-Based High-Speed Wireline Receiver Using Channel Characteristics," 2024 International Conference on Electronics, Information, and Communication (ICEIC), Taipei, Taiwan, 2024, pp. 1-3 [[https://sci-net.xyz/10.1109/ICEIC61013.2024.10457088](https://sci-net.xyz/10.1109/ICEIC61013.2024.10457088)]
 
-*TODO* &#128197;
-
 ![image-20261028222012681](dsp2asic/image-20261028222012681.png)
 
 ![image-20261030002000362](dsp2asic/image-20261030002000362.png)
+
+
+
+
+
+## Reflection Canceller FFE (FFE-R)
+
+> M. Pisati et al., "6.3 A Sub-250mW 1-to-56Gb/s Continuous-Range PAM-4 42.5dB IL ADC/DAC-Based Transceiver in 7nm FinFET," 2019 IEEE International Solid-State Circuits Conference - (ISSCC), San Francisco, CA, USA, 2019, pp. 116-118 [[https://sci-hub.ru/10.1109/ISSCC.2019.8662428](https://sci-hub.ru/10.1109/ISSCC.2019.8662428)]
+>
+> —, "A 243-mW 1.25–56-Gb/s Continuous Range PAM-4 42.5-dB IL ADC/DAC-Based Transceiver in 7-nm FinFET," in IEEE Journal of Solid-State Circuits, vol. 55, no. 1, pp. 6-18, Jan. 2020 [[https://sci-hub.ru/10.1109/JSSC.2019.2936307](https://sci-hub.ru/10.1109/JSSC.2019.2936307)]
+
+a.k.a <span style="background-color:yellow">**Floating-tap FFE**</span>
+
+![image-20261028220525560](dsp2asic/image-20261028220525560.png)
+
+![image-20261204232807073](dsp2asic/image-20261204232807073.png)
 
 
 
@@ -45,6 +59,12 @@ Fixed-point (FXP) hardware implementation
 > Y. Lu and E. Alon, "Design Techniques for a 66 Gb/s 46 mW 3-Tap Decision Feedback Equalizer in 65 nm CMOS," in IEEE Journal of Solid-State Circuits, vol. 48, no. 12, pp. 3243-3257, Dec. 2013 [[https://sci-hub.ru/10.1109/JSSC.2013.2278804](https://sci-hub.ru/10.1109/JSSC.2013.2278804)]
 >
 > S. Kasturia and J. H. Winters, "Techniques for high-speed implementation of nonlinear cancellation," in IEEE Journal on Selected Areas in Communications, vol. 9, no. 5, pp. 711-717, June 1991 [[http://www.jackwinters.com/00087640.pdf](http://www.jackwinters.com/00087640.pdf)]
+
+![image-20261204203106621](dsp2asic/image-20261204203106621.png)
+
+![image-20261204203533777](dsp2asic/image-20261204203533777.png)
+
+<span style="color:blue">Note that the adders in the pre-computation part can be replaced by adding an offset to each comparator, however, this does not bring any practical difference in terms of logical complexity and area</span>
 
 ![image-20250525191101301](dsp2asic/image-20250525191101301.png)
 
@@ -69,6 +89,8 @@ The look-ahead multiplexing technique brings the key benefit that the timing con
 
 > D. Kim et al., "A Loop-Break Decision Feedback Equalizer for DAC/ADC-DSP-Based Wireline Transceivers," in IEEE Transactions on Circuits and Systems I: Regular Papers, vol. 71, no. 11, pp. 5115-5128, Nov. 2024 [[https://sci-net.xyz/10.1109/TCSI.2024.3435696](https://sci-net.xyz/10.1109/TCSI.2024.3435696)]
 
+*TODO* &#128197;
+
 
 
 
@@ -76,11 +98,18 @@ The look-ahead multiplexing technique brings the key benefit that the timing con
 
 > J. Bailey *et al*., "8.8 A 112Gb/s PAM-4 Low-Power 9-Tap Sliding-Block DFE in a 7nm FinFET Wireline Receiver," *2021 IEEE International Solid-State Circuits Conference (ISSCC)*, San Francisco, CA, USA, 2021, pp. 140-142 [[https://sci-hub.ru/10.1109/ISSCC42613.2021.9365853](https://sci-hub.ru/10.1109/ISSCC42613.2021.9365853)]
 >
-> J. Bailey et al., "A 112-Gb/s PAM-4 Low-Power Nine-Tap Sliding-Block DFE in a 7-nm FinFET Wireline Receiver," in IEEE Journal of Solid-State Circuits, vol. 57, no. 1, pp. 32-43, Jan. 2022 [[https://sci-hub.jp/10.1109/JSSC.2021.3109167](https://sci-hub.jp/10.1109/JSSC.2021.3109167)]
+> —, "A 112-Gb/s PAM-4 Low-Power Nine-Tap Sliding-Block DFE in a 7-nm FinFET Wireline Receiver," in IEEE Journal of Solid-State Circuits, vol. 57, no. 1, pp. 32-43, Jan. 2022 [[https://sci-hub.jp/10.1109/JSSC.2021.3109167](https://sci-hub.jp/10.1109/JSSC.2021.3109167)]
 
 ![image-20261028220525560](dsp2asic/image-20261028220525560.png)
 
 ![image-20261028220745240](dsp2asic/image-20261028220745240.png)
+
+
+
+
+
+
+
 
 
 ## 1+αD partial FFE response
@@ -96,15 +125,32 @@ The look-ahead multiplexing technique brings the key benefit that the timing con
 ![image-20261117235950522](dsp2asic/image-20261117235950522.png)
 
 
+
+---
+
+> D. Kwon, D. Kim, Y. Choi, Y. Leblebici and G. Kim, "Fixed-Point Implementation Analysis of MLSE Receiver DSP for High-Speed Wireline Transceivers," *2026 IEEE International Symposium on Circuits and Systems (ISCAS)*, Shanghai, China, 2026, pp. 2076-2080, doi: 10.1109/ISCAS66217.2026.11562189.
+
+![image-20261204233507039](dsp2asic/image-20261204233507039.png)
+
+![image-20261204234359135](dsp2asic/image-20261204234359135.png)
+
+For $(1+D)$ partial-response target, i.e. $h_0=h_1=-3,-1,1,3$
+$$
+y_o = h_0+h_1 \in [-6,-4,-2,0,2,4,6]
+$$
+therefore, there are **7** peak in normalized symbol amplitude distribution shown as Fig. 7(c)
+
+
+
 ## MLSE (MLSD) implementation
 
 > D. Kwon, D. Kim, Y. Choi, Y. Leblebici and G. Kim, "Fixed-Point Implementation Analysis of MLSE Receiver DSP for High-Speed Wireline Transceivers," 2026 IEEE International Symposium on Circuits and Systems (ISCAS), Shanghai, China, 2026, pp. 2076-2080, doi: 10.1109/ISCAS66217.2026.11562189.
 >
 > D. Pfaff *et al*., "7.3 A 224Gb/s 3pJ/b 40dB Insertion Loss Transceiver in 3nm FinFET CMOS," *2024 IEEE International Solid-State Circuits Conference (ISSCC)*, San Francisco, CA, USA, 2024, pp. 128-130 [[https://sci-net.xyz/10.1109/ISSCC49657.2024.10454537](https://sci-net.xyz/10.1109/ISSCC49657.2024.10454537)]
 >
-> S. Song, K. D. Choo, T. Chen, S. Jang, M. P. Flynn and Z. Zhang, "A Maximum-Likelihood Sequence Detection Powered ADC-Based Serial Link," in IEEE Transactions on Circuits and Systems I: Regular Papers, vol. 65, no. 7, pp. 2269-2278, July 2018 [[https://sci-hub.ru/10.1109/TCSI.2017.2775619](https://sci-hub.ru/10.1109/TCSI.2017.2775619)]
->
 > H. Yueksel et al., "Design Techniques for High-Speed Multi-Level Viterbi Detectors and Trellis-Coded-Modulation Decoders," in IEEE Transactions on Circuits and Systems I: Regular Papers, vol. 65, no. 10, pp. 3529-3542, Oct. 2018 [[https://sci-hub.ru/10.1109/TCSI.2018.2803735](https://sci-hub.ru/10.1109/TCSI.2018.2803735)]
+>
+> S. Song, K. D. Choo, T. Chen, S. Jang, M. P. Flynn and Z. Zhang, "A Maximum-Likelihood Sequence Detection Powered ADC-Based Serial Link," in IEEE Transactions on Circuits and Systems I: Regular Papers, vol. 65, no. 7, pp. 2269-2278, July 2018 [[https://sci-hub.ru/10.1109/TCSI.2017.2775619](https://sci-hub.ru/10.1109/TCSI.2017.2775619)]
 
 
 <span style="color:white; background-color:black">**Full State MLSD**, **Reduced State MLSD**</span>
@@ -116,7 +162,16 @@ The look-ahead multiplexing technique brings the key benefit that the timing con
 
 
 
-## time-division data conversion
+
+## Phase Accumulator in Custom-Logic
+
+> G. R. Gangasani et al., "A 32 Gb/s Backplane Transceiver With On-Chip AC-Coupling and Low Latency CDR in 32 nm SOI CMOS Technology," in IEEE Journal of Solid-State Circuits, vol. 49, no. 11, pp. 2474-2489, Nov. 2014 [[https://sci-hub.ru/10.1109/JSSC.2014.2340574](https://sci-hub.ru/10.1109/JSSC.2014.2340574)]
+
+![image-20261204220950876](dsp2asic/image-20261204220950876.png)
+
+
+
+## Time-Division Data Conversion
 
 <span style="color:white; background-color:black">**wide_to_narrow**</span>
 
@@ -521,15 +576,7 @@ endfunction
 
 
 
-## Sign Extension In Verilog
 
-> [[https://www.ece.ucdavis.edu/~bbaas/281/notes/Handout.sign.extension.pdf]](https://www.ece.ucdavis.edu/~bbaas/281/notes/Handout.sign.extension.pdf)
-
-![image-20260815014502338](dsp2asic/image-20260815014502338.png)
-
-![image-20260815014531762](dsp2asic/image-20260815014531762.png)
-
-![image-20260815015049513](dsp2asic/image-20260815015049513.png)
 
 
 
@@ -542,6 +589,10 @@ Chen, Kuan-Chang (2022) *Energy-Efficient Receiver Design for High-Speed Interco
 —, "A 60-Gb/s PAM4 Wireline Receiver With 2-Tap Direct Decision Feedback Equalization Employing Track-and-Regenerate Slicers in 28-nm CMOS," in IEEE Journal of Solid-State Circuits, vol. 56, no. 3, pp. 750-762, March 2021, [[https://sci-hub.ru/10.1109/JSSC.2020.3025285](https://sci-hub.ru/10.1109/JSSC.2020.3025285)]
 
 S. Palermo, S. Hoyos, S. Cai, S. Kiran and Y. Zhu, "Analog-to-Digital Converter-Based Serial Links: An Overview," in IEEE Solid-State Circuits Magazine, vol. 10, no. 3, pp. 35-47, Summer 2018 [[https://sci-hub.ru/10.1109/MSSC.2018.2844603](https://sci-hub.ru/10.1109/MSSC.2018.2844603)]
+
+E-Hung Chen, MTK, ISSCC 2026 Forum *F2.3: State-of-the-Art 200+ Gb/s Electrical and Optical Interconnects*
+
+---
 
 K. K. Mishra, Advanced Chip Design: Practical Examples in Verilog. CreateSpace Independent Publishing Platform, 2013
 
@@ -563,6 +614,5 @@ Keshab K. Parhi [[http://www.ece.umn.edu/users/parhi/](http://www.ece.umn.edu/us
 
 謝秉璇. 2019 積體電路設計導論 [[link](https://nthuee.org/archive//%E7%A9%8D%E9%AB%94%E9%9B%BB%E8%B7%AF%E8%A8%AD%E8%A8%88%E5%B0%8E%E8%AB%96/2019%E8%AC%9D%E7%A7%89%E7%92%87/)]
 
-E-Hung Chen, MTK, ISSCC 2026 Forum *F2.3: State-of-the-Art 200+ Gb/s Electrical and Optical Interconnects*
 
 

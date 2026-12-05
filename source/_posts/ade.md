@@ -9,6 +9,14 @@ mathjax: true
 
 
 
+## export verilog model from virtuoso
+
+![image-20261204212638911](ade/image-20261204212638911.png)
+
+<span style="color:blue">Plugins -> simulation -> nc-verilog</span>
+
+
+
 ## Tran options for VCO
 
 > [[https://community.cadence.com/cadence_technology_forums/f/custom-ic-design/15832/how-to-run-the-simulaiton-for-1-ns-step-interval](https://community.cadence.com/cadence_technology_forums/f/custom-ic-design/15832/how-to-run-the-simulaiton-for-1-ns-step-interval)]

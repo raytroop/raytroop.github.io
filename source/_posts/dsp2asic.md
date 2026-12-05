@@ -8,7 +8,7 @@ mathjax: true
 ---
 
 
-Fixed-point (FXP) hardware implementation
+<span style="background-color:yellow">Fixed-point (FXP) hardware implementation</span>
 
 
 ## digital FFE
@@ -27,20 +27,29 @@ Fixed-point (FXP) hardware implementation
 
 
 
-## Reflection Canceller FFE (FFE-R)
+### Floating-tap FFE
 
 > M. Pisati et al., "6.3 A Sub-250mW 1-to-56Gb/s Continuous-Range PAM-4 42.5dB IL ADC/DAC-Based Transceiver in 7nm FinFET," 2019 IEEE International Solid-State Circuits Conference - (ISSCC), San Francisco, CA, USA, 2019, pp. 116-118 [[https://sci-hub.ru/10.1109/ISSCC.2019.8662428](https://sci-hub.ru/10.1109/ISSCC.2019.8662428)]
 >
 > —, "A 243-mW 1.25–56-Gb/s Continuous Range PAM-4 42.5-dB IL ADC/DAC-Based Transceiver in 7-nm FinFET," in IEEE Journal of Solid-State Circuits, vol. 55, no. 1, pp. 6-18, Jan. 2020 [[https://sci-hub.ru/10.1109/JSSC.2019.2936307](https://sci-hub.ru/10.1109/JSSC.2019.2936307)]
 
-a.k.a <span style="background-color:yellow">**Floating-tap FFE**</span>
+a.k.a <span style="background-color:yellow">**Reflection Canceller FFE (FFE-R)**</span>
 
 ![image-20261028220525560](dsp2asic/image-20261028220525560.png)
 
 ![image-20261204232807073](dsp2asic/image-20261204232807073.png)
 
 
+In general, FFE output sample contains contributions from several transmitted symbols due to convolution operation, but the impulse response of a single-tap FFE can
+also approximate a discrete Dirac function
 
+$$
+h_\text{CTLE}[0] \cdot \text{FFE-R}[k] + h_\text{CTLE}[k] = 0 \quad \Longrightarrow \quad \text{FFE-R}[k] = \frac{h_\text{CTLE}[k]}{h_\text{CTLE}[0]}
+$$
+
+where assuming $h_\text{CTLE}[k]$ is reflection cursor
+
+![image-2026-12-05_10-25](dsp2asic/image-2026-12-05_10-25.png)
 
 
 
@@ -110,8 +119,6 @@ The look-ahead multiplexing technique brings the key benefit that the timing con
 
 
 
-
-
 ## 1+αD partial FFE response
 
 > D. Pfaff *et al*., "7.3 A 224Gb/s 3pJ/b 40dB Insertion Loss Transceiver in 3nm FinFET CMOS," *2024 IEEE International Solid-State Circuits Conference (ISSCC)*, San Francisco, CA, USA, 2024, pp. 128-130 [[https://sci-net.xyz/10.1109/ISSCC49657.2024.10454537](https://sci-net.xyz/10.1109/ISSCC49657.2024.10454537)]
@@ -136,9 +143,30 @@ The look-ahead multiplexing technique brings the key benefit that the timing con
 
 For $(1+D)$ partial-response target, i.e. $h_0=h_1=-3,-1,1,3$
 $$
-y_o = h_0+h_1 \in [-6,-4,-2,0,2,4,6]
+y_o = h_0+h_1 \in \{-6,-4,-2,0,2,4,6\}
 $$
 therefore, there are **7** peak in normalized symbol amplitude distribution shown as Fig. 7(c)
+
+
+For $(1+0.25D)$ partial-response target, i.e. $h_0=h_1=-3,-1,1,3$
+$$
+y_o = h_0+h_1 \in \{-3.75,-3.25,-2.75,-2.25,-1.75,-1.25,-0.75,-0.25,
+0.25,0.75,1.25,1.75,2.25,2.75,3.25,3.75\}
+$$
+
+Thus, the original PAM4 signal has 4 amplitude levels, but considering one post-cursor ISI contribution, there are **16** possible output amplitudes.
+
+
+
+---
+
+Assuming *Zero-forcing FFE* are adapted for one-tap DFE with $1+b_1z^{-1}$, then FFE input response is
+
+$$
+X(z^{-1}) H_\text{FFE}(z^{-1}) = 1 + b_1 z^{-1} \quad \Longrightarrow \quad X(z^{-1}) = \frac{1 + b_1 z^{-1}}{H_\text{FFE}(z^{-1})}
+$$
+
+where $H_\text{FFE}$ and $1 + b_1 z^{-1}$ can be obtained from their coefficients
 
 
 
@@ -291,7 +319,143 @@ endmodule
 
 
 
-## MASH 1-1-1 in DSP
+
+
+## RTL Examples
+
+> Wei Yet, MakerCode RTL Challenge [[https://github.com/Weiyet/MakerCode_RTLChallenge](https://github.com/Weiyet/MakerCode_RTLChallenge)]
+
+### decimation_filter
+
+<span style="color:white; background-color:black">**Filter Equation**</span>
+
+```
+filtered[n] = (1*x[n] + 3*x[n-1] + 3*x[n-2] + 1*x[n-3]) / 8
+y[k] = filtered[k*DECIMATION_FACTOR]
+```
+
+```bash
+iverilog -g2012 -o sim.vvp solution.sv tb.sv
+
+vvp sim.vvp +VCDFILE=output.vcd
+
+
+```
+
+
+
+```verilog
+module decimation_filter #(
+    parameter DATA_WIDTH = 8,
+    parameter DECIMATION_FACTOR = 4
+)(
+    input  wire                       clk,
+    input  wire                       reset,
+    input  wire signed [DATA_WIDTH-1:0]    data_in,
+    input  wire                       data_valid_in,
+    output wire signed [DATA_WIDTH-1:0]    data_out,
+    output wire                       data_valid_out
+);
+
+    localparam COUNTER_WIDTH = $clog2(DECIMATION_FACTOR);
+    
+    // FIR filter coefficients: [1, 3, 3, 1] (normalized by 8)
+    reg signed [DATA_WIDTH-1:0] x1, x2, x3;
+    reg signed [DATA_WIDTH+3:0] filtered;
+    reg [COUNTER_WIDTH-1:0] sample_counter;
+    reg valid_out_reg;
+    reg signed [DATA_WIDTH-1:0] output_reg;
+    
+    always @(posedge clk) begin
+        if (reset) begin
+            x1 <= {DATA_WIDTH{1'b0}};
+            x2 <= {DATA_WIDTH{1'b0}};
+            x3 <= {DATA_WIDTH{1'b0}};
+            sample_counter <= {COUNTER_WIDTH{1'b0}};
+            valid_out_reg <= 1'b0;
+            output_reg <= {DATA_WIDTH{1'b0}};
+        end else if (data_valid_in) begin
+            // Update delay line
+            x3 <= x2;
+            x2 <= x1;
+            x1 <= data_in;
+            
+            // Apply FIR filter: (1*x[n] + 3*x[n-1] + 3*x[n-2] + 1*x[n-3]) / 8
+            filtered = data_in + (x1 << 1) + x1 + (x2 << 1) + x2 + x3;
+            
+            // Increment sample counter
+            if (sample_counter == DECIMATION_FACTOR - 1) begin
+                sample_counter <= {COUNTER_WIDTH{1'b0}};
+                valid_out_reg <= 1'b1;
+                output_reg <= filtered >>> 3;  // Divide by 8
+            end else begin
+                sample_counter <= sample_counter + 1'b1;
+                valid_out_reg <= 1'b0;
+            end
+        end else begin
+            valid_out_reg <= 1'b0;
+        end
+    end
+    
+    assign data_out = output_reg;
+    assign data_valid_out = valid_out_reg;
+
+endmodule
+```
+
+Line 34 uses **non-blocking** assignment:
+
+```systemverilog
+x1 <= data_in;   // line 34: scheduled, NOT applied yet
+...
+filtered = data_in + (x1<<1) + x1 + ...;  // line 37: x1 still holds OLD value
+```
+
+Non-blocking assignments don't take effect until the **end** of the current time step (after all the blocking statements in the block have run). So at line 37:
+
+- `x1` still holds its **previous** value — i.e. the sample from the *last* `data_valid_in` cycle, which is `x[n-1]`.
+- `data_in` is the **current** sample, `x[n]`.
+
+They are different values. That's deliberate and necessary for the FIR math to be correct:
+
+```
+filtered = 1*x[n]   + 3*x[n-1] + 3*x[n-2] + 1*x[n-3]
+         = data_in  + 3*x1     + 3*x2     + 1*x3
+```
+
+| Symbol    | Value at line 37 | Filter tap |
+| --------- | ---------------- | ---------- |
+| `data_in` | x[n] (current)   | coeff 1    |
+| `x1`      | x[n-1]           | coeff 3    |
+| `x2`      | x[n-2]           | coeff 3    |
+| `x3`      | x[n-3]           | coeff 1    |
+
+![image-20260619230018566](dsp2asic/image-20260619230018566.png)
+
+
+
+### gray-code
+
+
+
+```verilog
+function automatic logic [3:0] bin2gray(input logic [3:0] bin);
+    bin2gray = bin ^ (bin >> 1);
+endfunction
+```
+
+
+
+```verilog
+function automatic logic [3:0] bin2gray(input logic [3:0] bin);
+    assign bin2gray[3] = bin[3];
+    assign bin2gray[2] = bin[3] ^ bin[2];
+    assign bin2gray[1] = bin[2] ^ bin[1];
+    assign bin2gray[0] = bin[1] ^ bin[0];
+endfunction
+```
+
+### MASH 1-1-1
 
 > MASH-1-1-1 Noise-Shaping Truncator (DLF → DAC) [[https://github.com/raytroop/dsmwk](https://github.com/raytroop/dsmwk)]
 
@@ -439,147 +603,6 @@ with everything in the same units (<span style="color:blue">LSB₈²</span> is c
 
 
 
-
-## RTL module
-
-> Wei Yet, MakerCode RTL Challenge [[https://github.com/Weiyet/MakerCode_RTLChallenge](https://github.com/Weiyet/MakerCode_RTLChallenge)]
-
-### decimation_filter
-
-<span style="color:white; background-color:black">**Filter Equation**</span>
-
-```
-filtered[n] = (1*x[n] + 3*x[n-1] + 3*x[n-2] + 1*x[n-3]) / 8
-y[k] = filtered[k*DECIMATION_FACTOR]
-```
-
-```bash
-iverilog -g2012 -o sim.vvp solution.sv tb.sv
-
-vvp sim.vvp +VCDFILE=output.vcd
-
-
-```
-
-
-
-```verilog
-module decimation_filter #(
-    parameter DATA_WIDTH = 8,
-    parameter DECIMATION_FACTOR = 4
-)(
-    input  wire                       clk,
-    input  wire                       reset,
-    input  wire signed [DATA_WIDTH-1:0]    data_in,
-    input  wire                       data_valid_in,
-    output wire signed [DATA_WIDTH-1:0]    data_out,
-    output wire                       data_valid_out
-);
-
-    localparam COUNTER_WIDTH = $clog2(DECIMATION_FACTOR);
-    
-    // FIR filter coefficients: [1, 3, 3, 1] (normalized by 8)
-    reg signed [DATA_WIDTH-1:0] x1, x2, x3;
-    reg signed [DATA_WIDTH+3:0] filtered;
-    reg [COUNTER_WIDTH-1:0] sample_counter;
-    reg valid_out_reg;
-    reg signed [DATA_WIDTH-1:0] output_reg;
-    
-    always @(posedge clk) begin
-        if (reset) begin
-            x1 <= {DATA_WIDTH{1'b0}};
-            x2 <= {DATA_WIDTH{1'b0}};
-            x3 <= {DATA_WIDTH{1'b0}};
-            sample_counter <= {COUNTER_WIDTH{1'b0}};
-            valid_out_reg <= 1'b0;
-            output_reg <= {DATA_WIDTH{1'b0}};
-        end else if (data_valid_in) begin
-            // Update delay line
-            x3 <= x2;
-            x2 <= x1;
-            x1 <= data_in;
-            
-            // Apply FIR filter: (1*x[n] + 3*x[n-1] + 3*x[n-2] + 1*x[n-3]) / 8
-            filtered = data_in + (x1 << 1) + x1 + (x2 << 1) + x2 + x3;
-            
-            // Increment sample counter
-            if (sample_counter == DECIMATION_FACTOR - 1) begin
-                sample_counter <= {COUNTER_WIDTH{1'b0}};
-                valid_out_reg <= 1'b1;
-                output_reg <= filtered >>> 3;  // Divide by 8
-            end else begin
-                sample_counter <= sample_counter + 1'b1;
-                valid_out_reg <= 1'b0;
-            end
-        end else begin
-            valid_out_reg <= 1'b0;
-        end
-    end
-    
-    assign data_out = output_reg;
-    assign data_valid_out = valid_out_reg;
-
-endmodule
-```
-
-Line 34 uses **non-blocking** assignment:
-
-```systemverilog
-x1 <= data_in;   // line 34: scheduled, NOT applied yet
-...
-filtered = data_in + (x1<<1) + x1 + ...;  // line 37: x1 still holds OLD value
-```
-
-Non-blocking assignments don't take effect until the **end** of the current time step (after all the blocking statements in the block have run). So at line 37:
-
-- `x1` still holds its **previous** value — i.e. the sample from the *last* `data_valid_in` cycle, which is `x[n-1]`.
-- `data_in` is the **current** sample, `x[n]`.
-
-They are different values. That's deliberate and necessary for the FIR math to be correct:
-
-```
-filtered = 1*x[n]   + 3*x[n-1] + 3*x[n-2] + 1*x[n-3]
-         = data_in  + 3*x1     + 3*x2     + 1*x3
-```
-
-| Symbol    | Value at line 37 | Filter tap |
-| --------- | ---------------- | ---------- |
-| `data_in` | x[n] (current)   | coeff 1    |
-| `x1`      | x[n-1]           | coeff 3    |
-| `x2`      | x[n-2]           | coeff 3    |
-| `x3`      | x[n-3]           | coeff 1    |
-
-![image-20260619230018566](dsp2asic/image-20260619230018566.png)
-
-
-
-### gray-code
-
-
-
-```verilog
-function automatic logic [3:0] bin2gray(input logic [3:0] bin);
-    bin2gray = bin ^ (bin >> 1);
-endfunction
-```
-
-
-
-```verilog
-function automatic logic [3:0] bin2gray(input logic [3:0] bin);
-    assign bin2gray[3] = bin[3];
-    assign bin2gray[2] = bin[3] ^ bin[2];
-    assign bin2gray[1] = bin[2] ^ bin[1];
-    assign bin2gray[0] = bin[1] ^ bin[0];
-endfunction
-```
-
-
-
-
-
-
-
 ## reference
 
 Chen, Kuan-Chang (2022) *Energy-Efficient Receiver Design for High-Speed Interconnects.* Dissertation (Ph.D.), California Institute of Technology. [[https://thesis.caltech.edu/14318/09/chen_kuan-chang_2022_thesis_final.pdf](https://thesis.caltech.edu/14318/09/chen_kuan-chang_2022_thesis_final.pdf)]
@@ -601,8 +624,6 @@ Brown, Stephen, and Zvonko Vranesic. Fundamentals of Digital Logic with Verilog 
 X. Yang, Integrated Circuit Design: IC Design Flow and Project-Based Learning, 1st edition. Boca Raton: CRC Press, 2024
 
 ---
-
-Wei Yet, MakerCode RTL Challenge [[https://github.com/Weiyet/MakerCode_RTLChallenge](https://github.com/Weiyet/MakerCode_RTLChallenge)]
 
 Bevan Baas, EEC281 VLSI Digital Signal Processing,  [[https://www.ece.ucdavis.edu/~bbaas/281/](https://www.ece.ucdavis.edu/~bbaas/281/)]
 

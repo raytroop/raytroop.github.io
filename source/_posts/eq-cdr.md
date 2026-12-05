@@ -616,15 +616,6 @@ MMPD infers the channel response from baud-rate samples of the received data, th
 $E[y_k\cdot d_{k+1}] = E[y_{k-1}\cdot d_{k}] = h_{-1}$
 
 
----
-
-> W. D. Warner and A. E. Zortea, "Gain calibration for a Mueller-Muller type timing error detector," U.S. Patent 8,693,596 B1, Apr. 8, 2014. [[https://patents.google.com/patent/US8693596B1/en](https://patents.google.com/patent/US8693596B1/en)]
-
-Variations of the classic MM TED
-
-
-
-
 
 ### SS-MMPD
 
@@ -633,23 +624,21 @@ Variations of the classic MM TED
 
 ![image-20240808001449664](eq-cdr/image-20240808001449664.png)
 
-> ![image-20260112221328785](eq-cdr/image-20260112221328785.png)
+![image-20260112221328785](eq-cdr/image-20260112221328785.png)
 
 ![image-20260320230335447](eq-cdr/image-20260320230335447.png)
-
-> [[https://people.engr.tamu.edu/spalermo/ecen689/lecture12_ee720_cdrs.pdf](https://people.engr.tamu.edu/spalermo/ecen689/lecture12_ee720_cdrs.pdf)]
->
-> ![image-20240808001501485](eq-cdr/image-20240808001501485.png)
-
-
-
-> ![image-20260315215701263](eq-cdr/image-20260315215701263.png)
->
-> ![image-20260315215014444](eq-cdr/image-20260315215014444.png)
 
 
 
 ---
+
+> Sam Palermo, ECEN720: High-Speed Links Circuits and Systems Spring 2025 Lecture 12: CDRs [[https://people.engr.tamu.edu/spalermo/ecen689/lecture12_ee720_cdrs.pdf](https://people.engr.tamu.edu/spalermo/ecen689/lecture12_ee720_cdrs.pdf)]
+
+![image-20261205134808461](eq-cdr/image-20261205134808461.png)
+
+![image-20260315215014444](eq-cdr/image-20260315215014444.png)
+
+
 
 ---
 
@@ -670,13 +659,29 @@ $$
 
 ---
 
----
-
 > Rhee, Woogeun, and Zhiping Yu. *Phase-Locked Loops: System Perspectives and Circuit Design Aspects*. John Wiley & Sons, 2024.
 
 ![image-20261003225432249](eq-cdr/image-20261003225432249.png)
 
+---
 
+> W. D. Warner and A. E. Zortea, "Gain calibration for a Mueller-Muller type timing error detector," U.S. Patent 8,693,596 B1, Apr. 8, 2014. [[https://patents.google.com/patent/US8693596B1/en](https://patents.google.com/patent/US8693596B1/en)]
+
+<span style="color:white; background-color:black">**High-efficiency hardware implementation**</span>
+
+Following Spagna et al., the phase error is expressed as
+$$
+\Delta T_n = \text{D}_\text{n}\textcolor{red}{\times} \text{D}_\text{n-1}\textcolor{red}{\times} (\text{ERR}_\text{n}\textcolor{red}{-}\text{ERR}_\text{n-1})
+$$
+which need **1 subtraction** and **2 multiplication**
+
+![image-20261205143353350](eq-cdr/image-20261205143353350.png)
+
+Eq. 3 is equivalent with
+$$
+\Delta T_n =  \text{ERR}_\text{n}\textcolor{red}{\times} (\text{D}_\text{n-1} \textcolor{red}{-} \text{D}_\text{n+1})
+$$
+**which save 1 multiplication operation**
 
 
 

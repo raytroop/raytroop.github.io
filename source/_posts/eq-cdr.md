@@ -419,7 +419,7 @@ note $e_n = dLev_n-y_n$
 
 
 
-## Bang-Bang CDR
+## Bang-Bang TED
 
 >  ***Alexander PD*** or ***!!PD***
 
@@ -532,7 +532,7 @@ plt.show()
 
 
 
-## Mueller-Muller CDR
+## Mueller-Muller TED
 
 > Faisal A. Musa. "HIGH-SPEED BAUD-RATE CLOCK RECOVERY" [[https://www.eecg.utoronto.ca/~tcc/thesis-musa-final.pdf](https://www.eecg.utoronto.ca/~tcc/thesis-musa-final.pdf)]
 >
@@ -542,9 +542,12 @@ plt.show()
 >
 > Jaeduk Han, "Design and Automatic Generation of 60Gb/s Wireline Transceivers" [[https://www2.eecs.berkeley.edu/Pubs/TechRpts/2019/EECS-2019-143.pdf](https://www2.eecs.berkeley.edu/Pubs/TechRpts/2019/EECS-2019-143.pdf)]
 >
-> S. Kim, K. K. Tokgoz and G. Kim, "Modeling and Simulation of Mueller-Muller Clock Data Recovery System for PAM-4 Wireline Transceivers," *2025 IEEE/IEIE International Conference on Consumer Electronics-Asia (ICCE-Asia)*, Busan, Korea, Republic of, 2025, pp. 1-3, doi: 10.1109/ICCE-Asia67487.2025.11263607
+> S. Kim, K. K. Tokgoz and G. Kim, "Modeling and Simulation of Mueller-Muller Clock Data Recovery System for PAM-4 Wireline Transceivers," *2025 IEEE/IEIE International Conference on Consumer Electronics-Asia (ICCE-Asia)*, Busan, Korea, Republic of, 2025, pp. 1-3 [[https://sci-net.xyz/10.1109/ICCE-Asia67487.2025.11263607](https://sci-net.xyz/10.1109/ICCE-Asia67487.2025.11263607)]
 
 ![image-20260316001106973](eq-cdr/image-20260316001106973.png)
+
+
+<span style="color:blue">In digital implementations, when the analog samples $X_k$ are unavailable, the sampled error $E_k$ is used instead, with its sign serving as the timing error indicator</span>
 
 ![image-20260316001435496](eq-cdr/image-20260316001435496.png)
 
@@ -610,7 +613,16 @@ MMPD infers the channel response from baud-rate samples of the received data, th
 
 ![image-20260112220639499](eq-cdr/image-20260112220639499.png)
 
-> note $E[y_k\cdot d_{k+1}] = E[y_{k-1}\cdot d_{k}] = h_{-1}$
+$E[y_k\cdot d_{k+1}] = E[y_{k-1}\cdot d_{k}] = h_{-1}$
+
+
+---
+
+> W. D. Warner and A. E. Zortea, "Gain calibration for a Mueller-Muller type timing error detector," U.S. Patent 8,693,596 B1, Apr. 8, 2014. [[https://patents.google.com/patent/US8693596B1/en](https://patents.google.com/patent/US8693596B1/en)]
+
+Variations of the classic MM TED
+
+
 
 
 

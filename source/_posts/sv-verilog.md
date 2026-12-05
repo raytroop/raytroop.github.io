@@ -626,7 +626,7 @@ assign threshold_neg = -threshold_pos;
 
 
 
-## 2’s complement to offset binary
+## 2's complement to offset binary
 
 ```verilog
 logic signed [7:0] ds;

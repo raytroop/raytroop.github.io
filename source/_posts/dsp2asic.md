@@ -44,7 +44,7 @@ In general, FFE output sample contains contributions from several transmitted sy
 also approximate a discrete Dirac function
 
 $$
-h_\text{CTLE}[0] \cdot \text{FFE-R}[k] + h_\text{CTLE}[k] = 0 \quad \Longrightarrow \quad \text{FFE-R}[k] = \frac{h_\text{CTLE}[k]}{h_\text{CTLE}[0]}
+h_\text{CTLE}[0] \cdot \text{FFE-R}[k] + h_\text{CTLE}[k] = 0 \quad \Longrightarrow \quad \text{FFE-R}[k] = -\frac{h_\text{CTLE}[k]}{h_\text{CTLE}[0]}
 $$
 
 where assuming $h_\text{CTLE}[k]$ is reflection cursor

@@ -369,6 +369,8 @@ There are overlap between clk6UI_ph0UI and clk36UI_ph0UI, clk36UI_ph12UI, clk36U
 
 ![image-20261009070618262](ti-adc/image-20261009070618262.png)
 
+<span style="color:blue">Reading out all sub-ADC outputs simultaneously introduces additional latency, which can be reduced by staggered readout in successive groups</span>
+
 
 
 

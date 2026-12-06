@@ -442,7 +442,7 @@ plt.show()
 $$
 \boxed{\color{red}|\text{DJ}| \leq  (1+\textcolor{gray}{|\text{DNL}_p|} + |\text{INL}_{pp}|)\times T_\text{LSB}}
 $$
-The DNL contribution may be implicitly accounted for by $\text{INL}_{pp}$, as in *Wang JSSC 2023* and *Mishra JSSC 2023*
+<span style="color:blue">The DNL contribution may be implicitly accounted for by $\text{INL}_{pp}$, as in *Wang JSSC 2023* and *Mishra JSSC 2023*</span>
 
 ![DJ_PI_DNL_INL_QN.drawio](pi-cdr/DJ_PI_DNL_INL_QN.drawio.svg)
 
@@ -452,7 +452,7 @@ The DNL contribution may be implicitly accounted for by $\text{INL}_{pp}$, as in
 
 ![image-20261206090715688](pi-cdr/image-20261206090715688.png)
 $$
-\boxed{\color{red}|\text{DJ}| \leq  (1+\mathbf{\textcolor{black}{|\text{DNL}_p|}} + |\text{INL}_{pp}|)\times T_\text{LSB}}
+|\text{DJ}| \leq  (1+\mathbf{\textcolor{gray}{|\text{DNL}_p|}} + |\text{INL}_{pp}|)\times T_\text{LSB}
 $$
 
 

@@ -184,18 +184,17 @@ $$
 
 
 
-## Feedforward Compensation with $C_\text{FF}$
+## Feedforward Capacitors $C_\text{FF}$
 
 > Application Report SBVA042–July 2014, Pros and Cons of Using a Feedforward Capacitor with a Low-Dropout Regulator [[https://www.ti.com/lit/an/sbva042/sbva042.pdf](https://www.ti.com/lit/an/sbva042/sbva042.pdf)]
 >
 > LDO Basics: Noise – How a Feed-forward Capacitor Improves System Performance [[https://www.ti.com/document-viewer/lit/html/SSZTA13](https://www.ti.com/document-viewer/lit/html/SSZTA13)]
 >
 > LDO Basics: Noise – How a Noise-reduction Pin Improves System Performance [[https://www.ti.com/document-viewer/lit/html/SSZTA40](https://www.ti.com/document-viewer/lit/html/SSZTA40)]
+>
+> Hermogenes Escala, Why Feedforward Capacitors Deserve a Spot in Designs: Tiny Component, Giant Leap [[https://www.analog.com/en/resources/technical-articles/why-feedforward-capacitors-deserve-a-spot-in-designs.html](https://www.analog.com/en/resources/technical-articles/why-feedforward-capacitors-deserve-a-spot-in-designs.html)]
 
-
-- Improved Noise
-- Improved Stability and Transient Response
-- Improved PSRR
+By introducing a high-frequency path in the feedback loop, they enable faster response to dynamic changes, reduce output noise, and improve overall stability
 
 ![outCc.drawio](ldo/outCc.drawio.svg)
 
@@ -212,14 +211,29 @@ A_{V2}\beta &= \frac{g_mR_2(1+sR_1C_{FF})}{s^2R_1R_2C_{FF}C_L+s[(R_1+R_2)C_L+R_1
 
 That is, adding a $C_{FF}$ also introduces a zero ($\omega_z$) and pole ($\omega_p$) into the *LDO feedback loop*
 
-$$\begin{align}
-\omega_{po} &= \frac{1}{(R_1+R_2)C_L} \\
-\omega_z &= \frac{1}{R_1C_{FF}} \\
-\omega_{p} &= \frac{1}{(R_1 \parallel R_2)C_{FF}}
-\end{align}$$
+$$
+\omega_{po} = \frac{1}{(R_1+R_2)C_L} \qquad\qquad \omega_z = \frac{1}{R_1C_{FF}} \qquad\qquad \omega_{p} = \frac{1}{(R_1 \parallel R_2)C_{FF}}
+$$
 
 
 
+---
+
+<span style="color:white; background-color:black">**Figure 2. Impact of feedforward capacitor on loop gain performance**</span>
+
+![img](ldo/tech-article-927595-fig-02.jpg)
+
+| Curve      | Quantity                                      | Vertical axis |
+| ---------- | --------------------------------------------- | ------------- |
+| Dark blue  | Loop gain magnitude with $C_{\mathrm{FF}}$    | Left (dB)     |
+| Light blue | Loop gain magnitude without $C_{\mathrm{FF}}$ | Left (dB)     |
+| Dark red   | Phase with $C_{\mathrm{FF}}$                  | Right (°)     |
+| Light red  | Phase without $C_{\mathrm{FF}}$               | Right (°)     |
+
+| Parameter | Without $C_{\mathrm{FF}}$ | With $C_{\mathrm{FF}}$ |
+| --------- | ------------------------- | ---------------------- |
+| \(f_u\)   | ≈14 kHz                   | ≈15 kHz                |
+| PM        | ≈25°                      | ≈55°                   |
 
 
 
@@ -228,8 +242,7 @@ $$\begin{align}
 ![nmos_slave_psrr.drawio](ldo/nmos_slave_psrr.drawio.svg)
 
 $$\begin{align}
-\frac{V_g}{V_i} &=\frac{R||\frac{1}{s(C_g+C_{gs})}}{R||\frac{1}{s(C_g+C_{gs})}+\frac{1}{sC_{gd}}} \\
-&= \frac{sRC_{gd}}{sR(C+C_{gd}+C_{gs})+1} \\
+\frac{V_g}{V_i} &=\frac{R||\frac{1}{s(C_g+C_{gs})}}{R||\frac{1}{s(C_g+C_{gs})}+\frac{1}{sC_{gd}}} = \frac{sRC_{gd}}{sR(C+C_{gd}+C_{gs})+1} \\
 \frac{V_g}{V_i} &= -\frac{sC_{ds}+g_{ds}}{sC_{gs}+g_m}
 \end{align}$$
 

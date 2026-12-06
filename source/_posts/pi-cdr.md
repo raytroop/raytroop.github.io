@@ -422,29 +422,80 @@ plt.show()
 
 ## PI static & dynamic linearity
 
-> A. K. Mishra, Y. Li, P. Agarwal and S. Shekhar, "17.7 A 9b-Linear 14GHz Integrating-Mode Phase Interpolator in 5nm FinFET Process," *2022 IEEE International Solid-State Circuits Conference (ISSCC)*, San Francisco, CA, USA, 2022, pp. 1-3, [[https://sci-hub.jp/10.1109/ISSCC42614.2022.9731703](https://sci-hub.jp/10.1109/ISSCC42614.2022.9731703)]
->
-> —, "Improving Linearity in CMOS Phase Interpolators," in *IEEE Journal of Solid-State Circuits*, vol. 58, no. 6, pp. 1623-1635, June 2023, [[https://sci-net.xyz/10.1109/JSSC.2023.3243305](https://sci-net.xyz/10.1109/JSSC.2023.3243305)]
->
 > Wang, Zhaowen. *Efficient and High-Performance Clocking Circuits for High-Speed Data Links*. 2022. Columbia University, PhD dissertation. *Academic Commons*,[[https://academiccommons.columbia.edu/doi/10.7916/g3f1-4e71](https://academiccommons.columbia.edu/doi/10.7916/g3f1-4e71)]
+>
+> —, "Multi-Phase Clock Generation for Phase Interpolation With a Multi-Phase, Injection-Locked Ring Oscillator and a Quadrature DLL," in *IEEE Journal of Solid-State Circuits*, vol. 57, no. 6, pp. 1776-1787, June 2022, doi: 10.1109/JSSC.2021.3124486
+>
+> —, "A Very High Linearity Twin Phase Interpolator With a Low-Noise and Wideband Delta Quadrature DLL for High-Speed Data Link Clocking," in *IEEE Journal of Solid-State Circuits*, vol. 58, no. 4, pp. 1172-1184, April 2023 [[https://sci-hub.ru/10.1109/JSSC.2022.3197061](https://sci-hub.ru/10.1109/JSSC.2022.3197061)]
 
 
 
 ### sampling offset due to PI nonlinearity
 
 > E. Monaco, G. Anzalone, G. Albasini, S. Erba, M. Bassi and A. Mazzanti, "A 2–11 GHz 7-Bit High-Linearity Phase Rotator Based on Wideband Injection-Locking Multi-Phase Generation for High-Speed Serial Links in 28-nm CMOS FDSOI," in *IEEE Journal of Solid-State Circuits*, vol. 52, no. 7, pp. 1739-1752, July 2017 [[https://sci-hub.jp/10.1109/JSSC.2017.2702742](https://sci-hub.jp/10.1109/JSSC.2017.2702742)]
+>
+> A. K. Mishra, Y. Li, P. Agarwal and S. Shekhar, "17.7 A 9b-Linear 14GHz Integrating-Mode Phase Interpolator in 5nm FinFET Process," *2022 IEEE International Solid-State Circuits Conference (ISSCC)*, San Francisco, CA, USA, 2022, pp. 1-3 [[https://sci-hub.jp/10.1109/ISSCC42614.2022.9731703](https://sci-hub.jp/10.1109/ISSCC42614.2022.9731703)]
+>
+> —, "Improving Linearity in CMOS Phase Interpolators," in *IEEE Journal of Solid-State Circuits*, vol. 58, no. 6, pp. 1623-1635, June 2023 [[https://sci-net.xyz/10.1109/JSSC.2023.3243305](https://sci-net.xyz/10.1109/JSSC.2023.3243305)]
 
-
-
-![image-20261025184806969](pi-cdr/image-20261025184806969.png)
+**maximum deterministic jitter from the PI nonlinearity**
 $$
-\boxed{\color{red}|\text{DJ}| \leq T_{LSB} (1+\max(\text{DNL}) + \text{INL}_\text{pk-pk})}
+\boxed{\color{red}|\text{DJ}| \leq  (1+\textcolor{gray}{|\text{DNL}_p|} + |\text{INL}_{pp}|)\times T_\text{LSB}}
 $$
+The DNL contribution may be implicitly accounted for by $\text{INL}_{pp}$, as in *Wang JSSC 2023* and *Mishra JSSC 2023*
 
 ![DJ_PI_DNL_INL_QN.drawio](pi-cdr/DJ_PI_DNL_INL_QN.drawio.svg)
 
 
-### PI rotation (dynamic operation) & rotation spur
+
+<span style="color:white; background-color:black">**Monaco JSSC2017**</span>
+
+![image-20261206090715688](pi-cdr/image-20261206090715688.png)
+$$
+\boxed{\color{red}|\text{DJ}| \leq  (1+\mathbf{\textcolor{black}{|\text{DNL}_p|}} + |\text{INL}_{pp}|)\times T_\text{LSB}}
+$$
+
+
+
+
+<span style="color:white; background-color:black">**Wang JSSC2022 & 2022 PhD dissertation**</span>
+
+![image-20261206094621756](pi-cdr/image-20261206094621756.png)
+$$
+|\text{DJ}| \leq  (1+\mathbf{\textcolor{gray}{|\text{DNL}_p|}} + |\text{INL}_{pp}|)\times T_\text{LSB}
+$$
+
+<span style="color:white; background-color:black">**Wang JSSC2023**</span>
+
+![image-20261206091028650](pi-cdr/image-20261206091028650.png)
+$$
+|\text{DJ}| \leq  (1+\cancel{\textcolor{gray}{|\text{DNL}_p|}} + |\text{INL}_{pp}|)\times T_\text{LSB}
+$$
+
+<span style="color:blue">$\text{DNL}$ is absorded into $\text{INL}_{pp}$</span>
+
+
+
+
+<span style="color:white; background-color:black">**Mishra ISSCC2022**</span>
+
+![image-20261206095709891](pi-cdr/image-20261206095709891.png)
+$$
+|\text{DJ}| \leq  (1+\mathbf{\textcolor{gray}{|\text{DNL}_p|}} + |\text{INL}_{pp}|)\times T_\text{LSB}
+$$
+
+
+
+<span style="color:white; background-color:black">**Mishra JSSC2023**</span>
+
+![image-20261206100408049](pi-cdr/image-20261206100408049.png)
+$$
+|\text{DJ}| \leq  (1+\cancel{\textcolor{gray}{|\text{DNL}_p|}} + |\text{INL}_{pp}|)\times T_\text{LSB}
+$$
+
+
+
+### PI rotation for Frequency Shifting
 
 ![image-20260919083229868](pi-cdr/image-20260919083229868.png)
 

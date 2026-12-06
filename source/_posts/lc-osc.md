@@ -1813,7 +1813,13 @@ Higher temperature normally reduces carrier mobility, increasing the accumulatio
 
 > When used as selectable temperature-compensation capacitors, MOS varactors are biased on the **high-capacitance accumulation plateau** or the **low-capacitance plateau** of C-V curve. These bias points **minimize control-voltage sensitivity and reduce capacitance drift caused by temperature-induced C-V shifts**
 
+---
 
+<span style="color:white; background-color:black">**tempC coverage table**</span>
+
+![image-20261206220307676](lc-osc/image-20261206220307676.png)
+
+min TempC should be greater than max Dfosc
 
 
 

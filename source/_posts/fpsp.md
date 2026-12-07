@@ -133,6 +133,22 @@ Different notations can be used to represent different fractional formats
 
 ![image-20260810120058735](fpsp/image-20260810120058735.png)
 
+For an S$W.F$ two's-complement fixed-point number,
+
+$$
+\boxed{x_{\mathrm{real}}=x_{\mathrm{signed}}\cdot 2^{-F}}
+$$
+$$
+\boxed{-2^{W-F-1}\leq x\leq 2^{W-F-1}-2^{-F}}
+$$
+There is no mathematical requirement that $W \geq F$
+
+In SystemVerilog, S5.7 is represented by a 5-bit signed vector with an implicit scaling factor of $2^{-7}$
+
+```systemverilog
+logic signed [4:0] coef;  // S5.7
+```
+
 
 
 

@@ -375,6 +375,14 @@ There are three major ***MMSE***-based algorithms:
 
 ![image-20260303004118430](eq-cdr/image-20260303004118430.png)
 
+Assuming a **positive linear gain** from $V_{\mathrm{TX}}$ to $y_n$, the gradient sign reduces to
+
+$$
+\operatorname{Sign}\left(\frac{\partial y_n}{\partial w_n^k}\right) =\operatorname{Sign}(d_{n-k})
+$$
+
+
+
 ![image-20260313001119286](eq-cdr/image-20260313001119286.png)
 $$
 dLev_{n+1} = dLev_n - \frac{\Delta_{dLev}}{2}\left(\frac{\partial e_n^2}{\partial dLev_n}\right) = dLev_n - \Delta _{dLev} e_n\left(\frac{\partial (dLev_n-y_n)}{\partial dLev_n}\right) = \color{red} dLev_n - \Delta _{dLev} e_n

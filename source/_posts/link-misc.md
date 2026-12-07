@@ -21,6 +21,14 @@ mathjax: true
 
 
 
+## Pseudo-Random Binary Sequence(PRBS)
+
+> Ali Sheikholeslami, ISSCC 2008 Tutorial, *Basics of Chip-to-Chip and Backplane Signaling*
+
+![image-20261208000635287](link-misc/image-20261208000635287.png)
+
+![image-20261208000707433](link-misc/image-20261208000707433.png)
+
 
 
 ## Unipolar & Bipolar Non-Return-to-Zero (NRZ)

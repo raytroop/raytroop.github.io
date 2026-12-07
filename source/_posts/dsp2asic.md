@@ -140,7 +140,7 @@ To further **relax the timing constraint of a feedback loop involving multiplexe
 
 
 
-## 1+αD partial FFE response
+## 1+αD Partial Response
 
 > D. Pfaff *et al*., "7.3 A 224Gb/s 3pJ/b 40dB Insertion Loss Transceiver in 3nm FinFET CMOS," *2024 IEEE International Solid-State Circuits Conference (ISSCC)*, San Francisco, CA, USA, 2024, pp. 128-130 [[https://sci-net.xyz/10.1109/ISSCC49657.2024.10454537](https://sci-net.xyz/10.1109/ISSCC49657.2024.10454537)]
 >
@@ -191,7 +191,49 @@ where $H_\text{FFE}$ and $1 + b_1 z^{-1}$ can be obtained from their coefficient
 
 
 
-## MLSE (MLSD) implementation
+---
+
+| Target           | Precursor | Main cursor | Postcursor 1 | Postcursor 2+ |
+| ---------------- | --------- | ----------- | ------------ | ------------- |
+| Conventional FFE | 0         | 1           | 0            | 0             |
+| $1+0.5D$         | 0         | 1           | 0.5          | 0             |
+| $1+D$            | 0         | 1           | 1            | 0             |
+
+For conventional FFE adaptation,
+$$
+e_n=d_n-y_n \qquad \qquad  w_k(n+1)=w_k(n)+\mu e_nx_{n-k}
+$$
+
+For partial-response FFE adaptation, simply change the desired response to
+
+$$
+r_n=d_n+\alpha d_{n-1}
+$$
+
+Therefore,
+
+$$
+\boxed{e_n=d_n+\alpha d_{n-1}-y_n}
+$$
+
+The LMS update remains unchanged.
+
+$$
+\boxed{ w_k(n+1)=w_k(n)+ \mu\left(d_n+\alpha d_{n-1}-y_n\right)x_{n-k} }
+$$
+
+The corresponding objective function is
+$$
+J(\mathbf w)= E\left[\left(y_n-d_n-\alpha d_{n-1}\right)^2\right]
+$$
+
+**Only the error generation logic needs to change.**
+
+
+
+
+
+## MLSD (MLSE) implementation
 
 > D. Kwon, D. Kim, Y. Choi, Y. Leblebici and G. Kim, "Fixed-Point Implementation Analysis of MLSE Receiver DSP for High-Speed Wireline Transceivers," 2026 IEEE International Symposium on Circuits and Systems (ISCAS), Shanghai, China, 2026, pp. 2076-2080, doi: 10.1109/ISCAS66217.2026.11562189.
 >

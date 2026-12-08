@@ -286,7 +286,10 @@ Its main limitation is that accurate phase detection relies on the input clocks 
 >
 > —, "A 112-Gb/s PAM-4 Long-Reach Wireline Transceiver Using a 36-Way Time-Interleaved SAR ADC and Inverter-Based RX Analog Front-End in 7-nm FinFET," in IEEE Journal of Solid-State Circuits, vol. 56, no. 1, pp. 7-18, Jan. 2021 [[https://sci-hub.ru/10.1109/JSSC.2020.3024261](https://sci-hub.ru/10.1109/JSSC.2020.3024261)]
 
- It is important to note that any DCD in the output of the PI will translate into the IQ error at the output of the divide-by-6 block.
+
+<span style="color:white; background-color:black">**duty cycle detection**</span>
+
+It is important to note that any DCD in the output of the PI will translate into the IQ error at the output of the divide-by-6 block.
 
 IQ correction of the 2.333-GHz clocks is carried out by adjusting the **duty cycle** after the PI
 
@@ -304,6 +307,9 @@ $$
 \boxed{\text{SP} - \text{SN} = \text{1Lo} - \text{1Hi}}
 $$
 
+---
+
+<span style="color:blue">The XOR output is typically low-pass filtered at ~50 MHz before being fed to the calibration comparator</span>
 
 
 ## calibration ADC based skew detection

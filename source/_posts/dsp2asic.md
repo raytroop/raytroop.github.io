@@ -28,7 +28,30 @@ mathjax: true
 
 
 
+###  Parallel implementation
+
 ![image-20261205155703119](dsp2asic/image-20261205155703119.png)
+
+<span style="background-color:yellow">word boundary can be handled by flip-flops, which latch data from previous word</span>
+
+```systemverilog
+// Register three consecutive 1-bit symbols at end of word
+reg data0;
+reg data1;
+reg data2;
+
+always @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+        data0 <= 1'b0;
+        data1 <= 1'b0;
+        data2 <= 1'b0;
+    end else begin
+        data0 <= din[29];
+        data1 <= din[30];
+        data2 <= din[31];
+    end
+end
+```
 
 
 

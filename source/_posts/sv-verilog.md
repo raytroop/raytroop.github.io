@@ -649,6 +649,25 @@ Here, **+128 describes the mathematical mapping**. The implementation simply inv
 
 
 
+## 2's complement to segmented code
+
+signed 7b binary to unsigned 8bit segmented code (3bit thermometer + 5bit binary)
+
+```systemverilog
+logic signed [6:0] data_out;
+logic [7:0] data_out_seg
+
+// Two's-complement to offset-binary conversion, simply invert the MSB.
+wire [6:0] offset = {~data_out[6], data_out[5:0]};
+wire [2:0] thermo = {&offset[6:5], offset[6], |offset[6:5]}
+
+assign data_out_seg = {thermo, offset[4:0]}
+```
+
+
+
+
+
 ## What the synthesized adders show
 
 The following examples retain the original Design Compiler screenshots and mapped netlists. They illustrate how operand extension changes the Boolean function. Exact cell mapping depends on the synthesis tool, cell library, constraints, and optimization settings.
@@ -871,7 +890,29 @@ Manual extension makes the bits explicit, but does not by itself make an express
 
 
 
-### Bitwise AND, logical AND, and reduction AND
+## Part-select preserve bit ordering
+
+
+
+```systemverilog
+logic [1:0] b;
+
+wire [1:0] up      = b[0 +: 2];      // {b[1], b[0]}
+wire [1:0] down    = b[1 -: 2];      // {b[1], b[0]}
+wire [1:0] swapped = {b[0], b[1]};   // Explicitly reverses the bits
+```
+
+
+
+| Assignment          | `a[1]` receives | `a[0]` receives |
+| ------------------- | --------------- | --------------- |
+| `a = {b[0], b[1]};` | `b[0]`          | `b[1]`          |
+| `a = b[0 +: 2];`    | `b[1]`          | `b[0]`          |
+| `a = b[1 -: 2];`    | `b[1]`          | `b[0]`          |
+
+
+
+## Bitwise AND, logical AND, and reduction AND
 
 | Expression | Meaning |
 | --- | --- |
@@ -944,7 +985,7 @@ endmodule
 
 Verilog also supports the compiler directive `` `timescale 100ps/10fs ``. Unlike module-local declarations, a directive affects subsequent source text according to compilation-unit boundaries and source order.
 
-#### Different local time units
+### Different local time units
 
 This example fixes the display unit to 10 ps while giving each module its own scheduling precision:
 

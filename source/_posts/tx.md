@@ -877,6 +877,8 @@ Thus, by **controlling the buffer state of fullness** it is possible to precisel
 
 
 
+
+
 ## Peak Power Constraint of TX FIR
 
 > Kevin Zheng , Circuit Insights @ ISSCC2025: Circuits for Wireline Communications [[https://youtu.be/8NZl81Dj45M&t=829](https://youtu.be/8NZl81Dj45M&t=829)]

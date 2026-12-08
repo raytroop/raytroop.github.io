@@ -151,41 +151,18 @@ $$
 
 
 
-## Skew Calibration Techniques
+## Autocorrelation-based Skew Calibration
 
-Timing-skew calibration has two separate tasks: **detect the relative sampling-time errors**, then **correct the sampling instants or the resulting digital errors**. Foreground/background describes when estimation runs; analog/digital describes where correction occurs. A digital detector driving a variable delay line is a mixed-signal calibration loop.
+> B. Razavi, "Problem of timing mismatch in interleaved ADCs," Proceedings of the IEEE 2012 Custom Integrated Circuits Conference, San Jose, CA, USA, 2012, pp. 1-8, doi: 10.1109/CICC.2012.6330655. [[https://www.seas.ucla.edu/brweb/papers/Conferences/BRCICC12.pdf](https://www.seas.ucla.edu/brweb/papers/Conferences/BRCICC12.pdf)]
+>
+> —, "Design Considerations for Interleaved ADCs," in IEEE Journal of Solid-State Circuits, vol. 48, no. 8, pp. 1806-1817, Aug. 2013, doi: 10.1109/JSSC.2013.2258814 [[https://www.seas.ucla.edu/brweb/papers/Journals/BRAug13.pdf](https://www.seas.ucla.edu/brweb/papers/Journals/BRAug13.pdf)]
+>
+> H. Wei, P. Zhang, B. D. Sahoo and B. Razavi, "An 8 Bit 4 GS/s 120 mW CMOS ADC," in IEEE Journal of Solid-State Circuits, vol. 49, no. 8, pp. 1751-1761, Aug. 2014, doi: 10.1109/JSSC.2014.2313571 [[https://www.seas.ucla.edu/brweb/papers/Journals/Hegong_JSSC14.pdf](https://www.seas.ucla.edu/brweb/papers/Journals/Hegong_JSSC14.pdf)]
+>
+> M. Gu, Y. Tao, X. He, Y. Zhong, L. Jie and N. Sun, "A 1-GS/s 11-b Time-Interleaved SAR ADC With Robust, Fast, and Accurate Autocorrelation-Based Background Timing-Skew Calibration," in IEEE Journal of Solid-State Circuits, vol. 60, no. 2, pp. 421-431, Feb. 2025 [[https://sci-net.xyz/10.1109/JSSC.2024.3421363](https://sci-net.xyz/10.1109/JSSC.2024.3421363)]
+>
+> —, "Timing-Skew Calibration Techniques in Time-Interleaved ADCs," in IEEE Open Journal of the Solid-State Circuits Society, vol. 5, pp. 1-10, 2025, doi: 10.1109/OJSSCS.2024.3519486 [[https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10804623](https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10804623)]
 
-For an $M$-channel TI-ADC, let $f_s=1/T_s$ be the **aggregate** sampling rate and $\tau_i$ the skew of channel $i$:
-
-$$
-t_{i,k}=(kM+i)T_s,\qquad
-y_i[k]=x(t_{i,k}+\tau_i)
-\approx x(t_{i,k})+\tau_i\dot{x}(t_{i,k}).
-$$
-
-This first-order model assumes small skew and omits other errors. It explains why timing error increases with input slope. Calibration removes **relative skew**: adding the same delay to every channel shifts the time origin without producing interleaving mismatch. Random aperture jitter and frequency-dependent bandwidth mismatch are separate limitations. See [S1](#skew-ref-1) and [S2](#skew-ref-2).
-
-### Method Comparison
-
-The main background families are **input-statistics-based**, **reference-channel-based**, and **reference-signal-based** [S1]. The rows below separate useful implementations within these families; digital correction is discussed separately because it can accompany several detectors.
-
-| Method                               | Timing-error observable                                      | Main advantage                                         | Main limitation / cost                                       | Read                                     |
-| ------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------ | ------------------------------------------------------------ | ---------------------------------------- |
-| Foreground training                  | Channel phase or sample error for a known sine, ramp, or reference edge | Simple identification and startup calibration          | Interrupts normal conversion; stored trims do not track later drift | [S1](#skew-ref-1), [S2](#skew-ref-2)     |
-| Autocorrelation / MAD                | Unequal statistics of nominally equal sample intervals       | No extra analog reference channel                      | Input statistics, coherent patterns, and detector slope affect convergence | [S3](#skew-ref-3), [S4](#skew-ref-4)     |
-| Digital mixing                       | Products of channel outputs and an estimate of the autocorrelation slope | Can estimate skew magnitude for digital correction     | Derivative estimation and correction bandwidth; some implementations add auxiliary samplers | [S5](#skew-ref-5), [S6](#skew-ref-6)     |
-| Zero-crossing statistics             | Unequal crossing counts between adjacent sampling instants   | Simple sign/count logic                                | Requires crossing activity and appropriate sample-sequence control | [S7](#skew-ref-7)                        |
-| Reference-ADC correlation / variance | Correlation or difference between nominally coincident main/reference samples | Provides a common timing reference for all channels    | Extra input loading, reference-clock quality, averaging, and possible reference spurs | [S8](#skew-ref-8), [S9](#skew-ref-9)     |
-| Reference-ADC derivative / LMS       | Main/reference sample error multiplied by input slope        | Direct early/late information                          | Must obtain a useful slope estimate; weak input activity slows adaptation | [S10](#skew-ref-10)                      |
-| Injected reference / dither          | Response to a known timing-sensitive signal correlated with its modulation sequence | Supplies excitation independently of the unknown input | Injection-path mismatch, headroom, kickback, and residual dither | [S11](#skew-ref-11), [S12](#skew-ref-12) |
-
-### Foreground Calibration with a Known Input
-
-Apply a known calibration waveform, estimate each channel's relative timing, and store clock-trim codes or digital correction coefficients. For a sinusoid, an unwrapped phase difference gives $\Delta\tau=\Delta\phi/(2\pi f_{\mathrm{cal}})$ after accounting for the nominal interleaving phase. A ramp converts timing error into a voltage error through its known slope.
-
-This is useful for initial characterization and coarse startup alignment. Offset, gain, and analog-path phase must be separated from timing error; otherwise the trim can absorb another mismatch. Recalibration is needed if the relative delays drift. Foreground coefficients may be applied continuously during operation, but that alone does not make their **estimation** a background process [S1], [S2].
-
-### Autocorrelation-Based Skew Calibration
 
 Assume the input is wide-sense stationary over the averaging interval, with
 
@@ -202,7 +179,7 @@ $$
 
 For the last channel, use channel 0's sample from the **next** interleaving frame and set $\tau_M=\tau_0$. Equal nominal intervals should give equal correlations; deviations reveal relative skew when $R_x'(T_s)$ is observable.
 
-#### Hierarchical Calibration and Its Bandwidth Limit
+### Hierarchical Calibration and Its Bandwidth Limit
 
 A hierarchical scheme first aligns widely separated channels, then fills in the intermediate phases. Its detector can therefore depend on $R_x'(L T_s)$ with $L>1$, whose sign is harder to guarantee over a wide input band. In the power-of-two hierarchy discussed in [S3], the first step uses a lag of $M T_s/2$; its usual input-bandwidth guarantee is limited to $f_s/M$ [S1].
 
@@ -210,7 +187,7 @@ A hierarchical scheme first aligns widely separated channels, then fills in the 
 
 ![image-20260328225656118](adc-calib/image-20260328225656118.png)
 
-#### Adjacent-Channel Calibration
+### Adjacent-Channel Calibration
 
 Gu et al. [S4] use adjacent-channel statistics to extract all channel skews without the long-lag first step. The first-order relationship can be written as
 
@@ -292,7 +269,7 @@ However, the review still identifies a coherent sinusoid at $f_s/M$ as a failure
 
 
 
-#### MAD (Mean Absolute Difference) vs. Correlation
+### MAD (Mean Absolute Difference) vs. Correlation
 
 Wei et al. [S3] compare the mean absolute differences on the two sides of a sample, avoiding general-purpose multipliers. To understand the relationship, define
 
@@ -311,79 +288,6 @@ MAD does **not** equal the squared difference. Replacing the absolute value by a
 
 ![image-20260328212413965](adc-calib/image-20260328212413965.png)
 
-### Digital-Mixing-Based Calibration
-
-Here, digital mixing forms products of channel samples to measure correlation imbalance. It belongs to the statistical family above. To estimate skew **magnitude**, rather than only an update direction, the imbalance must be normalized by an estimate of the relevant correlation slope.
-
-Lin et al. [S5] obtain the required information with auxiliary delta-sampling SAR ADCs. Guo et al. [S6] estimate the autocorrelation derivative digitally and correct the timing error without those extra analog channels. Their first-order approximation and derivative bandwidth deserve attention, especially for direct sampling above the first Nyquist zone. The reported 29 mW in [S6] is **ADC-core power with mismatch calibration implemented off-chip**, not the power of a complete on-chip calibration system.
-
-The existing notes from [S6] are retained here:
-
-![image-20260324180833001](adc-calib/image-20260324180833001.png)
-
-### Zero-Crossing-Based Calibration
-
-Wang and Wu [S7] detect skew by counting input zero crossings between adjacent channels while randomly alternating their sampling order. The count imbalance drives digitally controlled delays. This uses sign decisions and counters instead of full-resolution products.
-
-The input must provide sufficient crossings, and the sampling-order scheme is part of the detector. A generic crossing counter cannot be assumed to recover skew for every waveform or sampling rate. Study the paper's convergence and residual-jitter analysis together with its switching sequence.
-
-### Reference-Channel-Based Calibration
-
-An extra ADC samples the same input at nominally coincident instants with each main channel. For an already gain/offset-matched pair, a local model is
-
-$$
-e_i=y_i-y_{\mathrm{ref}}
-\approx (\tau_i-\tau_{\mathrm{ref}})\dot{x}.
-$$
-
-The reference may run slowly while visiting all channel phases. In [S8], choosing $f_{\mathrm{CAL}}=f_s/K$ with $\gcd(K,M)=1$ provides that coverage. **Coprime division guarantees phase-slot coverage, not automatic physical edge alignment**; the clock origin and correction range still need to be designed.
-
-#### Correlation Maximization / Difference-Variance Minimization
-
-El-Chammas and Murmann [S8] maximize the cross-correlation between the reference and each main channel. With matched scaling and delay-independent signal power, maximizing correlation is equivalent to minimizing mean-squared sample difference. Song et al. [S9] provide a variance-based implementation to study alongside it.
-
-These metrics have an extremum at alignment, so a search or perturbation is needed to determine which direction to move. Reference-path bandwidth mismatch can move the optimum; extra sampling loads can also disturb the main input.
-
-#### Derivative-Based LMS
-
-Multiplying the error by an input-slope estimate gives a signed timing observable:
-
-$$
-E[e_i\dot{x}]
-\approx (\tau_i-\tau_{\mathrm{ref}})E[\dot{x}^{\,2}].
-$$
-
-A negative-feedback update can therefore drive the relative skew toward zero. Its actual code-update sign depends on whether increasing the delay code advances or retards the sampling edge.
-
-Stepanović and Nikolić [S10] estimate the derivative using two calibration paths with different analog bandwidths. Read this for the implementation of the slope detector and LMS loop. Unlike purely statistical correlation search, the slope provides direct directional information, but adds circuitry and still needs input activity.
-
-### Reference-Signal / Dither-Injection Calibration
-
-Inject a known waveform with a timing-sensitive slope into the input path. In foreground operation it can replace the normal input. For background operation, modulate the reference with a known pseudo-random sequence and correlate the ADC outputs with that sequence to extract its contribution [S11], [S12].
-
-This supplies calibration excitation even when the external input is quiet or unfavorable for a statistical detector. The main design issue is **which path the injected signal measures**. Injection after a mismatched input-buffer stage can miss that stage's delay; separate injection paths can introduce their own mismatch. Tao et al. [S11] and Cao et al. [S12] are useful comparisons of shared/global injection arrangements.
-
-Check the residual injected component, input headroom, reference-edge quality, and disturbance of the wanted signal. These determine the cost of improved input independence.
-
-### Clock Trimming vs. Digital Error Correction
-
-| Correction                      | Implementation                                               | What to check                                                |
-| ------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| Analog sampling-time correction | Digital detector adjusts a variable delay line, phase interpolator, or clock-buffer trim | Delay range, resolution, monotonicity, added jitter, and whether the adjusted edge controls the actual sampling aperture |
-| Digital reconstruction          | Derivative cancellation or fractional-delay / reconstruction filters correct the output samples | Accurate skew magnitude, filter bandwidth, higher-order residuals, word length, throughput, and power |
-
-For small skew, the first-order digital correction is
-
-$$
-\widehat{x}[n]=y[n]-\widehat{\tau}_{i(n)}\,\widehat{\dot{x}}[n],
-\qquad i(n)=n\bmod M,
-$$
-
-where $\widehat{\dot{x}}$ estimates the derivative with respect to **physical time**. A derivative per sample instead requires the normalized coefficient $\widehat{\tau}_i/T_s$. Align the derivative-filter latency with the data and channel index. The remaining error depends on derivative accuracy and higher-order Taylor terms; a digital detector alone does not guarantee an all-digital solution. Read [S13](#skew-ref-13), [S6](#skew-ref-6), and the earlier adaptive approach in [S14](#skew-ref-14).
-
-A common front-end track-and-hold can reduce downstream aperture-mismatch sensitivity, while channel randomization can spread mismatch spurs. These are architectural mitigation techniques, not estimates of the skew itself; spur spreading does not by itself remove total error power [S1].
-
-For an ADC-based SerDes, a useful design check is to identify which front-end sampling rank sets the input aperture, then evaluate the detector with the actual equalized data statistics and repeating patterns. Common sampling-phase recovery and relative interleaver-skew calibration control different degrees of freedom.
 
 ### Papers to Read
 

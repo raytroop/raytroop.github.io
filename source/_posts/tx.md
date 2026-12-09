@@ -877,7 +877,7 @@ Thus, by **controlling the buffer state of fullness** it is possible to precisel
 
 ---
 
-put word clock (asynchronous FIFO read clock) sampling edge at known, fixed offset from write clock
+put word clock (asynchronous FIFO (afifo) read clock) sampling edge at known, fixed offset from write clock
 
 
 

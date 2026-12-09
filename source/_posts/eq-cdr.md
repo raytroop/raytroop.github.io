@@ -382,13 +382,6 @@ $$
 $$
 
 
-
-![image-20260313001119286](eq-cdr/image-20260313001119286.png)
-$$
-dLev_{n+1} = dLev_n - \frac{\Delta_{dLev}}{2}\left(\frac{\partial e_n^2}{\partial dLev_n}\right) = dLev_n - \Delta _{dLev} e_n\left(\frac{\partial (dLev_n-y_n)}{\partial dLev_n}\right) = \color{red} dLev_n - \Delta _{dLev} e_n
-$$
-note $e_n = dLev_n-y_n$
-
 ---
 
 > J. T. Stonick, Gu-Yeon Wei, J. L. Sonntag and D. K. Weinlader, "An adaptive PAM-4 5-Gb/s backplane transceiver in 0.25-μm CMOS," in IEEE Journal of Solid-State Circuits, vol. 38, no. 3, pp. 436-443, March 2003, [[https://sci-hub.st/10.1109/JSSC.2002.808282](https://sci-hub.st/10.1109/JSSC.2002.808282)]
@@ -406,8 +399,24 @@ note $e_n = dLev_n-y_n$
 
 ![image-20260313002613321](eq-cdr/image-20260313002613321.png)
 
----
 
+
+### DLev (Desired Signal Level)
+
+a.k.a **Desired Symbol Level**
+
+
+
+![image-20260313001119286](eq-cdr/image-20260313001119286.png)
+
+with $e_n = dLev_n-y_n$
+
+$$
+dLev_{n+1} = dLev_n - \frac{\Delta_{dLev}}{2}\left(\frac{\partial e_n^2}{\partial dLev_n}\right) = dLev_n - \Delta _{dLev} e_n\left(\frac{\partial (dLev_n-y_n)}{\partial dLev_n}\right) = \color{red} dLev_n - \Delta _{dLev} e_n
+$$
+
+
+---
 
 > Jinhyung Lee, Design of High-Speed Receiver for Video Interface with Adaptive Equalization; Phd thesis, August 2019. [[thesis link](http://dcollection.snu.ac.kr/common/orgView/000000157003)]
 
@@ -419,9 +428,9 @@ note $e_n = dLev_n-y_n$
 
 ![image-20260312221305468](eq-cdr/image-20260312221305468.png)
 
->  $e[n] = d[n] - Dlev_n\cdot tx[n]$
->
-> ![image-20260312215652390](eq-cdr/image-20260312215652390.png)
+where $e[n] = d[n] - Dlev_n\cdot \text{tx}[n]$
+
+![image-20260312215652390](eq-cdr/image-20260312215652390.png)
 
 
 

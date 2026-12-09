@@ -90,3 +90,5 @@ Peter Ossieur, ISSCC 2025 tutorial T6: *Front-End Circuit Design for High-Speed 
 Vivek Gurumoorthy, Marvell, ISSCC 2025 Circuit Insights: *Circuits for Optical Communication*
 
 E-Hung Chen, MTK, ISSCC 2026 Forum *F2.3: State-of-the-Art 200+ Gb/s Electrical and Optical Interconnects*
+
+ISSCC 2026 Short Course: *Circuits for Optical Subsystems: Communications and Beyond*

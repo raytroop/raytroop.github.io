@@ -403,7 +403,7 @@ $$
 
 ### DLev (Desired Signal Level)
 
-a.k.a **Desired Symbol Level**
+a.k.a <span style="background-color:yellow">**Desired Symbol Level**</span>
 
 
 
@@ -438,7 +438,13 @@ where $e[n] = d[n] - Dlev_n\cdot \text{tx}[n]$
 
 ## Bang-Bang TED
 
->  ***Alexander PD*** or ***!!PD***
+> Kwangho Lee, "Design of Receiver with Offset Cancellation of Adaptive Equalizer and Multi-Level Baud-Rate Phase Detector" [[https://s-space.snu.ac.kr/bitstream/10371/177584/1/000000167211.pdf](https://s-space.snu.ac.kr/bitstream/10371/177584/1/000000167211.pdf)]
+>
+> Shahramian, Shayan, "Adaptive Decision Feedback Equalization With Continuous-time Infinite Impulse Response Filters" [[https://tspace.library.utoronto.ca/bitstream/1807/77861/3/Shahramian_Shayan_201606_PhD_thesis.pdf](https://tspace.library.utoronto.ca/bitstream/1807/77861/3/Shahramian_Shayan_201606_PhD_thesis.pdf)]
+>
+> MENIN, DAVIDE, "Modelling and Design of High-Speed Wireline Transceivers with Fully-Adaptive Equalization" [[https://air.uniud.it/retrieve/e27ce0ca-15f7-055e-e053-6605fe0a7873/Modelling%20and%20Design%20of%20High-Speed%20Wireline%20Transceivers%20with%20Fully-Adaptive%20Equalization.pdf](https://air.uniud.it/retrieve/e27ce0ca-15f7-055e-e053-6605fe0a7873/Modelling%20and%20Design%20of%20High-Speed%20Wireline%20Transceivers%20with%20Fully-Adaptive%20Equalization.pdf)]
+
+A.k.a. <span style="background-color:yellow">**Alexander PD**</span> or <span style="background-color:yellow">**!!PD**</span>
 
 By definition the **edge sample** will be **zero** at a **zero crossing**, given $a_na_{n+1}=-1$
 
@@ -528,23 +534,36 @@ plt.legend(); plt.grid(True, alpha=0.3)
 plt.show()
 ```
 
-
-
----
-
-> Kwangho Lee, "Design of Receiver with Offset Cancellation of Adaptive Equalizer and Multi-Level Baud-Rate Phase Detector" [[https://s-space.snu.ac.kr/bitstream/10371/177584/1/000000167211.pdf](https://s-space.snu.ac.kr/bitstream/10371/177584/1/000000167211.pdf)]
->
-> Shahramian, Shayan, "Adaptive Decision Feedback Equalization With Continuous-time Infinite Impulse Response Filters" [[https://tspace.library.utoronto.ca/bitstream/1807/77861/3/Shahramian_Shayan_201606_PhD_thesis.pdf](https://tspace.library.utoronto.ca/bitstream/1807/77861/3/Shahramian_Shayan_201606_PhD_thesis.pdf)]
->
-> MENIN, DAVIDE, "Modelling and Design of High-Speed Wireline Transceivers with Fully-Adaptive Equalization" [[https://air.uniud.it/retrieve/e27ce0ca-15f7-055e-e053-6605fe0a7873/Modelling%20and%20Design%20of%20High-Speed%20Wireline%20Transceivers%20with%20Fully-Adaptive%20Equalization.pdf](https://air.uniud.it/retrieve/e27ce0ca-15f7-055e-e053-6605fe0a7873/Modelling%20and%20Design%20of%20High-Speed%20Wireline%20Transceivers%20with%20Fully-Adaptive%20Equalization.pdf)]
-
----
-
 ---
 
 > Oh, Kyung Suk, and Xingchao Yuan. *High Speed Signaling Jitter Modeling, Analysis, and Budgeting*. Pearson Education, 2012
 
 ![image-20260404103850471](eq-cdr/image-20260404103850471.png)
+
+
+
+---
+
+<span style="color:white; background-color:black">**BB TED equation in ADC-based RX**</span>
+
+assuming output **1 is early**, **-1 is late**
+
+```systemverilog
+ted = slc[i] ? slc[i-1] - slc[i+1] : slc[i+1] - slc[i-1]
+```
+
+| slc[i-1] | slc[i] | slc[i+1] | ted  |       |
+| -------- | ------ | -------- | ---- | ----- |
+| 0        | 0      | 0        | 0    |       |
+| 0        | 0      | 1        | 1    | early |
+| 0        | 1      | 0        | 0    |       |
+| 0        | 1      | 1        | -1   | late  |
+| 1        | 0      | 0        | -1   | late  |
+| 1        | 0      | 1        | 0    |       |
+| 1        | 1      | 0        | 1    | early |
+| 1        | 1      | 1        | 0    |       |
+
+
 
 
 

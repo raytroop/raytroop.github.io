@@ -1,0 +1,3271 @@
+{
+  "schemaVersion": 90,
+  "id": "clock-mux",
+  "name": "Clock Mux",
+  "topDocumentId": "document-main",
+  "defaults": {
+    "instance": { "mirror": "none", "rotation": 0 },
+    "instancesByType": {
+      "nand-gate": {
+        "parameters": { "td": "10p", "vt": "10m" },
+        "target": { "kind": "unresolved-subcircuit", "name": "nand_gate" }
+      },
+      "nmos": { "variant": "textbook-3terminal" },
+      "pmos": { "variant": "textbook-3terminal" }
+    },
+    "label": { "alignment": "middle", "locked": false, "rotation": 0 },
+    "routeLeg": { "mode": "manual" }
+  },
+  "documents": [
+    {
+      "id": "document-main",
+      "name": "Clock Mux",
+      "netlist": {
+        "formalParameters": [],
+        "name": "clock_mux",
+        "terminals": [
+          {
+            "direction": "input",
+            "id": "pin-CLKA",
+            "interfaceInstanceIds": ["end-clkA"],
+            "name": "CLKA",
+            "netId": "clkA"
+          },
+          {
+            "direction": "output",
+            "id": "pin-CLKOUT",
+            "interfaceInstanceIds": ["end-outA"],
+            "name": "CLKOUT",
+            "netId": "outA"
+          },
+          {
+            "direction": "input",
+            "id": "pin-ENB",
+            "interfaceInstanceIds": ["end-A0en0"],
+            "name": "ENB",
+            "netId": "A0en0"
+          },
+          {
+            "direction": "input",
+            "id": "pin-EN",
+            "interfaceInstanceIds": ["end-A0en3"],
+            "name": "EN",
+            "netId": "A0en3"
+          },
+          {
+            "direction": "input",
+            "id": "pin-CLKB",
+            "interfaceInstanceIds": ["end-clkB"],
+            "name": "CLKB",
+            "netId": "clkB"
+          },
+          {
+            "direction": "inout",
+            "id": "terminal-vdd1_5",
+            "interfaceInstanceIds": ["VDD1_5"],
+            "name": "VDD",
+            "netId": "net-ui-19_5"
+          },
+          {
+            "direction": "passive",
+            "id": "terminal-p1_5",
+            "interfaceInstanceIds": ["P1_5"],
+            "name": "a",
+            "netId": "net-ui-16_5",
+            "signal": {
+              "expression": "a",
+              "members": [
+                {
+                  "id": "copy-member-379b40a5553b0cf0",
+                  "name": "a",
+                  "netId": "net-ui-16_5"
+                }
+              ]
+            }
+          },
+          {
+            "direction": "passive",
+            "id": "terminal-p2_5",
+            "interfaceInstanceIds": ["P2_5"],
+            "name": "sela",
+            "netId": "net-ui-14_5",
+            "signal": {
+              "expression": "sela",
+              "members": [
+                {
+                  "id": "copy-member-d527715efde0742c",
+                  "name": "sela",
+                  "netId": "net-ui-14_5"
+                }
+              ]
+            }
+          },
+          {
+            "direction": "passive",
+            "id": "terminal-p3_5",
+            "interfaceInstanceIds": ["P3_5"],
+            "name": "b",
+            "netId": "net-ui-16_6",
+            "signal": {
+              "expression": "b",
+              "members": [
+                {
+                  "id": "copy-member-c682dce41a3a3d5a",
+                  "name": "b",
+                  "netId": "net-ui-16_6"
+                }
+              ]
+            }
+          },
+          {
+            "direction": "passive",
+            "id": "terminal-p4_5",
+            "interfaceInstanceIds": ["P4_5"],
+            "name": "selb",
+            "netId": "net-ui-14_6",
+            "signal": {
+              "expression": "selb",
+              "members": [
+                {
+                  "id": "copy-member-efd268cc6076b52c",
+                  "name": "selb",
+                  "netId": "net-ui-14_6"
+                }
+              ]
+            }
+          },
+          {
+            "direction": "passive",
+            "id": "terminal-p5_5",
+            "interfaceInstanceIds": ["P5_5"],
+            "name": "Z",
+            "netId": "net-ui-1_5",
+            "signal": {
+              "expression": "Z",
+              "members": [
+                {
+                  "id": "copy-member-39242cd4cae466e5",
+                  "name": "Z",
+                  "netId": "net-ui-1_5"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "presentation": {
+        "compactness": "normal",
+        "grid": 10,
+        "labelSubscriptAfterFirst": false,
+        "labelSubscriptItalic": false,
+        "styleProfileId": "razavi-textbook-v1"
+      },
+      "instances": [
+        {
+          "type": "port",
+          "id": "end-clkA",
+          "coordinate": [50, 360],
+          "labels": [
+            {
+              "alignment": "end",
+              "anchor": { "fallback": [34, 364], "offset": [-16, 4] },
+              "bind": { "kind": "net-name", "netId": "clkA" },
+              "id": "label-clkA",
+              "kind": "net-label",
+              "netId": "clkA",
+              "order": 0
+            }
+          ]
+        },
+        {
+          "type": "port",
+          "id": "end-outA",
+          "coordinate": [330, 360],
+          "mirror": "horizontal",
+          "labels": [
+            {
+              "alignment": "start",
+              "anchor": { "fallback": [346, 364], "offset": [16, 4] },
+              "bind": { "kind": "net-name", "netId": "outA" },
+              "id": "label-outA",
+              "kind": "net-label",
+              "netId": "outA",
+              "order": 1
+            }
+          ]
+        },
+        {
+          "type": "pmos",
+          "name": "M1",
+          "id": "A0T0",
+          "coordinate": [170, 90],
+          "mosBulkBinding": { "netId": "net-ui-19_5", "origin": "cell-default" }
+        },
+        {
+          "type": "pmos",
+          "name": "M2",
+          "id": "A0T1",
+          "coordinate": [170, 140],
+          "mosBulkBinding": { "netId": "net-ui-19_5", "origin": "cell-default" }
+        },
+        {
+          "type": "nmos",
+          "name": "M3",
+          "id": "A0T2",
+          "coordinate": [170, 220],
+          "mosBulkBinding": { "netId": "net-ui-9_5", "origin": "cell-default" }
+        },
+        {
+          "type": "nmos",
+          "name": "M4",
+          "id": "A0T3",
+          "coordinate": [170, 270],
+          "mosBulkBinding": { "netId": "net-ui-9_5", "origin": "cell-default" }
+        },
+        {
+          "type": "pmos",
+          "name": "M5",
+          "id": "A0D",
+          "coordinate": [270, 180],
+          "mosBulkBinding": { "netId": "net-ui-19_5", "origin": "cell-default" }
+        },
+        {
+          "type": "vdd-port",
+          "id": "port-supply-A0T0",
+          "coordinate": [180, 40],
+          "labels": [
+            {
+              "anchor": { "fallback": [180, 31], "offset": [0, -9] },
+              "bind": { "kind": "net-name", "netId": "supply-A0T0" },
+              "id": "label-supply-A0T0",
+              "kind": "power-label",
+              "netId": "supply-A0T0",
+              "order": 2
+            }
+          ]
+        },
+        {
+          "type": "port",
+          "id": "end-A0en0",
+          "coordinate": [130, 90],
+          "labels": [
+            {
+              "alignment": "end",
+              "anchor": { "fallback": [114, 94], "offset": [-16, 4] },
+              "bind": { "kind": "net-name", "netId": "A0en0" },
+              "id": "label-A0en0",
+              "kind": "net-label",
+              "netId": "A0en0",
+              "order": 3
+            }
+          ]
+        },
+        {
+          "type": "ground",
+          "id": "port-supply-A0T3",
+          "coordinate": [180, 310]
+        },
+        {
+          "type": "port",
+          "id": "end-A0en3",
+          "coordinate": [130, 270],
+          "labels": [
+            {
+              "alignment": "end",
+              "anchor": { "fallback": [114, 274], "offset": [-16, 4] },
+              "bind": { "kind": "net-name", "netId": "A0en3" },
+              "id": "label-A0en3",
+              "kind": "net-label",
+              "netId": "A0en3",
+              "order": 4
+            }
+          ]
+        },
+        {
+          "type": "vdd-port",
+          "id": "port-supply-A0D",
+          "coordinate": [280, 130],
+          "labels": [
+            {
+              "anchor": { "fallback": [280, 121], "offset": [0, -9] },
+              "bind": { "kind": "net-name", "netId": "supply-A0D" },
+              "id": "label-supply-A0D",
+              "kind": "power-label",
+              "netId": "supply-A0D",
+              "order": 5
+            }
+          ]
+        },
+        {
+          "type": "pmos",
+          "name": "M6",
+          "id": "A1T0",
+          "coordinate": [170, 450],
+          "mosBulkBinding": { "netId": "net-ui-19_5", "origin": "cell-default" }
+        },
+        {
+          "type": "pmos",
+          "name": "M7",
+          "id": "A1T1",
+          "coordinate": [170, 500],
+          "mosBulkBinding": { "netId": "net-ui-19_5", "origin": "cell-default" }
+        },
+        {
+          "type": "nmos",
+          "name": "M8",
+          "id": "A1T2",
+          "coordinate": [170, 580],
+          "mosBulkBinding": { "netId": "net-ui-9_5", "origin": "cell-default" }
+        },
+        {
+          "type": "nmos",
+          "name": "M9",
+          "id": "A1T3",
+          "coordinate": [170, 630],
+          "mosBulkBinding": { "netId": "net-ui-9_5", "origin": "cell-default" }
+        },
+        {
+          "type": "nmos",
+          "name": "M10",
+          "id": "A1D",
+          "coordinate": [270, 540],
+          "mosBulkBinding": { "netId": "net-ui-9_5", "origin": "cell-default" }
+        },
+        {
+          "type": "vdd-port",
+          "id": "port-supply-A1T0",
+          "coordinate": [180, 400],
+          "labels": [
+            {
+              "anchor": { "fallback": [180, 391], "offset": [0, -9] },
+              "bind": { "kind": "net-name", "netId": "supply-A1T0" },
+              "id": "label-supply-A1T0",
+              "kind": "power-label",
+              "netId": "supply-A1T0",
+              "order": 6
+            }
+          ]
+        },
+        {
+          "type": "ground",
+          "id": "port-supply-A1T3",
+          "coordinate": [180, 670]
+        },
+        {
+          "type": "ground",
+          "id": "port-supply-A1D",
+          "coordinate": [280, 580]
+        },
+        {
+          "type": "port",
+          "id": "end-clkB",
+          "coordinate": [480, 360],
+          "labels": [
+            {
+              "alignment": "end",
+              "anchor": { "fallback": [464, 364], "offset": [-16, 4] },
+              "bind": { "kind": "net-name", "netId": "clkB" },
+              "id": "label-clkB",
+              "kind": "net-label",
+              "netId": "clkB",
+              "order": 9
+            }
+          ]
+        },
+        {
+          "type": "pmos",
+          "name": "M11",
+          "id": "B0T0",
+          "coordinate": [600, 90],
+          "mosBulkBinding": { "netId": "net-ui-19_5", "origin": "cell-default" }
+        },
+        {
+          "type": "pmos",
+          "name": "M12",
+          "id": "B0T1",
+          "coordinate": [600, 140],
+          "mosBulkBinding": { "netId": "net-ui-19_5", "origin": "cell-default" }
+        },
+        {
+          "type": "nmos",
+          "name": "M13",
+          "id": "B0T2",
+          "coordinate": [600, 220],
+          "mosBulkBinding": { "netId": "net-ui-9_5", "origin": "cell-default" }
+        },
+        {
+          "type": "nmos",
+          "name": "M14",
+          "id": "B0T3",
+          "coordinate": [600, 270],
+          "mosBulkBinding": { "netId": "net-ui-9_5", "origin": "cell-default" }
+        },
+        {
+          "type": "pmos",
+          "name": "M15",
+          "id": "B0D",
+          "coordinate": [700, 180],
+          "mosBulkBinding": { "netId": "net-ui-19_5", "origin": "cell-default" }
+        },
+        {
+          "type": "vdd-port",
+          "id": "port-supply-B0T0",
+          "coordinate": [610, 40],
+          "labels": [
+            {
+              "anchor": { "fallback": [610, 31], "offset": [0, -9] },
+              "bind": { "kind": "net-name", "netId": "supply-B0T0" },
+              "id": "label-supply-B0T0",
+              "kind": "power-label",
+              "netId": "supply-B0T0",
+              "order": 11
+            }
+          ]
+        },
+        {
+          "type": "ground",
+          "id": "port-supply-B0T3",
+          "coordinate": [610, 310]
+        },
+        {
+          "type": "vdd-port",
+          "id": "port-supply-B0D",
+          "coordinate": [710, 130],
+          "labels": [
+            {
+              "anchor": { "fallback": [710, 121], "offset": [0, -9] },
+              "bind": { "kind": "net-name", "netId": "supply-B0D" },
+              "id": "label-supply-B0D",
+              "kind": "power-label",
+              "netId": "supply-B0D",
+              "order": 14
+            }
+          ]
+        },
+        {
+          "type": "pmos",
+          "name": "M16",
+          "id": "B1T0",
+          "coordinate": [600, 450],
+          "mosBulkBinding": { "netId": "net-ui-19_5", "origin": "cell-default" }
+        },
+        {
+          "type": "pmos",
+          "name": "M17",
+          "id": "B1T1",
+          "coordinate": [600, 500],
+          "mosBulkBinding": { "netId": "net-ui-19_5", "origin": "cell-default" }
+        },
+        {
+          "type": "nmos",
+          "name": "M18",
+          "id": "B1T2",
+          "coordinate": [600, 580],
+          "mosBulkBinding": { "netId": "net-ui-9_5", "origin": "cell-default" }
+        },
+        {
+          "type": "nmos",
+          "name": "M19",
+          "id": "B1T3",
+          "coordinate": [600, 630],
+          "mosBulkBinding": { "netId": "net-ui-9_5", "origin": "cell-default" }
+        },
+        {
+          "type": "nmos",
+          "name": "M20",
+          "id": "B1D",
+          "coordinate": [700, 540],
+          "mosBulkBinding": { "netId": "net-ui-9_5", "origin": "cell-default" }
+        },
+        {
+          "type": "vdd-port",
+          "id": "port-supply-B1T0",
+          "coordinate": [610, 400],
+          "labels": [
+            {
+              "anchor": { "fallback": [610, 391], "offset": [0, -9] },
+              "bind": { "kind": "net-name", "netId": "supply-B1T0" },
+              "id": "label-supply-B1T0",
+              "kind": "power-label",
+              "netId": "supply-B1T0",
+              "order": 15
+            }
+          ]
+        },
+        {
+          "type": "ground",
+          "id": "port-supply-B1T3",
+          "coordinate": [610, 670]
+        },
+        {
+          "type": "ground",
+          "id": "port-supply-B1D",
+          "coordinate": [710, 580]
+        },
+        {
+          "type": "nand-gate",
+          "name": "X1",
+          "id": "X1_5",
+          "coordinate": [1140, 310]
+        },
+        {
+          "type": "nand-gate",
+          "name": "X2",
+          "id": "X2_5",
+          "coordinate": [1140, 420]
+        },
+        {
+          "type": "pmos",
+          "name": "M21",
+          "id": "M1_5",
+          "coordinate": [1300, 250],
+          "parameters": { "l": "150n", "m": "1", "nf": "1", "w": "1u" },
+          "target": { "deviceClass": "mos", "kind": "model", "name": "pch_ulvt_mac" },
+          "mosBulkBinding": { "netId": "net-ui-19_5", "origin": "cell-default" }
+        },
+        {
+          "type": "pmos",
+          "name": "M22",
+          "id": "M2_5",
+          "coordinate": [1430, 250],
+          "parameters": { "l": "150n", "m": "1", "nf": "1", "w": "1u" },
+          "target": { "deviceClass": "mos", "kind": "model", "name": "pch_ulvt_mac" },
+          "mosBulkBinding": { "netId": "net-ui-19_5", "origin": "cell-default" }
+        },
+        {
+          "type": "nmos",
+          "name": "M23",
+          "id": "M3_5",
+          "coordinate": [1300, 410],
+          "parameters": { "l": "150n", "m": "1", "nf": "1", "w": "1u" },
+          "target": { "deviceClass": "mos", "kind": "model", "name": "nch_ulvt_mac" },
+          "mosBulkBinding": { "netId": "net-ui-9_5", "origin": "cell-default" }
+        },
+        {
+          "type": "nmos",
+          "name": "M24",
+          "id": "M4_5",
+          "coordinate": [1300, 500],
+          "parameters": { "l": "150n", "m": "1", "nf": "1", "w": "1u" },
+          "target": { "deviceClass": "mos", "kind": "model", "name": "nch_ulvt_mac" },
+          "mosBulkBinding": { "netId": "net-ui-9_5", "origin": "cell-default" }
+        },
+        {
+          "type": "nmos",
+          "name": "M25",
+          "id": "M3_6",
+          "coordinate": [1430, 410],
+          "parameters": { "l": "150n", "m": "1", "nf": "1", "w": "1u" },
+          "target": { "deviceClass": "mos", "kind": "model", "name": "nch_ulvt_mac" },
+          "mosBulkBinding": { "netId": "net-ui-9_5", "origin": "cell-default" }
+        },
+        {
+          "type": "nmos",
+          "name": "M26",
+          "id": "M4_6",
+          "coordinate": [1430, 500],
+          "parameters": { "l": "150n", "m": "1", "nf": "1", "w": "1u" },
+          "target": { "deviceClass": "mos", "kind": "model", "name": "nch_ulvt_mac" },
+          "mosBulkBinding": { "netId": "net-ui-9_5", "origin": "cell-default" }
+        },
+        {
+          "type": "vdd-port",
+          "id": "VDD1_5",
+          "coordinate": [1370, 180],
+          "labels": [
+            {
+              "alignment": "start",
+              "anchor": { "fallback": [1390, 190], "offset": [20, 10] },
+              "bind": { "kind": "cell-terminal-name", "terminalId": "terminal-vdd1_5" },
+              "format": {
+                "runs": [
+                  {
+                    "children": ["V"],
+                    "styles": ["italic", "bold"]
+                  },
+                  {
+                    "children": ["DD"],
+                    "styles": ["subscript", "bold"]
+                  }
+                ]
+              },
+              "id": "power-label-vdd1_5",
+              "kind": "power-label",
+              "netId": "net-ui-19_5",
+              "order": 18
+            }
+          ]
+        },
+        {
+          "type": "ground",
+          "id": "GND1_5",
+          "coordinate": [1370, 560]
+        },
+        {
+          "type": "port-filled",
+          "id": "P1_5",
+          "coordinate": [1070, 300],
+          "labels": [
+            {
+              "alignment": "end",
+              "anchor": { "fallback": [1050, 305], "offset": [-20, 5] },
+              "bind": { "kind": "cell-terminal-name", "terminalId": "terminal-p1_5" },
+              "id": "instance-label-P1_5",
+              "kind": "instance-label",
+              "order": 19,
+              "sizeScale": 1
+            }
+          ]
+        },
+        {
+          "type": "port-filled",
+          "id": "P2_5",
+          "coordinate": [1070, 320],
+          "labels": [
+            {
+              "alignment": "end",
+              "anchor": { "fallback": [1050, 325], "offset": [-20, 5] },
+              "bind": { "kind": "cell-terminal-name", "terminalId": "terminal-p2_5" },
+              "id": "instance-label-P2_5",
+              "kind": "instance-label",
+              "order": 20,
+              "sizeScale": 1
+            }
+          ]
+        },
+        {
+          "type": "port-filled",
+          "id": "P3_5",
+          "coordinate": [1070, 410],
+          "labels": [
+            {
+              "alignment": "end",
+              "anchor": { "fallback": [1050, 415], "offset": [-20, 5] },
+              "bind": { "kind": "cell-terminal-name", "terminalId": "terminal-p3_5" },
+              "id": "instance-label-P3_5",
+              "kind": "instance-label",
+              "order": 21,
+              "sizeScale": 1
+            }
+          ]
+        },
+        {
+          "type": "port-filled",
+          "id": "P4_5",
+          "coordinate": [1070, 430],
+          "labels": [
+            {
+              "alignment": "end",
+              "anchor": { "fallback": [1050, 435], "offset": [-20, 5] },
+              "bind": { "kind": "cell-terminal-name", "terminalId": "terminal-p4_5" },
+              "id": "instance-label-P4_5",
+              "kind": "instance-label",
+              "order": 22,
+              "sizeScale": 1
+            }
+          ]
+        },
+        {
+          "type": "port",
+          "id": "P5_5",
+          "coordinate": [1470, 330],
+          "rotation": 180,
+          "labels": [
+            {
+              "alignment": "start",
+              "anchor": { "fallback": [1490, 335], "offset": [20, 5] },
+              "bind": { "kind": "cell-terminal-name", "terminalId": "terminal-p5_5" },
+              "id": "instance-label-P5_5",
+              "kind": "instance-label",
+              "order": 31,
+              "sizeScale": 1
+            }
+          ]
+        }
+      ],
+      "routes": [
+        {
+          "end": { "junction": "j0" },
+          "id": "wire0",
+          "legId": "route-leg-655d608e9dab8138",
+          "start": { "terminal": ["end-clkA", "P"] }
+        },
+        {
+          "end": { "terminal": ["end-outA", "P"] },
+          "id": "wire1",
+          "legId": "route-leg-a772cec9070b4f17",
+          "start": { "junction": "j1" }
+        },
+        {
+          "end": { "terminal": ["port-supply-A0T0", "P"] },
+          "id": "wire2",
+          "legId": "route-leg-77a1f0aab33284d6",
+          "start": { "terminal": ["A0T0", "S"] }
+        },
+        {
+          "end": { "terminal": ["A0T0", "G"] },
+          "id": "wire3",
+          "legId": "route-leg-8f9eeea130fcb635",
+          "start": { "terminal": ["end-A0en0", "P"] }
+        },
+        {
+          "end": { "terminal": ["A0T1", "S"] },
+          "id": "wire4",
+          "legId": "route-leg-c193909cd3d2330c",
+          "start": { "terminal": ["A0T0", "D"] }
+        },
+        {
+          "end": { "terminal": ["port-supply-A0T3", "0"] },
+          "id": "wire5",
+          "legId": "route-leg-b409767e93488afb",
+          "start": { "terminal": ["A0T3", "S"] }
+        },
+        {
+          "end": { "terminal": ["A0T3", "G"] },
+          "id": "wire6",
+          "legId": "route-leg-7ee4c0b6752c881a",
+          "start": { "terminal": ["end-A0en3", "P"] }
+        },
+        {
+          "end": { "terminal": ["A0T2", "S"] },
+          "id": "wire7",
+          "legId": "route-leg-952e1eacf1841519",
+          "start": { "terminal": ["A0T3", "D"] }
+        },
+        {
+          "id": "wire8",
+          "legs": [
+            {
+              "bend": "route-bend-fff668cade2a8620",
+              "coordinate": [80, 180],
+              "id": "route-leg-fff668cade2a8620"
+            },
+            {
+              "id": "route-leg-fff669cade2a87d3",
+              "junction": "j2"
+            }
+          ],
+          "start": { "junction": "j0" }
+        },
+        {
+          "id": "wire9",
+          "legs": [
+            {
+              "bend": "route-bend-420bd705478a53ff",
+              "coordinate": [130, 140],
+              "id": "route-leg-420bd705478a53ff"
+            },
+            {
+              "id": "route-leg-420bd605478a524c",
+              "terminal": ["A0T1", "G"]
+            }
+          ],
+          "start": { "junction": "j2" }
+        },
+        {
+          "id": "wire10",
+          "legs": [
+            {
+              "bend": "route-bend-0b098f143b88e584",
+              "coordinate": [130, 220],
+              "id": "route-leg-0b098f143b88e584"
+            },
+            {
+              "id": "route-leg-0b0990143b88e737",
+              "terminal": ["A0T2", "G"]
+            }
+          ],
+          "start": { "junction": "j2" }
+        },
+        {
+          "end": { "junction": "j3" },
+          "id": "wire11",
+          "legId": "route-leg-f82b5d4c30bb9813",
+          "start": { "terminal": ["A0T1", "D"] }
+        },
+        {
+          "end": { "junction": "j3" },
+          "id": "wire12",
+          "legId": "route-leg-c85a1f2ddce22ab2",
+          "start": { "terminal": ["A0T2", "D"] }
+        },
+        {
+          "end": { "terminal": ["A0D", "G"] },
+          "id": "wire13",
+          "legId": "route-leg-ca4dfd23bcf34fb1",
+          "start": { "junction": "j3" }
+        },
+        {
+          "end": { "terminal": ["port-supply-A0D", "P"] },
+          "id": "wire14",
+          "legId": "route-leg-aed33f060561fd50",
+          "start": { "terminal": ["A0D", "S"] }
+        },
+        {
+          "end": { "junction": "j1" },
+          "id": "wire15",
+          "legId": "route-leg-9c2b2d3dfac275af",
+          "start": { "terminal": ["A0D", "D"] }
+        },
+        {
+          "end": { "terminal": ["port-supply-A1T0", "P"] },
+          "id": "wire16",
+          "legId": "route-leg-bbc3f77850a5c84e",
+          "start": { "terminal": ["A1T0", "S"] }
+        },
+        {
+          "end": { "terminal": ["A1T0", "G"] },
+          "id": "wire17",
+          "legId": "route-leg-c4becd17fc6bf0cd",
+          "start": { "junction": "end-A1en0" }
+        },
+        {
+          "end": { "terminal": ["A1T1", "S"] },
+          "id": "wire18",
+          "legId": "route-leg-707066d7fb09aa3c",
+          "start": { "terminal": ["A1T0", "D"] }
+        },
+        {
+          "end": { "terminal": ["port-supply-A1T3", "0"] },
+          "id": "wire19",
+          "legId": "route-leg-5d92550ff03c932b",
+          "start": { "terminal": ["A1T3", "S"] }
+        },
+        {
+          "end": { "terminal": ["A1T3", "G"] },
+          "id": "wire20",
+          "legId": "route-leg-0d2b70d19804aa37",
+          "start": { "junction": "end-A1en3" }
+        },
+        {
+          "end": { "terminal": ["A1T2", "S"] },
+          "id": "wire21",
+          "legId": "route-leg-1fd30299a2a35858",
+          "start": { "terminal": ["A1T3", "D"] }
+        },
+        {
+          "id": "wire22",
+          "legs": [
+            {
+              "bend": "route-bend-f55710a9c1f537d5",
+              "coordinate": [80, 540],
+              "id": "route-leg-f55710a9c1f537d5"
+            },
+            {
+              "id": "route-leg-f5570fa9c1f53622",
+              "junction": "j6"
+            }
+          ],
+          "start": { "junction": "j0" }
+        },
+        {
+          "id": "wire23",
+          "legs": [
+            {
+              "bend": "route-bend-d8069b0979e870f6",
+              "coordinate": [130, 500],
+              "id": "route-leg-d8069b0979e870f6"
+            },
+            {
+              "id": "route-leg-d8069c0979e872a9",
+              "terminal": ["A1T1", "G"]
+            }
+          ],
+          "start": { "junction": "j6" }
+        },
+        {
+          "id": "wire24",
+          "legs": [
+            {
+              "bend": "route-bend-6778a0dfcc8c381b",
+              "coordinate": [130, 580],
+              "id": "route-leg-6778a0dfcc8c381b"
+            },
+            {
+              "id": "route-leg-67789fdfcc8c3668",
+              "terminal": ["A1T2", "G"]
+            }
+          ],
+          "start": { "junction": "j6" }
+        },
+        {
+          "end": { "junction": "j7" },
+          "id": "wire25",
+          "legId": "route-leg-259932a56359f9ac",
+          "start": { "terminal": ["A1T1", "D"] }
+        },
+        {
+          "end": { "junction": "j7" },
+          "id": "wire26",
+          "legId": "route-leg-4fa440b7f67cc5b9",
+          "start": { "terminal": ["A1T2", "D"] }
+        },
+        {
+          "end": { "terminal": ["A1D", "G"] },
+          "id": "wire27",
+          "legId": "route-leg-37a762c178b2caba",
+          "start": { "junction": "j7" }
+        },
+        {
+          "end": { "terminal": ["port-supply-A1D", "0"] },
+          "id": "wire28",
+          "legId": "route-leg-a611790dd7121a9f",
+          "start": { "terminal": ["A1D", "S"] }
+        },
+        {
+          "end": { "junction": "j1" },
+          "id": "wire29",
+          "legId": "route-leg-b8b90ad5e1b0c8c0",
+          "start": { "terminal": ["A1D", "D"] }
+        },
+        {
+          "end": { "junction": "j8" },
+          "id": "wire30",
+          "legId": "route-leg-98ff43cffcb7a12a",
+          "start": { "terminal": ["end-clkB", "P"] }
+        },
+        {
+          "end": { "junction": "end-outB" },
+          "id": "wire31",
+          "legId": "route-leg-5c3ea1c4068246a9",
+          "start": { "junction": "j9" }
+        },
+        {
+          "end": { "terminal": ["port-supply-B0T0", "P"] },
+          "id": "wire32",
+          "legId": "route-leg-86f113b3e75ed01c",
+          "start": { "terminal": ["B0T0", "S"] }
+        },
+        {
+          "end": { "terminal": ["B0T0", "G"] },
+          "id": "wire33",
+          "legId": "route-leg-79667995a6d44e8b",
+          "start": { "junction": "end-B0en0" }
+        },
+        {
+          "end": { "terminal": ["B0T1", "S"] },
+          "id": "wire34",
+          "legId": "route-leg-3cfef3c1c6be4866",
+          "start": { "terminal": ["B0T0", "D"] }
+        },
+        {
+          "end": { "terminal": ["port-supply-B0T3", "0"] },
+          "id": "wire35",
+          "legId": "route-leg-54fbf1b8448879c5",
+          "start": { "terminal": ["B0T3", "S"] }
+        },
+        {
+          "end": { "terminal": ["B0T3", "G"] },
+          "id": "wire36",
+          "legId": "route-leg-812ae3a826a82ec8",
+          "start": { "junction": "end-B0en3" }
+        },
+        {
+          "end": { "terminal": ["B0T2", "S"] },
+          "id": "wire37",
+          "legId": "route-leg-6e8351e01c0980a7",
+          "start": { "terminal": ["B0T3", "D"] }
+        },
+        {
+          "id": "wire38",
+          "legs": [
+            {
+              "bend": "route-bend-31e54c0c3bc51192",
+              "coordinate": [510, 180],
+              "id": "route-leg-31e54c0c3bc51192"
+            },
+            {
+              "id": "route-leg-31e54d0c3bc51345",
+              "junction": "j13"
+            }
+          ],
+          "start": { "junction": "j8" }
+        },
+        {
+          "id": "wire39",
+          "legs": [
+            {
+              "bend": "route-bend-3ae021abe78b3a11",
+              "coordinate": [560, 140],
+              "id": "route-leg-3ae021abe78b3a11"
+            },
+            {
+              "id": "route-leg-3ae020abe78b385e",
+              "terminal": ["B0T1", "G"]
+            }
+          ],
+          "start": { "junction": "j13" }
+        },
+        {
+          "id": "wire40",
+          "legs": [
+            {
+              "bend": "route-bend-8fd1ecb0c29d4965",
+              "coordinate": [560, 220],
+              "id": "route-leg-8fd1ecb0c29d4965"
+            },
+            {
+              "id": "route-leg-8fd1ebb0c29d47b2",
+              "terminal": ["B0T2", "G"]
+            }
+          ],
+          "start": { "junction": "j13" }
+        },
+        {
+          "end": { "junction": "j14" },
+          "id": "wire41",
+          "legId": "route-leg-c73ef712ee8fd806",
+          "start": { "terminal": ["B0T1", "D"] }
+        },
+        {
+          "end": { "junction": "j14" },
+          "id": "wire42",
+          "legId": "route-leg-a7a64cd898acbbc7",
+          "start": { "terminal": ["B0T2", "D"] }
+        },
+        {
+          "end": { "terminal": ["B0D", "G"] },
+          "id": "wire43",
+          "legId": "route-leg-b4fa66f6d908d468",
+          "start": { "junction": "j14" }
+        },
+        {
+          "end": { "terminal": ["port-supply-B0D", "P"] },
+          "id": "wire44",
+          "legId": "route-leg-ea1f1cbef724d749",
+          "start": { "terminal": ["B0D", "S"] }
+        },
+        {
+          "end": { "junction": "j9" },
+          "id": "wire45",
+          "legId": "route-leg-d2223ec8795adc4a",
+          "start": { "terminal": ["B0D", "D"] }
+        },
+        {
+          "end": { "terminal": ["port-supply-B1T0", "P"] },
+          "id": "wire46",
+          "legId": "route-leg-01f37ce6cd3449ab",
+          "start": { "terminal": ["B1T0", "S"] }
+        },
+        {
+          "end": { "terminal": ["B1T0", "G"] },
+          "id": "wire47",
+          "legId": "route-leg-14d18eaed80160bc",
+          "start": { "junction": "end-B1en0" }
+        },
+        {
+          "end": { "terminal": ["B1T1", "S"] },
+          "id": "wire48",
+          "legId": "route-leg-691ff4eed963a74d",
+          "start": { "terminal": ["B1T0", "D"] }
+        },
+        {
+          "end": { "terminal": ["port-supply-B1T3", "0"] },
+          "id": "wire49",
+          "legId": "route-leg-60251f4f2d9d7ece",
+          "start": { "terminal": ["B1T3", "S"] }
+        },
+        {
+          "end": { "terminal": ["B1T3", "G"] },
+          "id": "wire50",
+          "legId": "route-leg-c4342a707f9b0ed8",
+          "start": { "junction": "end-B1en3" }
+        },
+        {
+          "end": { "terminal": ["B1T2", "S"] },
+          "id": "wire51",
+          "legId": "route-leg-b18c98a874fc60b7",
+          "start": { "terminal": ["B1T3", "D"] }
+        },
+        {
+          "id": "wire52",
+          "legs": [
+            {
+              "bend": "route-bend-7c67c2e056e02776",
+              "coordinate": [510, 540],
+              "id": "route-leg-7c67c2e056e02776"
+            },
+            {
+              "id": "route-leg-7c67c3e056e02929",
+              "junction": "j17"
+            }
+          ],
+          "start": { "junction": "j8" }
+        },
+        {
+          "id": "wire53",
+          "legs": [
+            {
+              "bend": "route-bend-99b838809eecee55",
+              "coordinate": [560, 500],
+              "id": "route-leg-99b838809eecee55"
+            },
+            {
+              "id": "route-leg-99b837809eececa2",
+              "terminal": ["B1T1", "G"]
+            }
+          ],
+          "start": { "junction": "j17" }
+        },
+        {
+          "id": "wire54",
+          "legs": [
+            {
+              "bend": "route-bend-c9fa5a7c4051b02c",
+              "coordinate": [560, 580],
+              "id": "route-leg-c9fa5a7c4051b02c"
+            },
+            {
+              "id": "route-leg-c9fa5b7c4051b1df",
+              "terminal": ["B1T2", "G"]
+            }
+          ],
+          "start": { "junction": "j17" }
+        },
+        {
+          "end": { "junction": "j18" },
+          "id": "wire55",
+          "legId": "route-leg-0bd9c8b6a983ee9b",
+          "start": { "terminal": ["B1T1", "D"] }
+        },
+        {
+          "end": { "junction": "j18" },
+          "id": "wire56",
+          "legId": "route-leg-dc088a9855aa813a",
+          "start": { "terminal": ["B1T2", "D"] }
+        },
+        {
+          "end": { "terminal": ["B1D", "G"] },
+          "id": "wire57",
+          "legId": "route-leg-f405688ed3747c39",
+          "start": { "junction": "j18" }
+        },
+        {
+          "end": { "terminal": ["port-supply-B1D", "0"] },
+          "id": "wire58",
+          "legId": "route-leg-5d1a32acbea87f40",
+          "start": { "terminal": ["B1D", "S"] }
+        },
+        {
+          "end": { "junction": "j9" },
+          "id": "wire59",
+          "legId": "route-leg-4a72a0e4b409d11f",
+          "start": { "terminal": ["B1D", "D"] }
+        },
+        {
+          "id": "route-ui-1-a-2_5",
+          "legs": [
+            {
+              "bend": "route-bend-3ca44d3921be9ab8",
+              "coordinate": [1310, 360],
+              "id": "route-leg-3ca44d3921be9ab8"
+            },
+            {
+              "id": "route-leg-3ca44e3921be9c6b",
+              "junction": "junction-ui-2_5"
+            }
+          ],
+          "start": { "terminal": ["M3_5", "D"] }
+        },
+        {
+          "end": { "junction": "junction-ui-22_5" },
+          "id": "route-ui-1-b-2-a-4-a-22_5",
+          "legId": "route-leg-fbf2cba62102c557",
+          "start": { "junction": "junction-ui-2_5" }
+        },
+        {
+          "end": { "junction": "junction-ui-4_5" },
+          "id": "route-ui-1-b-2-a-4-b-22_5",
+          "legId": "route-leg-d5b3d27c81152800",
+          "start": { "junction": "junction-ui-22_5" }
+        },
+        {
+          "id": "route-ui-1-b-2-b-4_5",
+          "legs": [
+            {
+              "bend": "route-bend-731147c50f382524",
+              "coordinate": [1310, 290],
+              "id": "route-leg-731147c50f382524"
+            },
+            {
+              "id": "route-leg-731148c50f3826d7",
+              "terminal": ["M1_5", "D"]
+            }
+          ],
+          "start": { "junction": "junction-ui-4_5" }
+        },
+        {
+          "id": "route-ui-3_5",
+          "legs": [
+            {
+              "bend": "route-bend-43b30d7eeda45c47",
+              "coordinate": [1440, 360],
+              "id": "route-leg-43b30d7eeda45c47"
+            },
+            {
+              "id": "route-leg-43b30c7eeda45a94",
+              "junction": "junction-ui-2_5"
+            }
+          ],
+          "start": { "terminal": ["M3_6", "D"] }
+        },
+        {
+          "id": "route-ui-5_5",
+          "legs": [
+            {
+              "bend": "route-bend-786da0f72929b3cd",
+              "coordinate": [1440, 290],
+              "id": "route-leg-786da0f72929b3cd"
+            },
+            {
+              "id": "route-leg-786d9ff72929b21a",
+              "junction": "junction-ui-4_5"
+            }
+          ],
+          "start": { "terminal": ["M2_5", "D"] }
+        },
+        {
+          "end": { "terminal": ["M4_5", "D"] },
+          "id": "route-ui-7_5",
+          "legId": "route-leg-4ed6c9231fd86043",
+          "start": { "terminal": ["M3_5", "S"] }
+        },
+        {
+          "end": { "terminal": ["M4_6", "D"] },
+          "id": "route-ui-8_5",
+          "legId": "route-leg-589879a49e56fa72",
+          "start": { "terminal": ["M3_6", "S"] }
+        },
+        {
+          "id": "route-ui-9-a-contact-gnd1-0_5",
+          "legs": [
+            {
+              "bend": "route-bend-8da7b5d1752498be",
+              "coordinate": [1440, 550],
+              "id": "route-leg-8da7b5d1752498be"
+            },
+            {
+              "id": "route-leg-8da7b6d175249a71",
+              "terminal": ["GND1_5", "0"]
+            }
+          ],
+          "start": { "terminal": ["M4_6", "S"] }
+        },
+        {
+          "id": "route-ui-9-b-contact-gnd1-0_5",
+          "legs": [
+            {
+              "bend": "route-bend-94cb529ab618fbd9",
+              "coordinate": [1310, 550],
+              "id": "route-leg-94cb529ab618fbd9"
+            },
+            {
+              "id": "route-leg-94cb519ab618fa26",
+              "terminal": ["M4_5", "S"]
+            }
+          ],
+          "start": { "terminal": ["GND1_5", "0"] }
+        },
+        {
+          "end": { "junction": "junction-ui-14_5" },
+          "id": "route-ui-15_5",
+          "legId": "route-leg-8aecd6371146022d",
+          "start": { "terminal": ["X1_5", "B"] }
+        },
+        {
+          "end": { "junction": "junction-ui-16_5" },
+          "id": "route-ui-17_5",
+          "legId": "route-leg-6d957a2ab6c6c3a3",
+          "start": { "terminal": ["X1_5", "A"] }
+        },
+        {
+          "end": { "junction": "junction-ui-14_6" },
+          "id": "route-ui-15_6",
+          "legId": "route-leg-cb71c8278facf8b0",
+          "start": { "junction": "copy-cut-6e8cc5c78f885417_5" }
+        },
+        {
+          "end": { "junction": "junction-ui-16_6" },
+          "id": "route-ui-17_6",
+          "legId": "route-leg-3dc4bc0c62ee2fc2",
+          "start": { "junction": "copy-cut-56b8e59fb979bb35_5" }
+        },
+        {
+          "id": "route-ui-19-a-contact-vdd1-p_5",
+          "legs": [
+            {
+              "bend": "route-bend-9e2f81e4f8c597ee",
+              "coordinate": [1310, 200],
+              "id": "route-leg-9e2f81e4f8c597ee"
+            },
+            {
+              "id": "route-leg-9e2f82e4f8c599a1",
+              "terminal": ["VDD1_5", "P"]
+            }
+          ],
+          "start": { "terminal": ["M1_5", "S"] }
+        },
+        {
+          "id": "route-ui-19-b-contact-vdd1-p_5",
+          "legs": [
+            {
+              "bend": "route-bend-d8fe3b64a6d0d16d",
+              "coordinate": [1440, 200],
+              "id": "route-leg-d8fe3b64a6d0d16d"
+            },
+            {
+              "id": "route-leg-d8fe3a64a6d0cfba",
+              "terminal": ["M2_5", "S"]
+            }
+          ],
+          "start": { "terminal": ["VDD1_5", "P"] }
+        },
+        {
+          "end": { "terminal": ["M1_5", "G"] },
+          "id": "route-ui-13_6",
+          "legId": "route-leg-e4bab1b50420fce6",
+          "start": { "junction": "copy-cut-5c4815ab7a011a19_5" }
+        },
+        {
+          "end": { "junction": "copy-cut-4b3248f996c36fe0_5" },
+          "id": "route-ui-11_6",
+          "legId": "route-leg-9dd0ea0fc2f81e84",
+          "start": { "junction": "copy-cut-7b236d7d1bc58ffb_5" }
+        },
+        {
+          "end": { "junction": "copy-cut-7b236d7d1bc58ffb_6" },
+          "id": "route-ui-11_5",
+          "legId": "route-leg-5d15581f446288b1",
+          "start": { "terminal": ["X2_5", "Y"] }
+        },
+        {
+          "end": { "junction": "junction-ui-12_7" },
+          "id": "route-ui-13_8",
+          "legId": "route-leg-c79279e363ce51e4",
+          "start": { "junction": "copy-cut-5c4815ab7a011a19_7" }
+        },
+        {
+          "end": { "junction": "junction-ui-12_6" },
+          "id": "route-ui-13_7",
+          "legId": "route-leg-fcb7afab81eb2e45",
+          "start": { "junction": "copy-cut-5c4815ab7a011a19_6" }
+        },
+        {
+          "end": { "junction": "copy-cut-7b236d7d1bc58ffb_8" },
+          "id": "route-ui-11_7",
+          "legId": "route-leg-8af2b847b82ad113",
+          "start": { "junction": "copy-cut-7b236d7d1bc58ffb_7" }
+        },
+        {
+          "end": { "junction": "copy-cut-7b236d7d1bc58ffb_10" },
+          "id": "route-ui-11_8",
+          "legId": "route-leg-b5a52a3799075a86",
+          "start": { "junction": "copy-cut-7b236d7d1bc58ffb_9" }
+        },
+        {
+          "end": { "junction": "junction-ui-12_5" },
+          "id": "route-ui-13_5",
+          "legId": "route-leg-163f0fd3596c3527",
+          "start": { "terminal": ["X1_5", "Y"] }
+        },
+        {
+          "end": { "junction": "junction-ui-23_5" },
+          "id": "route-ui-24_5",
+          "legId": "route-leg-2a75b1bfc1c43a75",
+          "start": { "junction": "junction-ui-22_5" }
+        }
+      ],
+      "connections": {
+        "contacts": [
+          [
+            {
+              "junction": "junction-ui-23_5"
+            },
+            {
+              "terminal": ["P5_5", "P"]
+            }
+          ],
+          [
+            {
+              "junction": "copy-cut-4b3248f996c36fe0_5"
+            },
+            {
+              "terminal": ["M2_5", "G"]
+            }
+          ],
+          [
+            {
+              "junction": "copy-cut-7b236d7d1bc58ffb_8"
+            },
+            {
+              "terminal": ["M3_6", "G"]
+            }
+          ],
+          [
+            {
+              "junction": "copy-cut-7b236d7d1bc58ffb_10"
+            },
+            {
+              "terminal": ["M4_5", "G"]
+            }
+          ],
+          [
+            {
+              "junction": "junction-ui-12_6"
+            },
+            {
+              "terminal": ["M4_6", "G"]
+            }
+          ],
+          [
+            {
+              "junction": "junction-ui-12_7"
+            },
+            {
+              "terminal": ["M3_5", "G"]
+            }
+          ],
+          [
+            {
+              "junction": "junction-ui-14_5"
+            },
+            {
+              "terminal": ["P2_5", "P"]
+            }
+          ],
+          [
+            {
+              "junction": "junction-ui-14_6"
+            },
+            {
+              "terminal": ["P4_5", "P"]
+            }
+          ],
+          [
+            {
+              "junction": "copy-cut-6e8cc5c78f885417_5"
+            },
+            {
+              "terminal": ["X2_5", "B"]
+            }
+          ],
+          [
+            {
+              "junction": "junction-ui-16_5"
+            },
+            {
+              "terminal": ["P1_5", "P"]
+            }
+          ],
+          [
+            {
+              "junction": "junction-ui-16_6"
+            },
+            {
+              "terminal": ["P3_5", "P"]
+            }
+          ],
+          [
+            {
+              "junction": "copy-cut-56b8e59fb979bb35_5"
+            },
+            {
+              "terminal": ["X2_5", "A"]
+            }
+          ]
+        ],
+        "unrouted": [
+          [
+            {
+              "terminal": ["A0T2", "B"]
+            },
+            {
+              "terminal": ["A0T3", "B"]
+            },
+            {
+              "terminal": ["A1D", "B"]
+            },
+            {
+              "terminal": ["A1T2", "B"]
+            },
+            {
+              "terminal": ["A1T3", "B"]
+            },
+            {
+              "terminal": ["B0T2", "B"]
+            },
+            {
+              "terminal": ["B0T3", "B"]
+            },
+            {
+              "terminal": ["B1D", "B"]
+            },
+            {
+              "terminal": ["B1T2", "B"]
+            },
+            {
+              "terminal": ["B1T3", "B"]
+            },
+            {
+              "terminal": ["GND1_5", "0"]
+            },
+            {
+              "terminal": ["M3_5", "B"]
+            },
+            {
+              "terminal": ["M3_6", "B"]
+            },
+            {
+              "terminal": ["M4_5", "B"]
+            },
+            {
+              "terminal": ["M4_6", "B"]
+            }
+          ],
+          [
+            {
+              "terminal": ["A0D", "B"]
+            },
+            {
+              "terminal": ["A0T0", "B"]
+            },
+            {
+              "terminal": ["A0T1", "B"]
+            },
+            {
+              "terminal": ["A1T0", "B"]
+            },
+            {
+              "terminal": ["A1T1", "B"]
+            },
+            {
+              "terminal": ["B0D", "B"]
+            },
+            {
+              "terminal": ["B0T0", "B"]
+            },
+            {
+              "terminal": ["B0T1", "B"]
+            },
+            {
+              "terminal": ["B1T0", "B"]
+            },
+            {
+              "terminal": ["B1T1", "B"]
+            },
+            {
+              "terminal": ["M1_5", "B"]
+            },
+            {
+              "terminal": ["M1_5", "S"]
+            },
+            {
+              "terminal": ["M2_5", "B"]
+            }
+          ]
+        ]
+      },
+      "nets": [
+        {
+          "at": { "terminal": ["A0T1", "G"] },
+          "id": "clkA"
+        },
+        {
+          "at": { "terminal": ["A0D", "D"] },
+          "id": "outA"
+        },
+        {
+          "at": { "terminal": ["A0T0", "G"] },
+          "id": "A0en0"
+        },
+        {
+          "at": { "terminal": ["A0T0", "S"] },
+          "id": "supply-A0T0"
+        },
+        {
+          "at": { "terminal": ["A0T0", "D"] },
+          "id": "A0stack0"
+        },
+        {
+          "at": { "terminal": ["A0T3", "G"] },
+          "id": "A0en3"
+        },
+        {
+          "at": { "terminal": ["A0T3", "S"] },
+          "id": "supply-A0T3"
+        },
+        {
+          "at": { "terminal": ["A0T2", "S"] },
+          "id": "A0stack3"
+        },
+        {
+          "at": { "terminal": ["A0D", "G"] },
+          "id": "A0pre"
+        },
+        {
+          "at": { "terminal": ["A0D", "S"] },
+          "id": "supply-A0D"
+        },
+        {
+          "at": { "terminal": ["A1T0", "G"] },
+          "id": "A1en0"
+        },
+        {
+          "at": { "terminal": ["A1T0", "S"] },
+          "id": "supply-A1T0"
+        },
+        {
+          "at": { "terminal": ["A1T0", "D"] },
+          "id": "A1stack0"
+        },
+        {
+          "at": { "terminal": ["A1T3", "G"] },
+          "id": "A1en3"
+        },
+        {
+          "at": { "terminal": ["A1T3", "S"] },
+          "id": "supply-A1T3"
+        },
+        {
+          "at": { "terminal": ["A1T2", "S"] },
+          "id": "A1stack3"
+        },
+        {
+          "at": { "terminal": ["A1D", "G"] },
+          "id": "A1pre"
+        },
+        {
+          "at": { "terminal": ["A1D", "S"] },
+          "id": "supply-A1D"
+        },
+        {
+          "at": { "terminal": ["B0T1", "G"] },
+          "id": "clkB"
+        },
+        {
+          "at": { "terminal": ["B0D", "D"] },
+          "id": "outB"
+        },
+        {
+          "at": { "terminal": ["B0T0", "G"] },
+          "id": "B0en0"
+        },
+        {
+          "at": { "terminal": ["B0T0", "S"] },
+          "id": "supply-B0T0"
+        },
+        {
+          "at": { "terminal": ["B0T0", "D"] },
+          "id": "B0stack0"
+        },
+        {
+          "at": { "terminal": ["B0T3", "G"] },
+          "id": "B0en3"
+        },
+        {
+          "at": { "terminal": ["B0T3", "S"] },
+          "id": "supply-B0T3"
+        },
+        {
+          "at": { "terminal": ["B0T2", "S"] },
+          "id": "B0stack3"
+        },
+        {
+          "at": { "terminal": ["B0D", "G"] },
+          "id": "B0pre"
+        },
+        {
+          "at": { "terminal": ["B0D", "S"] },
+          "id": "supply-B0D"
+        },
+        {
+          "at": { "terminal": ["B1T0", "G"] },
+          "id": "B1en0"
+        },
+        {
+          "at": { "terminal": ["B1T0", "S"] },
+          "id": "supply-B1T0"
+        },
+        {
+          "at": { "terminal": ["B1T0", "D"] },
+          "id": "B1stack0"
+        },
+        {
+          "at": { "terminal": ["B1T3", "G"] },
+          "id": "B1en3"
+        },
+        {
+          "at": { "terminal": ["B1T3", "S"] },
+          "id": "supply-B1T3"
+        },
+        {
+          "at": { "terminal": ["B1T2", "S"] },
+          "id": "B1stack3"
+        },
+        {
+          "at": { "terminal": ["B1D", "G"] },
+          "id": "B1pre"
+        },
+        {
+          "at": { "terminal": ["B1D", "S"] },
+          "id": "supply-B1D"
+        },
+        {
+          "at": { "terminal": ["M1_5", "D"] },
+          "id": "net-ui-1_5"
+        },
+        {
+          "at": { "terminal": ["M3_5", "S"] },
+          "id": "net-ui-7_5"
+        },
+        {
+          "at": { "terminal": ["M3_6", "S"] },
+          "id": "net-ui-8_5"
+        },
+        {
+          "at": { "terminal": ["A0T2", "B"] },
+          "id": "net-ui-9_5"
+        },
+        {
+          "at": { "terminal": ["X2_5", "Y"] },
+          "id": "net-ui-10_5"
+        },
+        {
+          "at": { "terminal": ["X1_5", "Y"] },
+          "id": "net-ui-12_5"
+        },
+        {
+          "at": { "terminal": ["P2_5", "P"] },
+          "id": "net-ui-14_5"
+        },
+        {
+          "at": { "terminal": ["P1_5", "P"] },
+          "id": "net-ui-16_5"
+        },
+        {
+          "at": { "terminal": ["P4_5", "P"] },
+          "id": "net-ui-14_6"
+        },
+        {
+          "at": { "terminal": ["P3_5", "P"] },
+          "id": "net-ui-16_6"
+        },
+        {
+          "at": { "terminal": ["A0D", "B"] },
+          "id": "net-ui-19_5"
+        },
+        {
+          "at": { "terminal": ["M1_5", "G"] },
+          "id": "net-ui-12_6"
+        },
+        {
+          "at": { "terminal": ["M2_5", "G"] },
+          "id": "net-ui-10_6"
+        },
+        {
+          "at": { "terminal": ["M3_5", "G"] },
+          "id": "net-ui-12_8"
+        },
+        {
+          "at": { "terminal": ["M4_6", "G"] },
+          "id": "net-ui-12_7"
+        },
+        {
+          "at": { "terminal": ["M3_6", "G"] },
+          "id": "net-ui-10_7"
+        },
+        {
+          "at": { "terminal": ["M4_5", "G"] },
+          "id": "net-ui-10_8"
+        }
+      ],
+      "junctions": [
+        {
+          "coordinate": [80, 360],
+          "id": "j0",
+          "role": "branch"
+        },
+        {
+          "coordinate": [280, 360],
+          "id": "j1",
+          "role": "branch"
+        },
+        {
+          "coordinate": [130, 180],
+          "id": "j2",
+          "role": "branch"
+        },
+        {
+          "coordinate": [180, 180],
+          "id": "j3",
+          "role": "branch"
+        },
+        {
+          "coordinate": [130, 450],
+          "id": "end-A1en0",
+          "role": "label-anchor"
+        },
+        {
+          "coordinate": [130, 630],
+          "id": "end-A1en3",
+          "role": "label-anchor"
+        },
+        {
+          "coordinate": [130, 540],
+          "id": "j6",
+          "role": "branch"
+        },
+        {
+          "coordinate": [180, 540],
+          "id": "j7",
+          "role": "branch"
+        },
+        {
+          "coordinate": [510, 360],
+          "id": "j8",
+          "role": "branch"
+        },
+        {
+          "coordinate": [710, 360],
+          "id": "j9",
+          "role": "branch"
+        },
+        {
+          "coordinate": [760, 360],
+          "id": "end-outB",
+          "role": "label-anchor"
+        },
+        {
+          "coordinate": [560, 90],
+          "id": "end-B0en0",
+          "role": "label-anchor"
+        },
+        {
+          "coordinate": [560, 270],
+          "id": "end-B0en3",
+          "role": "label-anchor"
+        },
+        {
+          "coordinate": [560, 180],
+          "id": "j13",
+          "role": "branch"
+        },
+        {
+          "coordinate": [610, 180],
+          "id": "j14",
+          "role": "branch"
+        },
+        {
+          "coordinate": [560, 450],
+          "id": "end-B1en0",
+          "role": "label-anchor"
+        },
+        {
+          "coordinate": [560, 630],
+          "id": "end-B1en3",
+          "role": "label-anchor"
+        },
+        {
+          "coordinate": [560, 540],
+          "id": "j17",
+          "role": "branch"
+        },
+        {
+          "coordinate": [610, 540],
+          "id": "j18",
+          "role": "branch"
+        },
+        {
+          "coordinate": [1370, 360],
+          "id": "junction-ui-2_5",
+          "role": "branch"
+        },
+        {
+          "coordinate": [1370, 290],
+          "id": "junction-ui-4_5",
+          "role": "branch"
+        },
+        {
+          "coordinate": [1070, 320],
+          "id": "junction-ui-14_5",
+          "role": "route-anchor"
+        },
+        {
+          "coordinate": [1070, 300],
+          "id": "junction-ui-16_5",
+          "role": "route-anchor"
+        },
+        {
+          "coordinate": [1070, 430],
+          "id": "junction-ui-14_6",
+          "role": "route-anchor"
+        },
+        {
+          "coordinate": [1070, 410],
+          "id": "junction-ui-16_6",
+          "role": "route-anchor"
+        },
+        {
+          "coordinate": [1110, 430],
+          "id": "copy-cut-6e8cc5c78f885417_5",
+          "role": "route-anchor"
+        },
+        {
+          "coordinate": [1110, 410],
+          "id": "copy-cut-56b8e59fb979bb35_5",
+          "role": "route-anchor"
+        },
+        {
+          "coordinate": [1410, 250],
+          "id": "copy-cut-4b3248f996c36fe0_5",
+          "role": "route-anchor"
+        },
+        {
+          "coordinate": [1210, 310],
+          "id": "junction-ui-12_5",
+          "role": "route-anchor"
+        },
+        {
+          "coordinate": [1250, 250],
+          "id": "copy-cut-5c4815ab7a011a19_5",
+          "role": "route-anchor"
+        },
+        {
+          "coordinate": [1380, 250],
+          "id": "copy-cut-7b236d7d1bc58ffb_5",
+          "role": "route-anchor"
+        },
+        {
+          "coordinate": [1210, 420],
+          "id": "copy-cut-7b236d7d1bc58ffb_6",
+          "role": "route-anchor"
+        },
+        {
+          "coordinate": [1250, 410],
+          "id": "copy-cut-5c4815ab7a011a19_7",
+          "role": "route-anchor"
+        },
+        {
+          "coordinate": [1280, 410],
+          "id": "junction-ui-12_7",
+          "role": "route-anchor"
+        },
+        {
+          "coordinate": [1380, 500],
+          "id": "copy-cut-5c4815ab7a011a19_6",
+          "role": "route-anchor"
+        },
+        {
+          "coordinate": [1410, 500],
+          "id": "junction-ui-12_6",
+          "role": "route-anchor"
+        },
+        {
+          "coordinate": [1370, 410],
+          "id": "copy-cut-7b236d7d1bc58ffb_7",
+          "role": "route-anchor"
+        },
+        {
+          "coordinate": [1410, 410],
+          "id": "copy-cut-7b236d7d1bc58ffb_8",
+          "role": "route-anchor"
+        },
+        {
+          "coordinate": [1240, 500],
+          "id": "copy-cut-7b236d7d1bc58ffb_9",
+          "role": "route-anchor"
+        },
+        {
+          "coordinate": [1280, 500],
+          "id": "copy-cut-7b236d7d1bc58ffb_10",
+          "role": "route-anchor"
+        },
+        {
+          "coordinate": [1370, 330],
+          "id": "junction-ui-22_5",
+          "role": "branch"
+        },
+        {
+          "coordinate": [1470, 330],
+          "id": "junction-ui-23_5",
+          "role": "route-anchor"
+        }
+      ],
+      "annotations": [
+        {
+          "alignment": "end",
+          "anchor": {
+            "fallbackPosition": { "x": 124, "y": 454 },
+            "kind": "object",
+            "localOffset": { "x": -6, "y": 4 },
+            "objectId": "end-A1en0"
+          },
+          "bind": { "kind": "net-name", "netId": "A1en0" },
+          "id": "label-A1en0",
+          "kind": "net-label",
+          "netId": "A1en0",
+          "order": 7
+        },
+        {
+          "alignment": "end",
+          "anchor": {
+            "fallbackPosition": { "x": 124, "y": 634 },
+            "kind": "object",
+            "localOffset": { "x": -6, "y": 4 },
+            "objectId": "end-A1en3"
+          },
+          "bind": { "kind": "net-name", "netId": "A1en3" },
+          "id": "label-A1en3",
+          "kind": "net-label",
+          "netId": "A1en3",
+          "order": 8
+        },
+        {
+          "alignment": "start",
+          "anchor": {
+            "fallbackPosition": { "x": 826, "y": 364 },
+            "kind": "object",
+            "localOffset": { "x": 6, "y": 4 },
+            "objectId": "end-outB"
+          },
+          "bind": { "kind": "net-name", "netId": "outB" },
+          "id": "label-outB",
+          "kind": "net-label",
+          "netId": "outB",
+          "order": 10
+        },
+        {
+          "alignment": "end",
+          "anchor": {
+            "fallbackPosition": { "x": 614, "y": 94 },
+            "kind": "object",
+            "localOffset": { "x": -6, "y": 4 },
+            "objectId": "end-B0en0"
+          },
+          "bind": { "kind": "net-name", "netId": "B0en0" },
+          "id": "label-B0en0",
+          "kind": "net-label",
+          "netId": "B0en0",
+          "order": 12
+        },
+        {
+          "alignment": "end",
+          "anchor": {
+            "fallbackPosition": { "x": 614, "y": 274 },
+            "kind": "object",
+            "localOffset": { "x": -6, "y": 4 },
+            "objectId": "end-B0en3"
+          },
+          "bind": { "kind": "net-name", "netId": "B0en3" },
+          "id": "label-B0en3",
+          "kind": "net-label",
+          "netId": "B0en3",
+          "order": 13
+        },
+        {
+          "alignment": "end",
+          "anchor": {
+            "fallbackPosition": { "x": 614, "y": 454 },
+            "kind": "object",
+            "localOffset": { "x": -6, "y": 4 },
+            "objectId": "end-B1en0"
+          },
+          "bind": { "kind": "net-name", "netId": "B1en0" },
+          "id": "label-B1en0",
+          "kind": "net-label",
+          "netId": "B1en0",
+          "order": 16
+        },
+        {
+          "alignment": "end",
+          "anchor": {
+            "fallbackPosition": { "x": 614, "y": 634 },
+            "kind": "object",
+            "localOffset": { "x": -6, "y": 4 },
+            "objectId": "end-B1en3"
+          },
+          "bind": { "kind": "net-name", "netId": "B1en3" },
+          "id": "label-B1en3",
+          "kind": "net-label",
+          "netId": "B1en3",
+          "order": 17
+        },
+        {
+          "anchor": {
+            "direction": "forward",
+            "fallbackPosition": { "x": 1185, "y": 306 },
+            "kind": "route",
+            "legId": "route-leg-163f0fd3596c3527",
+            "normalOffset": -4,
+            "orientation": "follow",
+            "routeId": "route-ui-13_5",
+            "t": 0.375
+          },
+          "bind": { "kind": "net-name", "netId": "net-ui-12_5" },
+          "id": "net-label-route-ui-13_5",
+          "kind": "net-label",
+          "netId": "net-ui-12_5",
+          "order": 23
+        },
+        {
+          "anchor": {
+            "direction": "forward",
+            "fallbackPosition": { "x": 1185, "y": 416 },
+            "kind": "route",
+            "legId": "route-leg-5d15581f446288b1",
+            "normalOffset": -4,
+            "orientation": "follow",
+            "routeId": "route-ui-11_5",
+            "t": 0.375
+          },
+          "bind": { "kind": "net-name", "netId": "net-ui-10_5" },
+          "id": "net-label-route-ui-11_5",
+          "kind": "net-label",
+          "netId": "net-ui-10_5",
+          "order": 24
+        },
+        {
+          "anchor": {
+            "direction": "forward",
+            "fallbackPosition": { "x": 1265, "y": 246 },
+            "kind": "route",
+            "legId": "route-leg-e4bab1b50420fce6",
+            "normalOffset": -4,
+            "orientation": "follow",
+            "routeId": "route-ui-13_6",
+            "t": 0.5
+          },
+          "bind": { "kind": "net-name", "netId": "net-ui-12_6" },
+          "id": "net-label-route-ui-13_6",
+          "kind": "net-label",
+          "netId": "net-ui-12_6",
+          "order": 25
+        },
+        {
+          "anchor": {
+            "direction": "forward",
+            "fallbackPosition": { "x": 1395, "y": 246 },
+            "kind": "route",
+            "legId": "route-leg-9dd0ea0fc2f81e84",
+            "normalOffset": -4,
+            "orientation": "follow",
+            "routeId": "route-ui-11_6",
+            "t": 0.5
+          },
+          "bind": { "kind": "net-name", "netId": "net-ui-10_6" },
+          "id": "net-label-route-ui-11_6",
+          "kind": "net-label",
+          "netId": "net-ui-10_6",
+          "order": 26
+        },
+        {
+          "anchor": {
+            "direction": "forward",
+            "fallbackPosition": { "x": 1255, "y": 406 },
+            "kind": "route",
+            "legId": "route-leg-c79279e363ce51e4",
+            "normalOffset": -4,
+            "orientation": "follow",
+            "routeId": "route-ui-13_8",
+            "t": 0.16666666666666666
+          },
+          "bind": { "kind": "net-name", "netId": "net-ui-12_8" },
+          "id": "net-label-route-ui-13_8",
+          "kind": "net-label",
+          "netId": "net-ui-12_8",
+          "order": 27
+        },
+        {
+          "anchor": {
+            "direction": "forward",
+            "fallbackPosition": { "x": 1385, "y": 496 },
+            "kind": "route",
+            "legId": "route-leg-fcb7afab81eb2e45",
+            "normalOffset": -4,
+            "orientation": "follow",
+            "routeId": "route-ui-13_7",
+            "t": 0.16666666666666666
+          },
+          "bind": { "kind": "net-name", "netId": "net-ui-12_7" },
+          "id": "net-label-route-ui-13_7",
+          "kind": "net-label",
+          "netId": "net-ui-12_7",
+          "order": 28
+        },
+        {
+          "anchor": {
+            "direction": "forward",
+            "fallbackPosition": { "x": 1385, "y": 406 },
+            "kind": "route",
+            "legId": "route-leg-8af2b847b82ad113",
+            "normalOffset": -4,
+            "orientation": "follow",
+            "routeId": "route-ui-11_7",
+            "t": 0.375
+          },
+          "bind": { "kind": "net-name", "netId": "net-ui-10_7" },
+          "id": "net-label-route-ui-11_7",
+          "kind": "net-label",
+          "netId": "net-ui-10_7",
+          "order": 29
+        },
+        {
+          "anchor": {
+            "direction": "forward",
+            "fallbackPosition": { "x": 1255, "y": 496 },
+            "kind": "route",
+            "legId": "route-leg-b5a52a3799075a86",
+            "normalOffset": -4,
+            "orientation": "follow",
+            "routeId": "route-ui-11_8",
+            "t": 0.375
+          },
+          "bind": { "kind": "net-name", "netId": "net-ui-10_8" },
+          "id": "net-label-route-ui-11_8",
+          "kind": "net-label",
+          "netId": "net-ui-10_8",
+          "order": 30
+        }
+      ],
+      "drafting": { "objects": [] },
+      "mosBulkDefaults": { "nmosNetId": "net-ui-9_5", "pmosNetId": "net-ui-19_5" },
+      "connectivityEvidence": [
+        {
+          "id": "claim-clkA",
+          "kind": "name-claim",
+          "name": "CLKA",
+          "netId": "clkA",
+          "owner": { "annotationId": "label-clkA", "kind": "net-label" },
+          "scope": "local"
+        },
+        {
+          "id": "claim-outA",
+          "kind": "name-claim",
+          "name": "CLKOUT",
+          "netId": "outA",
+          "owner": { "annotationId": "label-outA", "kind": "net-label" },
+          "scope": "local"
+        },
+        {
+          "id": "claim-supply-A0T0",
+          "kind": "name-claim",
+          "name": "VDD",
+          "netId": "supply-A0T0",
+          "owner": { "kind": "power-marker", "objectId": "port-supply-A0T0" },
+          "powerDomain": "vdd",
+          "scope": "global"
+        },
+        {
+          "id": "claim-A0en0",
+          "kind": "name-claim",
+          "name": "ENB",
+          "netId": "A0en0",
+          "owner": { "annotationId": "label-A0en0", "kind": "net-label" },
+          "scope": "local"
+        },
+        {
+          "id": "claim-supply-A0T3",
+          "kind": "name-claim",
+          "name": "0",
+          "netId": "supply-A0T3",
+          "owner": { "kind": "power-marker", "objectId": "port-supply-A0T3" },
+          "powerDomain": "ground",
+          "scope": "global"
+        },
+        {
+          "id": "claim-A0en3",
+          "kind": "name-claim",
+          "name": "EN",
+          "netId": "A0en3",
+          "owner": { "annotationId": "label-A0en3", "kind": "net-label" },
+          "scope": "local"
+        },
+        {
+          "id": "claim-supply-A0D",
+          "kind": "name-claim",
+          "name": "VDD",
+          "netId": "supply-A0D",
+          "owner": { "kind": "power-marker", "objectId": "port-supply-A0D" },
+          "powerDomain": "vdd",
+          "scope": "global"
+        },
+        {
+          "id": "claim-supply-A1T0",
+          "kind": "name-claim",
+          "name": "VDD",
+          "netId": "supply-A1T0",
+          "owner": { "kind": "power-marker", "objectId": "port-supply-A1T0" },
+          "powerDomain": "vdd",
+          "scope": "global"
+        },
+        {
+          "id": "claim-A1en0",
+          "kind": "name-claim",
+          "name": "ENB",
+          "netId": "A1en0",
+          "owner": { "annotationId": "label-A1en0", "kind": "net-label" },
+          "scope": "local"
+        },
+        {
+          "id": "claim-supply-A1T3",
+          "kind": "name-claim",
+          "name": "0",
+          "netId": "supply-A1T3",
+          "owner": { "kind": "power-marker", "objectId": "port-supply-A1T3" },
+          "powerDomain": "ground",
+          "scope": "global"
+        },
+        {
+          "id": "claim-A1en3",
+          "kind": "name-claim",
+          "name": "EN",
+          "netId": "A1en3",
+          "owner": { "annotationId": "label-A1en3", "kind": "net-label" },
+          "scope": "local"
+        },
+        {
+          "id": "claim-supply-A1D",
+          "kind": "name-claim",
+          "name": "0",
+          "netId": "supply-A1D",
+          "owner": { "kind": "power-marker", "objectId": "port-supply-A1D" },
+          "powerDomain": "ground",
+          "scope": "global"
+        },
+        {
+          "id": "claim-clkB",
+          "kind": "name-claim",
+          "name": "CLKB",
+          "netId": "clkB",
+          "owner": { "annotationId": "label-clkB", "kind": "net-label" },
+          "scope": "local"
+        },
+        {
+          "id": "claim-outB",
+          "kind": "name-claim",
+          "name": "CLKOUT",
+          "netId": "outB",
+          "owner": { "annotationId": "label-outB", "kind": "net-label" },
+          "scope": "local"
+        },
+        {
+          "id": "claim-supply-B0T0",
+          "kind": "name-claim",
+          "name": "VDD",
+          "netId": "supply-B0T0",
+          "owner": { "kind": "power-marker", "objectId": "port-supply-B0T0" },
+          "powerDomain": "vdd",
+          "scope": "global"
+        },
+        {
+          "id": "claim-B0en0",
+          "kind": "name-claim",
+          "name": "EN",
+          "netId": "B0en0",
+          "owner": { "annotationId": "label-B0en0", "kind": "net-label" },
+          "scope": "local"
+        },
+        {
+          "id": "claim-supply-B0T3",
+          "kind": "name-claim",
+          "name": "0",
+          "netId": "supply-B0T3",
+          "owner": { "kind": "power-marker", "objectId": "port-supply-B0T3" },
+          "powerDomain": "ground",
+          "scope": "global"
+        },
+        {
+          "id": "claim-B0en3",
+          "kind": "name-claim",
+          "name": "ENB",
+          "netId": "B0en3",
+          "owner": { "annotationId": "label-B0en3", "kind": "net-label" },
+          "scope": "local"
+        },
+        {
+          "id": "claim-supply-B0D",
+          "kind": "name-claim",
+          "name": "VDD",
+          "netId": "supply-B0D",
+          "owner": { "kind": "power-marker", "objectId": "port-supply-B0D" },
+          "powerDomain": "vdd",
+          "scope": "global"
+        },
+        {
+          "id": "claim-supply-B1T0",
+          "kind": "name-claim",
+          "name": "VDD",
+          "netId": "supply-B1T0",
+          "owner": { "kind": "power-marker", "objectId": "port-supply-B1T0" },
+          "powerDomain": "vdd",
+          "scope": "global"
+        },
+        {
+          "id": "claim-B1en0",
+          "kind": "name-claim",
+          "name": "EN",
+          "netId": "B1en0",
+          "owner": { "annotationId": "label-B1en0", "kind": "net-label" },
+          "scope": "local"
+        },
+        {
+          "id": "claim-supply-B1T3",
+          "kind": "name-claim",
+          "name": "0",
+          "netId": "supply-B1T3",
+          "owner": { "kind": "power-marker", "objectId": "port-supply-B1T3" },
+          "powerDomain": "ground",
+          "scope": "global"
+        },
+        {
+          "id": "claim-B1en3",
+          "kind": "name-claim",
+          "name": "ENB",
+          "netId": "B1en3",
+          "owner": { "annotationId": "label-B1en3", "kind": "net-label" },
+          "scope": "local"
+        },
+        {
+          "id": "claim-supply-B1D",
+          "kind": "name-claim",
+          "name": "0",
+          "netId": "supply-B1D",
+          "owner": { "kind": "power-marker", "objectId": "port-supply-B1D" },
+          "powerDomain": "ground",
+          "scope": "global"
+        },
+        {
+          "id": "connectivity-evidence-05bc07a4cf424fb3_5",
+          "kind": "name-claim",
+          "name": "0",
+          "netId": "net-ui-9_5",
+          "owner": { "kind": "power-marker", "objectId": "GND1_5" },
+          "powerDomain": "ground",
+          "scope": "global"
+        },
+        {
+          "id": "connectivity-evidence-d81a4f95ff0d4469_5",
+          "kind": "name-claim",
+          "name": "a_bar",
+          "netId": "net-ui-12_5",
+          "owner": { "annotationId": "net-label-route-ui-13_5", "kind": "net-label" },
+          "scope": "local"
+        },
+        {
+          "id": "connectivity-evidence-b6ab3fe37d2e17b1_5",
+          "kind": "name-claim",
+          "name": "b_bar",
+          "netId": "net-ui-10_5",
+          "owner": { "annotationId": "net-label-route-ui-11_5", "kind": "net-label" },
+          "scope": "local"
+        },
+        {
+          "id": "connectivity-evidence-d81a4f95ff0d4469_6",
+          "kind": "name-claim",
+          "name": "a_bar",
+          "netId": "net-ui-12_6",
+          "owner": { "annotationId": "net-label-route-ui-13_6", "kind": "net-label" },
+          "scope": "local"
+        },
+        {
+          "id": "connectivity-evidence-b6ab3fe37d2e17b1_6",
+          "kind": "name-claim",
+          "name": "b_bar",
+          "netId": "net-ui-10_6",
+          "owner": { "annotationId": "net-label-route-ui-11_6", "kind": "net-label" },
+          "scope": "local"
+        },
+        {
+          "id": "connectivity-evidence-d81a4f95ff0d4469_8",
+          "kind": "name-claim",
+          "name": "a_bar",
+          "netId": "net-ui-12_8",
+          "owner": { "annotationId": "net-label-route-ui-13_8", "kind": "net-label" },
+          "scope": "local"
+        },
+        {
+          "id": "connectivity-evidence-d81a4f95ff0d4469_7",
+          "kind": "name-claim",
+          "name": "a_bar",
+          "netId": "net-ui-12_7",
+          "owner": { "annotationId": "net-label-route-ui-13_7", "kind": "net-label" },
+          "scope": "local"
+        },
+        {
+          "id": "connectivity-evidence-b6ab3fe37d2e17b1_7",
+          "kind": "name-claim",
+          "name": "b_bar",
+          "netId": "net-ui-10_7",
+          "owner": { "annotationId": "net-label-route-ui-11_7", "kind": "net-label" },
+          "scope": "local"
+        },
+        {
+          "id": "connectivity-evidence-b6ab3fe37d2e17b1_8",
+          "kind": "name-claim",
+          "name": "b_bar",
+          "netId": "net-ui-10_8",
+          "owner": { "annotationId": "net-label-route-ui-11_8", "kind": "net-label" },
+          "scope": "local"
+        }
+      ],
+      "sourceStatus": "connectivity-modified",
+      "revision": 19
+    }
+  ],
+  "componentDefinitions": [
+    {
+      "electrical": {
+        "capabilities": {
+          "supportsBulkBinding": false,
+          "supportsModel": false,
+          "supportsValueAnnotation": false
+        },
+        "deviceClass": "net-marker",
+        "dialects": ["spice", "spectre"],
+        "id": "ground",
+        "parameters": [],
+        "pinOrder": ["0"],
+        "referencePrefix": null,
+        "symbolId": "ground",
+        "targetPolicy": "none"
+      },
+      "symbol": {
+        "id": "ground",
+        "labelVisibility": "hidden",
+        "name": "Ground",
+        "pins": [
+          {
+            "at": [0, -10],
+            "direction": "north",
+            "name": "0",
+            "presentation": { "leadLength": 10, "visibility": "visible" },
+            "role": "ground"
+          }
+        ],
+        "primitives": [
+          {
+            "from": [0, -10],
+            "kind": "line",
+            "style": { "lineCap": "butt", "lineJoin": "miter", "strokeRole": "normal" },
+            "to": [0, 0]
+          },
+          {
+            "from": [-6.395349, 0],
+            "kind": "line",
+            "style": { "lineCap": "butt", "lineJoin": "miter", "strokeRole": "ground" },
+            "to": [6.395349, 0]
+          },
+          {
+            "from": [-4.069767, 5.813953],
+            "kind": "line",
+            "style": { "lineCap": "butt", "lineJoin": "miter", "strokeRole": "ground" },
+            "to": [4.069767, 5.813953]
+          },
+          {
+            "from": [-2.325581, 11.046512],
+            "kind": "line",
+            "style": { "lineCap": "butt", "lineJoin": "miter", "strokeRole": "ground" },
+            "to": [2.325581, 11.046512]
+          }
+        ],
+        "schemaVersion": 1,
+        "variants": [],
+        "viewBox": { "height": 31, "width": 24, "x": -12, "y": -14 }
+      }
+    },
+    {
+      "subcircuit": {
+        "id": "nand-gate",
+        "ports": [
+          {
+            "direction": "inout",
+            "name": "VDD",
+            "supply": "VDD"
+          },
+          {
+            "direction": "inout",
+            "name": "VSS",
+            "supply": "VSS"
+          },
+          {
+            "direction": "input",
+            "name": "A",
+            "pinName": "A"
+          },
+          {
+            "direction": "input",
+            "name": "B",
+            "pinName": "B"
+          },
+          {
+            "direction": "output",
+            "name": "Y",
+            "pinName": "Y"
+          }
+        ],
+        "symbolId": "nand-gate",
+        "target": "nand_gate"
+      },
+      "symbol": {
+        "defaultVariantId": "signal-pins",
+        "id": "nand-gate",
+        "name": "NAND Gate",
+        "pins": [
+          {
+            "at": [-30, -10],
+            "direction": "west",
+            "name": "A",
+            "presentation": { "leadLength": 10, "visibility": "visible" },
+            "role": "input"
+          },
+          {
+            "at": [-30, 10],
+            "direction": "west",
+            "name": "B",
+            "presentation": { "leadLength": 10, "visibility": "visible" },
+            "role": "input"
+          },
+          {
+            "at": [30, 0],
+            "direction": "east",
+            "name": "Y",
+            "presentation": { "leadLength": 7, "visibility": "visible" },
+            "role": "output"
+          },
+          {
+            "at": [-10, -20],
+            "direction": "north",
+            "name": "VDD",
+            "presentation": { "leadLength": 10, "visibility": "visible" },
+            "role": "positive-supply"
+          },
+          {
+            "at": [-10, 20],
+            "direction": "south",
+            "name": "VSS",
+            "presentation": { "leadLength": 10, "visibility": "visible" },
+            "role": "negative-supply"
+          }
+        ],
+        "primitives": [
+          {
+            "from": [-30, -10],
+            "kind": "line",
+            "style": { "lineCap": "butt", "lineJoin": "miter", "strokeRole": "normal" },
+            "to": [-20, -10]
+          },
+          {
+            "from": [-30, 10],
+            "kind": "line",
+            "style": { "lineCap": "butt", "lineJoin": "miter", "strokeRole": "normal" },
+            "to": [-20, 10]
+          },
+          {
+            "bounds": { "height": 30.000872, "width": 34.194786, "x": -20, "y": -14.921092 },
+            "data": "M -1.405528 15.07978 C -1.405528 15.07978 -1.405528 15.07978 -1.236377 15.06583 C -0.988753 15.051879 -0.493505 15.025722 -0.245881 15.013515 C 0.001743 15.001308 0.001743 15.001308 0.67835 14.894934 C 1.354956 14.792048 2.708169 14.582788 3.918388 14.234022 C 5.130351 13.880024 6.199319 13.38652 7.358967 12.591333 C 8.516871 11.79789 9.767198 10.704508 10.729793 9.558811 C 11.692388 8.413114 12.370738 7.213358 12.892144 5.990932 C 13.411805 4.766763 13.77801 3.516436 13.973319 2.213794 C 14.166884 0.911152 14.194786 -0.442061 14.062254 -1.706339 C 13.933211 -2.968873 13.648966 -4.140727 13.111866 -5.429418 C 12.578254 -6.71811 11.797018 -8.125381 10.898945 -9.283285 C 10.000871 -10.442933 8.985962 -11.354957 8.15241 -12.031563 C 7.318859 -12.70817 6.66841 -13.151103 5.979597 -13.503357 C 5.285552 -13.853867 4.560118 -14.115442 3.906181 -14.322958 C 3.257476 -14.530473 2.683756 -14.687418 2.176301 -14.778097 C 1.667102 -14.870521 1.224169 -14.894934 0.769029 -14.908885 C 0.313889 -14.921092 -0.155201 -14.921092 -0.650449 -14.921092 C -1.143954 -14.921092 -1.665359 -14.921092 -1.926934 -14.921092 C -2.108292 -14.921092 -2.108292 -14.921092 -2.108292 -14.921092 L -20 -14.921092 L -20 15.07978 Z",
+            "kind": "path",
+            "style": {
+              "lineCap": "butt",
+              "lineJoin": "miter",
+              "miterLimit": 4,
+              "strokeRole": "emphasis"
+            }
+          },
+          {
+            "center": [19.652977, 0.010463],
+            "kind": "circle",
+            "part": "negation-bubble",
+            "radius": 3.375185,
+            "style": {
+              "lineCap": "butt",
+              "lineJoin": "miter",
+              "miterLimit": 4,
+              "strokeRole": "emphasis"
+            }
+          },
+          {
+            "from": [23.028162, 0],
+            "kind": "line",
+            "style": { "lineCap": "butt", "lineJoin": "miter", "strokeRole": "normal" },
+            "to": [30, 0]
+          },
+          {
+            "from": [-10, -14.921092],
+            "kind": "line",
+            "part": "vdd-lead",
+            "style": { "lineCap": "butt", "lineJoin": "miter", "strokeRole": "normal" },
+            "to": [-10, -20]
+          },
+          {
+            "from": [-10, 15.07978],
+            "kind": "line",
+            "part": "vss-lead",
+            "style": { "lineCap": "butt", "lineJoin": "miter", "strokeRole": "normal" },
+            "to": [-10, 20]
+          }
+        ],
+        "schemaVersion": 1,
+        "variants": [
+          {
+            "additionalPrimitives": [],
+            "hiddenPinNames": ["VDD", "VSS"],
+            "hiddenPrimitiveParts": ["vdd-lead", "vss-lead"],
+            "id": "signal-pins"
+          },
+          {
+            "additionalPrimitives": [],
+            "hiddenPinNames": [],
+            "hiddenPrimitiveParts": [],
+            "id": "supply-pins"
+          }
+        ],
+        "viewBox": { "height": 48, "width": 88, "x": -44, "y": -24 }
+      }
+    },
+    {
+      "electrical": {
+        "capabilities": {
+          "supportsBulkBinding": true,
+          "supportsModel": true,
+          "supportsValueAnnotation": true
+        },
+        "deviceClass": "mos",
+        "dialects": ["spice", "spectre"],
+        "id": "nmos",
+        "mosBulkClass": "nmos",
+        "parameters": [
+          {
+            "defaultValue": "1u",
+            "displayRole": "width",
+            "editor": "text",
+            "help": "Total channel width",
+            "label": "W",
+            "name": "w",
+            "placeholder": "1u",
+            "required": true,
+            "unitHint": "m"
+          },
+          {
+            "defaultValue": "150n",
+            "displayRole": "length",
+            "editor": "text",
+            "help": "Channel length",
+            "label": "L",
+            "name": "l",
+            "placeholder": "150n",
+            "required": true,
+            "unitHint": "m"
+          },
+          {
+            "defaultValue": "1",
+            "displayRole": "finger-count",
+            "editor": "decimal",
+            "help": "Finger count, so finger width is W / NF",
+            "label": "NF",
+            "name": "nf",
+            "placeholder": "1",
+            "required": false
+          },
+          {
+            "defaultValue": "1",
+            "displayRole": "multiplier",
+            "editor": "decimal",
+            "help": "Parallel multiplier",
+            "label": "M",
+            "name": "m",
+            "placeholder": "1",
+            "required": false
+          }
+        ],
+        "pinOrder": ["D", "G", "S", "B"],
+        "referencePrefix": "M",
+        "seriesInsertionPinPair": ["D", "S"],
+        "symbolId": "nmos",
+        "targetPolicy": "required-model"
+      },
+      "symbol": {
+        "defaultVariantId": "textbook-3terminal",
+        "id": "nmos",
+        "name": "NMOS",
+        "pins": [
+          {
+            "at": [10, -20],
+            "direction": "north",
+            "name": "D",
+            "presentation": { "leadLength": 10, "visibility": "visible" },
+            "role": "drain"
+          },
+          {
+            "at": [-20, 0],
+            "direction": "west",
+            "name": "G",
+            "presentation": { "leadLength": 10, "visibility": "visible" },
+            "role": "gate"
+          },
+          {
+            "at": [10, 20],
+            "direction": "south",
+            "name": "S",
+            "presentation": { "leadLength": 10, "visibility": "visible" },
+            "role": "source"
+          },
+          {
+            "at": [20, 0],
+            "direction": "east",
+            "name": "B",
+            "presentation": { "leadLength": 10, "visibility": "visible" },
+            "role": "bulk"
+          }
+        ],
+        "primitives": [
+          {
+            "kind": "polyline",
+            "points": [
+              [-4.244186, -6.976744],
+              [10, -6.976744],
+              [10, -20]
+            ],
+            "style": { "lineCap": "butt", "lineJoin": "miter", "strokeRole": "normal" }
+          },
+          {
+            "kind": "polyline",
+            "part": "source-arrow-host",
+            "points": [
+              [-4.244186, 6.976744],
+              [10, 6.976744],
+              [10, 20]
+            ],
+            "style": { "lineCap": "butt", "lineJoin": "miter", "strokeRole": "normal" }
+          },
+          {
+            "fill": "foreground",
+            "kind": "polygon",
+            "part": "gate-bar",
+            "points": [
+              [-11.802326, -9.593023],
+              [-11.802326, 9.593023],
+              [-8.895349, 9.593023],
+              [-8.895349, -9.593023]
+            ],
+            "stroke": "none"
+          },
+          {
+            "fill": "foreground",
+            "kind": "polygon",
+            "part": "gate-bar",
+            "points": [
+              [-6.569767, -12.5],
+              [-6.569767, 12.5],
+              [-3.662791, 12.5],
+              [-3.662791, -12.5]
+            ],
+            "stroke": "none"
+          },
+          {
+            "from": [-8.895349, 0],
+            "kind": "line",
+            "style": { "lineCap": "butt", "lineJoin": "miter", "strokeRole": "normal" },
+            "to": [-20, 0]
+          },
+          {
+            "from": [-3.662791, 0],
+            "kind": "line",
+            "part": "bulk-lead",
+            "style": { "lineCap": "butt", "lineJoin": "miter", "strokeRole": "normal" },
+            "to": [10, 0]
+          },
+          {
+            "from": [16.395349, 0],
+            "kind": "line",
+            "part": "bulk-lead",
+            "style": { "lineCap": "butt", "lineJoin": "miter", "strokeRole": "normal" },
+            "to": [20, 0]
+          },
+          {
+            "fill": "foreground",
+            "kind": "polygon",
+            "part": "bulk-lead",
+            "points": [
+              [10, 0],
+              [16.395349, -3.488372],
+              [16.395349, 3.488372]
+            ],
+            "stroke": "none"
+          }
+        ],
+        "schemaVersion": 1,
+        "variants": [
+          {
+            "additionalPrimitives": [
+              {
+                "kind": "polyline",
+                "part": "source-arrow",
+                "points": [
+                  [-3.662791, 6.976744],
+                  [10, 6.976744],
+                  [10, 20]
+                ],
+                "style": { "lineCap": "butt", "lineJoin": "miter", "strokeRole": "normal" }
+              },
+              {
+                "fill": "foreground",
+                "kind": "polygon",
+                "part": "source-arrow",
+                "points": [
+                  [10.581395, 6.976744],
+                  [1.27907, 2.906977],
+                  [1.27907, 11.046512]
+                ],
+                "stroke": "none"
+              }
+            ],
+            "auxiliaryPins": [
+              {
+                "at": [-4, 0],
+                "direction": "east",
+                "name": "B",
+                "routing": { "escape": "outward", "preferredLanding": [0, 0] }
+              }
+            ],
+            "hiddenPinNames": ["B"],
+            "hiddenPrimitiveParts": ["bulk-lead", "source-arrow-host"],
+            "id": "textbook-3terminal"
+          }
+        ],
+        "viewBox": { "height": 48, "width": 48, "x": -24, "y": -24 }
+      }
+    },
+    {
+      "electrical": {
+        "capabilities": {
+          "supportsBulkBinding": true,
+          "supportsModel": true,
+          "supportsValueAnnotation": true
+        },
+        "deviceClass": "mos",
+        "dialects": ["spice", "spectre"],
+        "id": "pmos",
+        "mosBulkClass": "pmos",
+        "parameters": [
+          {
+            "defaultValue": "1u",
+            "displayRole": "width",
+            "editor": "text",
+            "help": "Total channel width",
+            "label": "W",
+            "name": "w",
+            "placeholder": "1u",
+            "required": true,
+            "unitHint": "m"
+          },
+          {
+            "defaultValue": "150n",
+            "displayRole": "length",
+            "editor": "text",
+            "help": "Channel length",
+            "label": "L",
+            "name": "l",
+            "placeholder": "150n",
+            "required": true,
+            "unitHint": "m"
+          },
+          {
+            "defaultValue": "1",
+            "displayRole": "finger-count",
+            "editor": "decimal",
+            "help": "Finger count, so finger width is W / NF",
+            "label": "NF",
+            "name": "nf",
+            "placeholder": "1",
+            "required": false
+          },
+          {
+            "defaultValue": "1",
+            "displayRole": "multiplier",
+            "editor": "decimal",
+            "help": "Parallel multiplier",
+            "label": "M",
+            "name": "m",
+            "placeholder": "1",
+            "required": false
+          }
+        ],
+        "pinOrder": ["D", "G", "S", "B"],
+        "referencePrefix": "M",
+        "seriesInsertionPinPair": ["D", "S"],
+        "symbolId": "pmos",
+        "targetPolicy": "required-model"
+      },
+      "symbol": {
+        "defaultVariantId": "textbook-3terminal",
+        "id": "pmos",
+        "name": "PMOS",
+        "pins": [
+          {
+            "at": [10, 20],
+            "direction": "south",
+            "name": "D",
+            "presentation": { "leadLength": 10, "visibility": "visible" },
+            "role": "drain"
+          },
+          {
+            "at": [-20, 0],
+            "direction": "west",
+            "name": "G",
+            "presentation": { "leadLength": 10, "visibility": "visible" },
+            "role": "gate"
+          },
+          {
+            "at": [10, -20],
+            "direction": "north",
+            "name": "S",
+            "presentation": { "leadLength": 10, "visibility": "visible" },
+            "role": "source"
+          },
+          {
+            "at": [20, 0],
+            "direction": "east",
+            "name": "B",
+            "presentation": { "leadLength": 10, "visibility": "visible" },
+            "role": "bulk"
+          }
+        ],
+        "primitives": [
+          {
+            "kind": "polyline",
+            "points": [
+              [-4.244186, 6.976744],
+              [10, 6.976744],
+              [10, 20]
+            ],
+            "style": { "lineCap": "butt", "lineJoin": "miter", "strokeRole": "normal" }
+          },
+          {
+            "kind": "polyline",
+            "part": "source-arrow-host",
+            "points": [
+              [-4.244186, -6.976744],
+              [10, -6.976744],
+              [10, -20]
+            ],
+            "style": { "lineCap": "butt", "lineJoin": "miter", "strokeRole": "normal" }
+          },
+          {
+            "fill": "foreground",
+            "kind": "polygon",
+            "part": "gate-bar",
+            "points": [
+              [-11.802326, -9.593023],
+              [-11.802326, 9.593023],
+              [-8.895349, 9.593023],
+              [-8.895349, -9.593023]
+            ],
+            "stroke": "none"
+          },
+          {
+            "fill": "foreground",
+            "kind": "polygon",
+            "part": "gate-bar",
+            "points": [
+              [-6.569767, -12.5],
+              [-6.569767, 12.5],
+              [-3.662791, 12.5],
+              [-3.662791, -12.5]
+            ],
+            "stroke": "none"
+          },
+          {
+            "from": [-8.895349, 0],
+            "kind": "line",
+            "style": { "lineCap": "butt", "lineJoin": "miter", "strokeRole": "normal" },
+            "to": [-20, 0]
+          },
+          {
+            "from": [-3.662791, 0],
+            "kind": "line",
+            "part": "bulk-lead",
+            "style": { "lineCap": "butt", "lineJoin": "miter", "strokeRole": "normal" },
+            "to": [13.604651, 0]
+          },
+          {
+            "fill": "foreground",
+            "kind": "polygon",
+            "part": "bulk-lead",
+            "points": [
+              [20, 0],
+              [13.604651, -3.77907],
+              [13.604651, 3.77907]
+            ],
+            "stroke": "none"
+          }
+        ],
+        "schemaVersion": 1,
+        "variants": [
+          {
+            "additionalPrimitives": [
+              {
+                "kind": "polyline",
+                "part": "source-arrow",
+                "points": [
+                  [5.639535, -7.122093],
+                  [10, -7.122093],
+                  [10, -20]
+                ],
+                "style": { "lineCap": "butt", "lineJoin": "miter", "strokeRole": "normal" }
+              },
+              {
+                "fill": "foreground",
+                "kind": "polygon",
+                "part": "source-arrow",
+                "points": [
+                  [-3.662791, -7.122093],
+                  [5.639535, -11.19186],
+                  [5.639535, -3.052326]
+                ],
+                "stroke": "none"
+              }
+            ],
+            "auxiliaryPins": [
+              {
+                "at": [-4, 0],
+                "direction": "east",
+                "name": "B",
+                "routing": { "escape": "outward", "preferredLanding": [0, 0] }
+              }
+            ],
+            "hiddenPinNames": ["B"],
+            "hiddenPrimitiveParts": ["bulk-lead", "source-arrow-host"],
+            "id": "textbook-3terminal"
+          }
+        ],
+        "viewBox": { "height": 48, "width": 48, "x": -24, "y": -24 }
+      }
+    },
+    {
+      "symbol": {
+        "id": "port",
+        "name": "Port",
+        "pins": [
+          {
+            "at": [0, 0],
+            "direction": "east",
+            "name": "P",
+            "presentation": { "leadLength": 10, "visibility": "visible" },
+            "role": "port"
+          }
+        ],
+        "primitives": [
+          {
+            "center": [-7.086614, 0],
+            "fill": "none",
+            "kind": "circle",
+            "radius": 2.47907,
+            "stroke": "foreground",
+            "style": { "lineCap": "butt", "lineJoin": "miter", "strokeRole": "normal" }
+          },
+          {
+            "from": [0, 0],
+            "kind": "line",
+            "style": { "lineCap": "butt", "lineJoin": "miter", "strokeRole": "normal" },
+            "to": [-4.607544, 0]
+          }
+        ],
+        "schemaVersion": 1,
+        "variants": [],
+        "viewBox": { "height": 14, "width": 18, "x": -14, "y": -7 }
+      }
+    },
+    {
+      "symbol": {
+        "id": "port-filled",
+        "name": "Bias Voltage Port",
+        "pins": [
+          {
+            "at": [0, 0],
+            "direction": "east",
+            "name": "P",
+            "presentation": { "leadLength": 10, "visibility": "visible" },
+            "role": "port"
+          }
+        ],
+        "primitives": [
+          {
+            "center": [-7.086614, 0],
+            "fill": "foreground",
+            "kind": "circle",
+            "radius": 2.47907,
+            "stroke": "foreground",
+            "style": { "lineCap": "butt", "lineJoin": "miter", "strokeRole": "normal" }
+          },
+          {
+            "from": [0, 0],
+            "kind": "line",
+            "style": { "lineCap": "butt", "lineJoin": "miter", "strokeRole": "normal" },
+            "to": [-4.607544, 0]
+          }
+        ],
+        "schemaVersion": 1,
+        "variants": [],
+        "viewBox": { "height": 14, "width": 18, "x": -14, "y": -7 }
+      }
+    },
+    {
+      "electrical": {
+        "capabilities": {
+          "supportsBulkBinding": false,
+          "supportsModel": false,
+          "supportsValueAnnotation": false
+        },
+        "deviceClass": "net-marker",
+        "dialects": ["spice", "spectre"],
+        "id": "vdd-port",
+        "parameters": [],
+        "pinOrder": ["P"],
+        "referencePrefix": null,
+        "symbolId": "vdd-port",
+        "targetPolicy": "none"
+      },
+      "symbol": {
+        "id": "vdd-port",
+        "labelVisibility": "hidden",
+        "name": "VDD Power Port",
+        "pins": [
+          {
+            "at": [0, 20],
+            "direction": "south",
+            "name": "P",
+            "presentation": { "leadLength": 10, "visibility": "visible" },
+            "role": "power"
+          }
+        ],
+        "primitives": [
+          {
+            "from": [0, 20],
+            "kind": "line",
+            "style": { "lineCap": "butt", "lineJoin": "miter", "strokeRole": "normal" },
+            "to": [0, 1.5]
+          },
+          {
+            "fill": "foreground",
+            "kind": "polygon",
+            "points": [
+              [-10, -0.88],
+              [10, -0.88],
+              [10, 2.36],
+              [-10, 2.36]
+            ],
+            "stroke": "none"
+          }
+        ],
+        "schemaVersion": 1,
+        "variants": [],
+        "viewBox": { "height": 26, "width": 24, "x": -12, "y": -2 }
+      }
+    }
+  ],
+  "externalSubcircuitDefinitions": [],
+  "simulationFolders": [],
+  "source": { "dialect": "none", "entry": null, "files": [], "sourcePolicy": "copy" },
+  "symbolLibrary": { "hash": "razavi-reference-v1", "id": "razavi-symbols", "version": "1" },
+  "structureRevision": 3
+}

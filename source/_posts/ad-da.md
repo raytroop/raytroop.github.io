@@ -757,6 +757,21 @@ print(f"Adjusted f_in: {fmt(coherent_sampling(10, 100, 2**6))}Hz")
 
 
 
+---
+
+**ADC sampling rate:** $f_s = 32\ \mathrm{GS/s}$
+$$
+V_{\mathrm{diff\_in}} = A \times \sin\left(
+2\pi \times f_s \frac{\mathrm{cycles}}{N_{\mathrm{samples}}} t
+\right)
+$$
+
+$$
+N_{\mathrm{samples}} = 4096
+$$
+
+**Cycles (prime numbers):** 11, 23, 47, 103, 227, 499, 997, 2003, 4003
+
 
 
 ## Midrise vs Midtread Quantizers

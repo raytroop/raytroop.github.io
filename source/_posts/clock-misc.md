@@ -33,7 +33,11 @@ mathjax: true
 
 ![mux](clock-misc/mux.svg)
 
-![cmux-x](clock-misc/cmux-x.svg)
+
+
+![clock-mux](clock-misc/clock-mux.svg)
+
+
 
 
 

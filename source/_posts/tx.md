@@ -875,7 +875,9 @@ Thus, by **controlling the buffer state of fullness** it is possible to precisel
 > The PCI Express® (PCIe®) serial communication standard supports up to 16 lanes of full-duplex data transfer. The standard requires receivers to tolerate some lane-to-lane skew, but exceeding this limit can be detrimental to the link stability and performance.
 
 
+---
 
+put word clock (asynchronous FIFO read clock) sampling edge at known, fixed offset from write clock
 
 
 

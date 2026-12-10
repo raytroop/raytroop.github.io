@@ -166,7 +166,7 @@ In Fig. 1(b) , $Q_1$ is $Q_2$ delayed by one clock; The second AND gate sets $Q_
 
 ![fig15-33-divide-by-five.drawio](divider/fig15-33-divide-by-five.drawio.svg)
 
-Using the figure’s bit order $(Q_1,\overline{Q_2},\overline{Q_3})$, the repeating cycle is
+Using the figure's bit order $(Q_1,\overline{Q_2},\overline{Q_3})$, the repeating cycle is
 
 $$
 011 \rightarrow 101 \rightarrow 010 \rightarrow 110 \rightarrow 100 \rightarrow 011

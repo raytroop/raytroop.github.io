@@ -63,6 +63,18 @@ mathjax: true
 
 
 
+<span style="color:blue">***Divide-by-5***</span>
+
+![image-20261210224640163](divider/image-20261210224640163.png)
+
+![div5](divider/div5.svg)
+
+![div5-timing.drawio](divider/div5-timing.drawio.svg)
+
+Both implementations are functionally equivalent and self-starting
+
+
+
 <span style="color:blue">***divide-by-3/4***</span>
 
 ![image-20261128193540620](divider/image-20261128193540620.png)
@@ -160,7 +172,7 @@ In Fig. 1(b) , $Q_1$ is $Q_2$ delayed by one clock; The second AND gate sets $Q_
 
 ---
 
-
+<span style="color:blue">***Divide-by-5***</span>
 
 ![image-20261128202920541](divider/image-20261128202920541.png)
 
@@ -173,8 +185,6 @@ $$
 $$
 
 The three states outside the cycle enter it on the first CK rising edge: `000 → 011`, `001 → 010`, and `111 → 101`
-
-
 
 
 

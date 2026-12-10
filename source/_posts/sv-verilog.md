@@ -928,6 +928,139 @@ To extract bit `k` from an integer-like code:
 
 The shift moves bit `k` to bit zero; `& 1` clears the other bits. The resulting value is 0 or 1 for known input bits, but the expression itself is generally wider than one bit because `1` is an unsized integer literal. In RTL with a packed vector, `code_value[k]` expresses the one-bit selection directly.
 
+
+
+## balanced code splitter
+
+**Ping-pong** refers to the alternating updates of two outputs, analogous to a table tennis ball moving back and forth between two players
+
+```systemverilog
+// Split an unsigned binary code into two balanced control words.
+// OUTA = ceil(IN/2), OUTB = floor(IN/2).
+// Each unit input increment updates only one output.
+// Valid input range: 0 to 126.
+// i.e. Limit the input code to 126 to prevent overflow in out_a.
+module balanced_code_splitter (
+    input  logic [6:0] in,
+    output logic [5:0] out_a,
+    output logic [5:0] out_b
+);
+    for (genvar k = 0; k < 6; k++) begin : gen_outa
+        assign out_a[k] = in[k+1] ^ (&in[k:0]);
+    end
+
+    assign out_b = in[6:1];
+
+endmodule
+```
+
+Here, `&IN[k:0]` is a **reduction AND**, generating the carry into bit $k+1$
+
+A more concise RTL implementation is
+
+```systemverilog
+assign OUTA = IN[6:1] + {5'b0, IN[0]};
+assign OUTB = IN[6:1];
+```
+
+This follows from
+
+$$\begin{aligned}
+A &= \left\lfloor\frac{n}{2}\right\rfloor+(n\bmod 2)\\ 
+B &= \left\lfloor\frac{n}{2}\right\rfloor
+\end{aligned}$$
+
+Both implementations preserve the original overflow behavior.
+
+| IN   | OUTA   | OUTB   | Updated bus |
+| ---- | ------ | ------ | ----------- |
+| 0    | 0      | 0      | —           |
+| 1    | **1**  | 0      | A           |
+| 2    | 1      | **1**  | B           |
+| 3    | **2**  | 1      | A           |
+| 4    | 2      | **2**  | B           |
+| 5    | **3**  | 2      | A           |
+| 6    | 3      | **3**  | B           |
+| 7    | **4**  | 3      | A           |
+| 8    | 4      | **4**  | B           |
+| …    | …      | …      | …           |
+| 125  | **63** | 62     | A           |
+| 126  | 63     | **63** | B           |
+| 127  | **0**  | 63     | Overflow    |
+
+To prevent overflow, the 7-bit input code is limited to **126**, ensuring that both 6-bit output codes remain within their representable range.
+
+
+
+## thermometer-code-based segment decoder
+
+The decoder identifies the **thermometer-code boundary** and generates three mutually exclusive control signals for each segment
+
+- **Disabled:** Segments above the boundary
+- **Enabled:** Segments below the boundary
+- **Selected:** The boundary segment when `ctrl` is asserted
+
+$$
+\mathrm{OFF}_i=\overline{S_i} \qquad \mathrm{SWEEP}_i=S_i\overline{S_{i+1}}C \qquad \mathrm{ON}_i=S_{i+1}+S_i\overline C
+$$
+For a valid thermometer code, the three control signals are mutually exclusive.
+
+$$
+\mathrm{OFF}_i+\mathrm{ON}_i+\mathrm{SWEEP}_i=1
+$$
+
+| \(S_i\) | \(S_{i+1}\) | $C$  | OFF  | ON   | SWEEP | State   |
+| ------- | ----------- | ---- | ---- | ---- | ----- | ------- |
+| 0       | 0           | X    | 1    | 0    | 0     | OFF     |
+| 1       | 0           | 0    | 0    | 1    | 0     | ON      |
+| 1       | 0           | 1    | 0    | 0    | 1     | SWEEP   |
+| 1       | 1           | X    | 0    | 1    | 0     | ON      |
+| 0       | 1           | X    | 1    | 1    | 0     | Invalid |
+
+```systemverilog
+module thermometer_decoder #(
+    parameter int N = 4
+) (
+    input  logic [N:0]   code,
+    input  logic         ctrl,
+
+    output logic [N-1:0] disable_o,
+    output logic [N-1:0] enable_o,
+    output logic [N-1:0] select_o
+);
+
+    assign disable_o = ~code[N-1:0];
+    assign enable_o  = code[N:1] | (code[N-1:0] & {N{~ctrl}});
+    assign select_o  = code[N-1:0] & ~code[N:1] & {N{ctrl}};
+
+endmodule
+```
+
+A thermometer-code decoder identifies the boundary segment and dynamically switches it between the enabled and selected states, while maintaining the remaining segments in their respective enabled or disabled states
+
+Assuming `code[4:0]` is a thermometer code, when `ctrl = 1`:
+
+| code[4:0] | Segment 3 | Segment 2 | Segment 1 | Segment 0 |
+| --------- | --------- | --------- | --------- | --------- |
+| `00000`   | OFF       | OFF       | OFF       | OFF       |
+| `00001`   | OFF       | OFF       | OFF       | **SWEEP** |
+| `00011`   | OFF       | OFF       | **SWEEP** | ON        |
+| `00111`   | OFF       | **SWEEP** | ON        | ON        |
+| `01111`   | **SWEEP** | ON        | ON        | ON        |
+| `11111`   | ON        | ON        | ON        | ON        |
+
+The expression
+
+$$
+\boxed{S_i\overline{S_{i+1}}}
+$$
+
+implements a **thermometer-to-one-hot conversion** by detecting the boundary between consecutive ones and zeros.
+
+When `ctrl = 0`, the selected SWEEP segment returns to the ON state
+
+
+
 ## Testbench notes
 
 The following examples are for simulation rather than synthesizable datapath logic.
@@ -1041,7 +1174,6 @@ The finer module does not change how `#1.666` is rounded inside `rawplant`.
 ### Standard normal samples using the Box–Muller transform
 
 For independent uniform variables $u_1,u_2\in(0,1)$, the Box–Muller transform produces a standard normal variable:
-
 $$
 z=\sqrt{-2\ln u_1}\cos(2\pi u_2),\qquad z\sim\mathcal N(0,1).
 $$

@@ -585,6 +585,9 @@ ted = slc[i] ? slc[i-1] - slc[i+1] : slc[i+1] - slc[i-1]
 
 <span style="color:blue">In digital implementations, when the analog samples $X_k$ are unavailable, the sampled error $E_k$ is used instead, with its sign serving as the timing error indicator</span>
 
+
+<span style="color:blue">Under the uncorrelated sequence assumption, the sampled received data serves as a substitute for the sampled error</span>
+
 ![image-20260316001435496](eq-cdr/image-20260316001435496.png)
 
 ---
@@ -592,6 +595,12 @@ ted = slc[i] ? slc[i-1] - slc[i+1] : slc[i+1] - slc[i-1]
 ***Mueller-Muller type A timing function***
 
 ![image-20260316000555457](eq-cdr/image-20260316000555457.png)
+
+
+$$
+\eta_n = s_n - g(0)
+$$
+
 
 ***Mueller-Muller type B timing function***
 

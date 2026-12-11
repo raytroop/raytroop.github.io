@@ -1009,13 +1009,13 @@ $$
 \mathrm{OFF}_i+\mathrm{ON}_i+\mathrm{SWEEP}_i=1
 $$
 
-| \(S_i\) | \(S_{i+1}\) | $C$  | OFF  | ON   | SWEEP | State   |
-| ------- | ----------- | ---- | ---- | ---- | ----- | ------- |
-| 0       | 0           | X    | 1    | 0    | 0     | OFF     |
-| 1       | 0           | 0    | 0    | 1    | 0     | ON      |
-| 1       | 0           | 1    | 0    | 0    | 1     | SWEEP   |
-| 1       | 1           | X    | 0    | 1    | 0     | ON      |
-| 0       | 1           | X    | 1    | 1    | 0     | Invalid |
+| $S_i$ | $S_{i+1}$ | $C$  | OFF  | ON   | SWEEP | State   |
+| ----- | --------- | ---- | ---- | ---- | ----- | ------- |
+| 0     | 0         | X    | 1    | 0    | 0     | OFF     |
+| 1     | 0         | 0    | 0    | 1    | 0     | ON      |
+| 1     | 0         | 1    | 0    | 0    | 1     | SWEEP   |
+| 1     | 1         | X    | 0    | 1    | 0     | ON      |
+| 0     | 1         | X    | 1    | 1    | 0     | Invalid |
 
 ```systemverilog
 module thermometer_decoder #(

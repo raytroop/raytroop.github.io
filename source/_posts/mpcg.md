@@ -397,6 +397,26 @@ $$
 
 
 
+## Delay-Code Sweeps for Clock Skew Correction
+
+To minimize clock phase transients, the segment bias voltages should remain continuous as the DAC switches between adjacent segments.
+
+
+
+![swp-seq](mpcg/swp-seq.svg)
+
+| $S_i$ | $S_{i+1}$ | C    | OFF  | ON   | SELECT | State   |
+| ----- | --------- | ---- | ---- | ---- | ------ | ------- |
+| 0     | 0         | X    | 1    | 0    | 0      | ON      |
+| 1     | 0         | 0    | 1    | 0    | 0      | OFF     |
+| 1     | 0         | 1    | 0    | 0    | 1      | SELECT  |
+| 1     | 1         | X    | 1    | 0    | 0      | OFF     |
+| 0     | 1         | X    |      |      |        | Invalid |
+
+
+
+
+
 ## reference
 
 Nicola Da Dalt, Intel. ISSCC 2017 Forum: High-Performance Clock Generation and Distribution in Very-High-Speed Wireline Transceivers

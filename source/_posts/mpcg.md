@@ -413,8 +413,10 @@ To minimize clock phase transients, the segment bias voltages should remain cont
 | 1     | 1         | X    | 1    | 0    | 0      | OFF     |
 | 0     | 1         | X    |      |      |        | Invalid |
 
+The Gray-coded output of the digital control block is converted into thermometer code $S_i$, which, together with the control input $C$, determines the operating state (OFF, ON, or SELECT). The input combination $S_i=0$ and $S_{i + 1} = 1$ is considered invalid
 
 
+![dly_code_swp_timing.drawio](mpcg/dly_code_swp_timing.drawio.svg)
 
 
 ## reference

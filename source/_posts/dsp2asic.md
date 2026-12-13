@@ -7,8 +7,9 @@ categories:
 mathjax: true
 ---
 
-
 <span style="background-color:yellow">Fixed-point (FXP) hardware implementation</span>
+
+![image-20261212210503567](dsp2asic/image-20261212210503567.png)
 
 
 ## digital FFE
@@ -30,9 +31,13 @@ mathjax: true
 
 ###  Parallel implementation
 
+> Gain Kim, 2023. Equalization, Architecture, and Circuit Design for High-Speed Serial Link Receiver [[www.theise.org/...](https://www.theise.org/wp-content/uploads/2023/10/Analog_1_%EA%B9%80%EA%B0%80%EC%9D%B8%EA%B5%90%EC%88%98%EB%8B%98_DGIST_LectureNote-Min-Jae-Seo.pdf)]
+
 ![image-20261205155703119](dsp2asic/image-20261205155703119.png)
 
 <span style="background-color:yellow">word boundary can be handled by flip-flops, which latch data from previous word</span>
+
+![image-20261212210314371](dsp2asic/image-20261212210314371.png)
 
 ```systemverilog
 // Register three consecutive 1-bit symbols at end of word
@@ -79,7 +84,11 @@ where assuming $h_\text{CTLE}[k]$ is reflection cursor
 
 ![image-2026-12-05_10-25](dsp2asic/image-2026-12-05_10-25.png)
 
+---
 
+> A. Mostafa *et al*., "7.2: A 2.2pJ/b 212.5Gb/s PAM-4 Transceiver with >46dB Reach in 5nm FinFET," *2025 IEEE International Solid-State Circuits Conference (ISSCC)*, San Francisco, CA, USA, 2025, pp. 138-140 [[https://sci-net.xyz/10.1109/ISSCC49661.2025.10904591](https://sci-net.xyz/10.1109/ISSCC49661.2025.10904591)]
+
+![image-20261212224931238](dsp2asic/image-20261212224931238.png)
 
 
 
@@ -115,6 +124,12 @@ Corresponding to the three distinct voltage thresholds in the *PAM4* systems, it
 ---
 
 ![image-20261205160212059](dsp2asic/image-20261205160212059.png)
+
+---
+
+> Gain Kim, 2023. Equalization, Architecture, and Circuit Design for High-Speed Serial Link Receiver [[www.theise.org/...](https://www.theise.org/wp-content/uploads/2023/10/Analog_1_%EA%B9%80%EA%B0%80%EC%9D%B8%EA%B5%90%EC%88%98%EB%8B%98_DGIST_LectureNote-Min-Jae-Seo.pdf)]
+
+![image-20261212211130951](dsp2asic/image-20261212211130951.png)
 
 
 
@@ -251,6 +266,42 @@ J(\mathbf w)= E\left[\left(y_n-d_n-\alpha d_{n-1}\right)^2\right]
 $$
 
 **Only the error generation logic needs to change.**
+
+### 1+D pulse shaping
+
+> B. Zhang *et al*., "6.1 A 112Gb/s Serial Link Transceiver With 3-tap FFE and 18-tap DFE Receiver for up to 43dB Insertion Loss Channel in 7nm FinFET Technology," *2023 IEEE International Solid-State Circuits Conference (ISSCC)*, San Francisco, CA, USA, 2023, pp. 5-7 [[https://sci-net.xyz/10.1109/ISSCC42615.2023.10067657](https://sci-net.xyz/10.1109/ISSCC42615.2023.10067657)]
+>
+> —, "A 112-Gb/s Serial Link Transceiver With Three-Tap FFE and 18-Tap DFE Receiver for up to 43-dB Insertion Loss Channel in 7-nm FinFET Technology," in *IEEE Journal of Solid-State Circuits*, vol. 59, no. 1, pp. 8-18, Jan. 2024 [[https://sci-net.xyz/10.1109/JSSC.2023.3313524](https://sci-net.xyz/10.1109/JSSC.2023.3313524)]
+
+![image-20261213002442962](dsp2asic/image-20261213002442962.png)
+
+
+
+
+
+### 1+0.5D pulse shaping
+
+> A. Cevrero *et al*., "6.1 A 100Gb/s 1.1pJ/b PAM-4 RX with Dual-Mode 1-Tap PAM-4 / 3-Tap NRZ Speculative DFE in 14nm CMOS FinFET," *2019 IEEE International Solid-State Circuits Conference - (ISSCC)*, San Francisco, CA, USA, 2019, pp. 112-114 [[https://sci-hub.ru/10.1109/ISSCC.2019.8662495](https://sci-hub.ru/10.1109/ISSCC.2019.8662495)]
+>
+> Y. -P. Lin, Y. -C. Jao, W. -H. Hsieh and P. -J. Peng, "7.6 A 2.06pJ/b 106.25Gb/s PAM-4 Receiver with 3-Tap FFE and 1-Tap Speculative DFE in 28nm CMOS," *2025 IEEE International Solid-State Circuits Conference (ISSCC)*, San Francisco, CA, USA, 2025, pp. 146-148 
+
+![image-20261212230524455](dsp2asic/image-20261212230524455.png)
+
+
+
+
+
+---
+
+> T. Toifl *et al*., "A 0.3PJ/Bit 112GB/S PAM4 1+0.5D TX-DFE Precoder and 8-Tap FFE in 14NM CMOS," *2018 IEEE Symposium on VLSI Circuits*, Honolulu, HI, USA, 2018, pp. 53-54 [[https://sci-hub.ru/10.1109/VLSIC.2018.8502302](https://sci-hub.ru/10.1109/VLSIC.2018.8502302)]
+>
+> A. Cevrero, P. A. Francese, M. A. Kossel, C. I. Menolfi, I. Özkaya, and T. H. Toifl, "PAM-4 transmitter precoder for 1+0.5D PR channels," U.S. Patent 10 205 525 B1, Feb. 12, 2019. [[https://patents.google.com/patent/US10205525B1/en](https://patents.google.com/patent/US10205525B1/en)]
+>
+> Jihwan Kim, ISSCC2019 F5: Design Techniques for a 112Gbs PAM-4 Transmitter
+
+<span style="color:white; background-color:black">**Tomlinson-Harashima Precoding (THP)**</span>
+
+![image-20261213155408476](dsp2asic/image-20261213155408476.png)
 
 
 
@@ -697,6 +748,8 @@ Chen, Kuan-Chang (2022) *Energy-Efficient Receiver Design for High-Speed Interco
 —, "A 60-Gb/s PAM4 Wireline Receiver with 2-Tap Direct Decision Feedback Equalization Employing Track-and-Regenerate Slicers in 28-nm CMOS," 2020 IEEE Custom Integrated Circuits Conference (CICC), Boston, MA, USA, 2020, pp. 1-4, [[https://sci-hub.ru/10.1109/CICC48029.2020.9075948](https://sci-hub.ru/10.1109/CICC48029.2020.9075948)]
 
 —, "A 60-Gb/s PAM4 Wireline Receiver With 2-Tap Direct Decision Feedback Equalization Employing Track-and-Regenerate Slicers in 28-nm CMOS," in IEEE Journal of Solid-State Circuits, vol. 56, no. 3, pp. 750-762, March 2021, [[https://sci-hub.ru/10.1109/JSSC.2020.3025285](https://sci-hub.ru/10.1109/JSSC.2020.3025285)]
+
+Gain Kim, 2023. Equalization, Architecture, and Circuit Design for High-Speed Serial Link Receiver [[www.theise.org/...](https://www.theise.org/wp-content/uploads/2023/10/Analog_1_%EA%B9%80%EA%B0%80%EC%9D%B8%EA%B5%90%EC%88%98%EB%8B%98_DGIST_LectureNote-Min-Jae-Seo.pdf)]
 
 E-Hung Chen, MTK, ISSCC 2026 Forum *F2.3: State-of-the-Art 200+ Gb/s Electrical and Optical Interconnects*
 

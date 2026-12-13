@@ -321,6 +321,10 @@ The **retimer** between the final stage of the MUX and the output driver is used
 
 
 
+![image-20261213162617067](tx/image-20261213162617067.png)
+
+
+
 ---
 
 ![image-20261024162210709](tx/image-20261024162210709.png)
@@ -336,8 +340,6 @@ The **retimer** between the final stage of the MUX and the output driver is used
 
 
 ![image-20261001111219814](tx/image-20261001111219814.png)
-
-
 
 
 
@@ -393,9 +395,12 @@ If the natural delay lands too close to an active edge, the designer can fix it 
 
 ---
 
-
-
 ![image-20261108092947736](tx/image-20261108092947736.png)
+
+<span style="background-color:yellow">**Data Staggering**</span>
+
+- Data may not have setup or hold margin
+- Data is staggered so that 2-UI setup margin and a 1-UI hold margin
 
 ![image-20261108092820041](tx/image-20261108092820041.png)
 
@@ -425,7 +430,9 @@ The timing examples below use **1 UI = one output symbol**: the 14-GHz clocks ha
 
 The 7-GHz phases `0°, 45°, 90°, 135°` stagger `R0`–`R3` by **0, 1, 2, 3 UI**; their complementary phases complete the octal clock set. Each lane now needs only one high-transparent latch. Both examples produce the same `a, b, c, d, …` output, with the selected data stable throughout every 1-UI pulse.
 
+---
 
+![image-20261213164630586](tx/image-20261213164630586.png)
 
 
 

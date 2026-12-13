@@ -15,6 +15,8 @@ mathjax: true
 
 
 
+
+
 ## Two-Rank Time-Interleaving
 
 ![image-20260920224558212](hs-adc-serdes/image-20260920224558212.png)
@@ -71,7 +73,7 @@ Eq. (29) above uses a **normalized autocorrelation** (or equivalently assumes <s
 
 for a **sinusoid** $x(t)=\sqrt{2}\cos(\omega t+\varphi)$, with random phase $\varphi\sim U[0,2\pi)$ so that $x(t)$ is WSS as (16) assumes
 $$
-\boxed{R(\tau)=\cos\omega\tau \qquad\Rightarrow\qquad |R''(0)|=(2\pi f)^2}
+\boxed{R(\tau)=\cos\omega\tau \qquad\Longrightarrow\qquad |R''(0)|=(2\pi f)^2}
 $$
 
 
@@ -228,7 +230,43 @@ The CAL clock must therefore be **coarsely phase-positioned sufficiently close t
 
 
 
+## N-Way Sampling Error (PAM-4 Signal)
 
+> H. Park *et al*., "6.2 A 4.63pJ/b 112Gb/s DSP-Based PAM-4 Transceiver for a Large-Scale Switch in 5nm FinFET," *2023 IEEE International Solid-State Circuits Conference (ISSCC)*, San Francisco, CA, USA, 2023, pp. 5-7 [[https://sci-net.xyz/10.1109/ISSCC42615.2023.10067613](https://sci-net.xyz/10.1109/ISSCC42615.2023.10067613)]
+>
+> —, "112-Gb/s DSP-Based PAM-4 Transceivers for Large-Scale Ethernet Switching Systems," in *IEEE Open Journal of the Solid-State Circuits Society*, vol. 4, pp. 277-289, 2024 [[https://sci-net.xyz/10.1109/OJSSCS.2024.3488654](https://sci-net.xyz/10.1109/OJSSCS.2024.3488654)]
+>
+> M. El-Chammas and B. Murmann, "General Analysis on the Impact of Phase-Skew Mismatch in Time-Interleaved ADCs," IEEE Trans. on Circuits and Systems I, vol. 56, No. 5, pp. 902-910, May 2009 [[https://sci-hub.ru/10.1109/TCSI.2009.2015206](https://sci-hub.ru/10.1109/TCSI.2009.2015206)]
+
+**Pulse response** and **mismatch information**
+
+![image-20261213092137818](hs-adc-serdes/image-20261213092137818.png)
+
+![image-20261213092353089](hs-adc-serdes/image-20261213092353089.png)
+
+
+
+![image-20261213095725922](hs-adc-serdes/image-20261213095725922.png)
+
+<span style="background-color:yellow">**PAM-4 scaler 5/9**</span>
+
+Assume a normalized differential peak-to-peak voltage swing from $-1$ to $+1$ (a total swing of $2$) across a $1\ \Omega$ load, with all symbols occurring with equal probability:
+
+1. **NRZ Average Power ($P_{\text{NRZ}}$):**
+   * **Voltage levels:** $\{-1, +1\}$
+   * **Calculation:**
+     $$P_{\text{NRZ}} = \frac{1}{2} \left( (-1)^2 + (+1)^2 \right) = \frac{1 + 1}{2} = 1$$
+
+2. **PAM4 Average Power ($P_{\text{PAM4}}$):**
+   * **Voltage levels:** $\{-1, -\frac{1}{3}, +\frac{1}{3}, +1\}$
+   * **Calculation:**
+     $$P_{\text{PAM4}} = \frac{1}{4} \left( (-1)^2 + \left(-\frac{1}{3}\right)^2 + \left(+\frac{1}{3}\right)^2 + (+1)^2 \right) = \frac{1}{4} \left( 1 + \frac{1}{9} + \frac{1}{9} + 1 \right) = \frac{20}{36} = \color{red}\frac{5}{9}$$
+
+![image-20261213111731535](hs-adc-serdes/image-20261213111731535.png)
+
+<span style="color:blue">$\mathbf{h_n}$ sampled pulse response is **the largest pulse response amplitude of PAM4**, since $\mathbf{\pm 1}$ correspond to $P_{\text{PAM4}}=\mathbf{\frac{5}{9}}$</span>
+
+ 
 
 
 

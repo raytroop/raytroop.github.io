@@ -326,6 +326,16 @@ all FFs initialized to 0
 
 
 
+---
+
+> Y. -P. Lin, P. -J. Peng, C. -C. Lu, P. -T. Shen, Y. -C. Jao and P. -H. Hsieh, "7.7 A 2.16pJ/b 112Gb/s PAM-4 Transceiver with Time-Interleaved 2b/3b ADCs and Unbalanced Baud-Rate CDR for XSR Applications in 28nm CMOS," *2024 IEEE International Solid-State Circuits Conference (ISSCC)*, San Francisco, CA, USA, 2024, pp. 136-138 [[https://sci-net.xyz/10.1109/ISSCC49657.2024.10454418](https://sci-net.xyz/10.1109/ISSCC49657.2024.10454418)]
+>
+> —, "A 2.16-pJ/b 112-Gb/s PAM-4 Transceiver With Time-Interleaved 2-b/3-b ADCs and Unbalanced Baud-Rate CDR for XSR Applications in 28-nm CMOS," in *IEEE Journal of Solid-State Circuits*, vol. 61, no. 2, pp. 423-433, Feb. 2026, doi: 10.1109/JSSC.2025.3562885
+
+![image-20261212234814453](ti-adc/image-20261212234814453.png)
+
+
+
 ## Rank<sub>1</sub> & Rank<sub>2</sub> Clock relationship
 
 > J. Im *et al*., "6.1 A 112Gb/s PAM-4 Long-Reach Wireline Transceiver Using a 36-Way Time-Interleaved SAR-ADC and Inverter-Based RX Analog Front-End in 7nm FinFET," *2020 IEEE International Solid-State Circuits Conference - (ISSCC)*, San Francisco, CA, USA, 2020, pp. 116-118 [[https://sci-hub.ru/10.1109/ISSCC19947.2020.9063081](https://sci-hub.ru/10.1109/ISSCC19947.2020.9063081)]
@@ -363,13 +373,35 @@ There are overlap between clk6UI_ph0UI and clk36UI_ph0UI, clk36UI_ph12UI, clk36U
 
 
 
-## ADC Data Alignment
+## Data Alignment and DeMUX/MUX
 
 > Gain Kim, 2023. Equalization, Architecture, and Circuit Design for High-Speed Serial Link Receiver [[www.theise.org/...](https://www.theise.org/wp-content/uploads/2023/10/Analog_1_%EA%B9%80%EA%B0%80%EC%9D%B8%EA%B5%90%EC%88%98%EB%8B%98_DGIST_LectureNote-Min-Jae-Seo.pdf)]
 
+The digital outputs of an $M$-way TI-ADC are nominally staggered by one aggregate sampling period, assuming identical conversion latencies. Consequently, the common data-valid window is limited to one sampling period
+
+![image-20261212205800081](ti-adc/image-20261212205800081.png)
+
 ![image-20261009070618262](ti-adc/image-20261009070618262.png)
 
-<span style="color:blue">Reading out all sub-ADC outputs simultaneously introduces additional latency, which can be reduced by staggered readout in successive groups</span>
+---
+
+> Y. Frans *et al*., "A 56-Gb/s PAM4 Wireline Transceiver Using a 32-Way Time-Interleaved SAR ADC in 16-nm FinFET," in *IEEE Journal of Solid-State Circuits*, vol. 52, no. 4, pp. 1101-1110, April 2017 [[https://sci-hub.ru/10.1109/JSSC.2016.2632300](https://sci-hub.ru/10.1109/JSSC.2016.2632300)]
+
+<span style="color:white; background-color:black">**DeMUXing**</span>
+
+![image-20261212212927072](ti-adc/image-20261212212927072.png)
+
+![image-20261212233248228](ti-adc/image-20261212233248228.png)
+
+---
+
+> E. -H. Chen *et al*., "7.1 A 212.5Gb/s DSP-Based PAM-4 Transceiver with 50dB Loss Compensation for Large AI System Interconnects in 4nm FinFET," *2025 IEEE International Solid-State Circuits Conference (ISSCC)*, San Francisco, CA, USA, 2025, pp. 1-3 [[https://sci-net.xyz/10.1109/ISSCC49661.2025.10904601](https://sci-net.xyz/10.1109/ISSCC49661.2025.10904601)]
+
+<span style="color:white; background-color:black">**MUXing**</span>
+
+<span style="color:blue">Reading out all sub-ADC outputs simultaneously introduces additional latency, which can be reduced by staggered readout in successive groups — **serializing**</span>
+
+![image-20261212221920655](ti-adc/image-20261212221920655.png)
 
 
 

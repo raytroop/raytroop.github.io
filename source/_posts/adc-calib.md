@@ -9,11 +9,17 @@ mathjax: true
 
 ![image-20261204215650855](adc-calib/image-20261204215650855.png)
 
-<span style="color:blue">**Gain/offset** Calibration **per sub-ADC**</span>
+
 
 <span style="color:blue">**Skew** Calibration **per T/H**</span>
 
+<span style="color:blue">**Gain/offset** Calibration **per sub-ADC**</span>
+
+![image-20261212211736501](adc-calib/image-20261212211736501.png)
+
 > Z. Guo et al., "6.2 A 112.5Gb/s ADC-DSP-Based PAM-4 Long-Reach Transceiver with >50dB Channel Loss in 5nm FinFET," 2022 IEEE International Solid-State Circuits Conference (ISSCC), San Francisco, CA, USA, 2022, pp. 116-118 [[https://sci-net.xyz/10.1109/ISSCC42614.2022.9731650](https://sci-net.xyz/10.1109/ISSCC42614.2022.9731650)]
+>
+> Gain Kim, 2023. Equalization, Architecture, and Circuit Design for High-Speed Serial Link Receiver [[www.theise.org/...](https://www.theise.org/wp-content/uploads/2023/10/Analog_1_%EA%B9%80%EA%B0%80%EC%9D%B8%EA%B5%90%EC%88%98%EB%8B%98_DGIST_LectureNote-Min-Jae-Seo.pdf)]
 
 
 
@@ -271,6 +277,8 @@ However, the review still identifies a coherent sinusoid at $f_s/M$ as a failure
 
 ### MAD (Mean Absolute Difference) vs. Correlation
 
+> J. Shin and H. Hedayati, Xilinx, “Circuit for and method of compensating for mismatch in a time-interleaved analog-to-digital converter,” [[https://patents.google.com/patent/WO2017184285A1/en](https://patents.google.com/patent/WO2017184285A1/en)]
+
 Wei et al. [S3] compare the mean absolute differences on the two sides of a sample, avoiding general-purpose multipliers. To understand the relationship, define
 
 $$
@@ -287,6 +295,21 @@ $$
 MAD does **not** equal the squared difference. Replacing the absolute value by a square in [S3] is an analytical surrogate. If the increment is zero-mean Gaussian, then $D(\tau)=\sqrt{2Q(\tau)/\pi}$, so the two metrics are monotonic functions of one another. WSS alone does not guarantee that relation for arbitrary input distributions.
 
 ![image-20260328212413965](adc-calib/image-20260328212413965.png)
+
+<span style="color:blue">The **polarity** of $\operatorname{MAD}'(T_s)$ is **opposite** to that of $\operatorname{R}'(T_s)$</span>
+
+![image-20261213133426633](adc-calib/image-20261213133426633.png)
+
+
+
+---
+
+> D. Turker Melek, "Clock Generation and Distribution for 56Gb/s, 112Gb/s and Beyond Serial Links," presented at the *IEEE International Solid-State Circuits Conference (ISSCC) Forum*, San Francisco, CA, USA, Feb. 2019.
+
+![image-20261213134209871](adc-calib/image-20261213134209871.png)
+
+
+
 
 
 ### Papers to Read

@@ -1,7 +1,7 @@
 {
-  "schemaVersion": 78,
+  "schemaVersion": 93,
   "id": "project-18ac0074-09cf-4cd5-88d7-07d487e6e829",
-  "name": "New Circuit",
+  "name": "adc_clocking_ring",
   "topDocumentId": "document-c05463b4-7971-47ac-bc29-e31a87f6b259",
   "defaults": {
     "instance": { "mirror": "none", "rotation": 0 },
@@ -1150,11 +1150,8 @@
           "scope": "local"
         }
       ],
-      "layoutGroups": [],
-      "constraints": [],
       "sourceStatus": "connectivity-modified",
-      "revision": 117,
-      "noConnects": []
+      "revision": 117
     }
   ],
   "componentDefinitions": [
@@ -1202,11 +1199,12 @@
         "target": "d_flip_flop_reset"
       },
       "symbol": {
+        "defaultVariantId": "signal-pins",
         "id": "d-flip-flop-reset",
         "name": "D Flip-Flop (Reset)",
         "pins": [
           {
-            "at": { "x": -40, "y": -10 },
+            "at": [-40, -10],
             "direction": "west",
             "name": "D",
             "presentation": {
@@ -1219,7 +1217,7 @@
             "role": "input"
           },
           {
-            "at": { "x": -40, "y": 10 },
+            "at": [-40, 10],
             "direction": "west",
             "name": "CK",
             "presentation": {
@@ -1232,7 +1230,7 @@
             "role": "clock"
           },
           {
-            "at": { "x": 0, "y": 50 },
+            "at": [0, 50],
             "direction": "south",
             "name": "RST",
             "presentation": {
@@ -1245,7 +1243,7 @@
             "role": "reset"
           },
           {
-            "at": { "x": 40, "y": -10 },
+            "at": [40, -10],
             "direction": "east",
             "name": "Q",
             "presentation": {
@@ -1258,7 +1256,7 @@
             "role": "output"
           },
           {
-            "at": { "x": 40, "y": 10 },
+            "at": [40, 10],
             "direction": "east",
             "name": "QBAR",
             "presentation": {
@@ -1270,20 +1268,34 @@
               "visibility": "visible"
             },
             "role": "output-complement"
+          },
+          {
+            "at": [0, -40],
+            "direction": "north",
+            "name": "VDD",
+            "presentation": { "leadLength": 10, "visibility": "visible" },
+            "role": "positive-supply"
+          },
+          {
+            "at": [-20, 50],
+            "direction": "south",
+            "name": "VSS",
+            "presentation": { "leadLength": 10, "visibility": "visible" },
+            "role": "negative-supply"
           }
         ],
         "primitives": [
           {
-            "from": { "x": -40, "y": -10 },
+            "from": [-40, -10],
             "kind": "line",
             "style": { "lineCap": "butt", "lineJoin": "miter", "strokeRole": "normal" },
-            "to": { "x": -25.000855, "y": -10 }
+            "to": [-25.000855, -10]
           },
           {
-            "from": { "x": -40, "y": 10 },
+            "from": [-40, 10],
             "kind": "line",
             "style": { "lineCap": "butt", "lineJoin": "miter", "strokeRole": "normal" },
-            "to": { "x": -25.000855, "y": 10 }
+            "to": [-25.000855, 10]
           },
           {
             "data": "M -25.000855 -25.0 L 25.000855 -25.0 L 25.000855 35.0 L -25.000855 35.0 Z",
@@ -1296,27 +1308,54 @@
             }
           },
           {
-            "from": { "x": 25.000855, "y": -10 },
+            "from": [25.000855, -10],
             "kind": "line",
             "style": { "lineCap": "butt", "lineJoin": "miter", "strokeRole": "normal" },
-            "to": { "x": 40, "y": -10 }
+            "to": [40, -10]
           },
           {
-            "from": { "x": 25.000855, "y": 10 },
+            "from": [25.000855, 10],
             "kind": "line",
             "style": { "lineCap": "butt", "lineJoin": "miter", "strokeRole": "normal" },
-            "to": { "x": 40, "y": 10 }
+            "to": [40, 10]
           },
           {
-            "from": { "x": 0, "y": 35 },
+            "from": [0, 35],
             "kind": "line",
             "part": "reset-lead",
             "style": { "lineCap": "butt", "lineJoin": "miter", "strokeRole": "normal" },
-            "to": { "x": 0, "y": 50 }
+            "to": [0, 50]
+          },
+          {
+            "from": [0, -25],
+            "kind": "line",
+            "part": "vdd-lead",
+            "style": { "lineCap": "butt", "lineJoin": "miter", "strokeRole": "normal" },
+            "to": [0, -40]
+          },
+          {
+            "from": [-20, 35],
+            "kind": "line",
+            "part": "vss-lead",
+            "style": { "lineCap": "butt", "lineJoin": "miter", "strokeRole": "normal" },
+            "to": [-20, 50]
           }
         ],
         "schemaVersion": 1,
-        "variants": [],
+        "variants": [
+          {
+            "additionalPrimitives": [],
+            "hiddenPinNames": ["VDD", "VSS"],
+            "hiddenPrimitiveParts": ["vdd-lead", "vss-lead"],
+            "id": "signal-pins"
+          },
+          {
+            "additionalPrimitives": [],
+            "hiddenPinNames": [],
+            "hiddenPrimitiveParts": [],
+            "id": "supply-pins"
+          }
+        ],
         "viewBox": { "height": 79, "width": 84, "x": -42, "y": -27 }
       }
     },
@@ -1354,43 +1393,58 @@
         "target": "nor_gate"
       },
       "symbol": {
+        "defaultVariantId": "signal-pins",
         "id": "nor-gate",
         "name": "NOR Gate",
         "pins": [
           {
-            "at": { "x": -30, "y": -10 },
+            "at": [-30, -10],
             "direction": "west",
             "name": "A",
             "presentation": { "leadLength": 15, "visibility": "visible" },
             "role": "input"
           },
           {
-            "at": { "x": -30, "y": 10 },
+            "at": [-30, 10],
             "direction": "west",
             "name": "B",
             "presentation": { "leadLength": 14, "visibility": "visible" },
             "role": "input"
           },
           {
-            "at": { "x": 30, "y": 0 },
+            "at": [30, 0],
             "direction": "east",
             "name": "Y",
             "presentation": { "leadLength": 7, "visibility": "visible" },
             "role": "output"
+          },
+          {
+            "at": [-10, -20],
+            "direction": "north",
+            "name": "VDD",
+            "presentation": { "leadLength": 10, "visibility": "visible" },
+            "role": "positive-supply"
+          },
+          {
+            "at": [-10, 20],
+            "direction": "south",
+            "name": "VSS",
+            "presentation": { "leadLength": 10, "visibility": "visible" },
+            "role": "negative-supply"
           }
         ],
         "primitives": [
           {
-            "from": { "x": -30, "y": -10 },
+            "from": [-30, -10],
             "kind": "line",
             "style": { "lineCap": "butt", "lineJoin": "miter", "strokeRole": "normal" },
-            "to": { "x": -15.436394, "y": -10 }
+            "to": [-15.436394, -10]
           },
           {
-            "from": { "x": -30, "y": 10 },
+            "from": [-30, 10],
             "kind": "line",
             "style": { "lineCap": "butt", "lineJoin": "miter", "strokeRole": "normal" },
-            "to": { "x": -15.748539, "y": 10 }
+            "to": [-15.748539, 10]
           },
           {
             "bounds": { "height": 35.617752, "width": 35.757259, "x": -20, "y": -17.735635 },
@@ -1404,7 +1458,7 @@
             }
           },
           {
-            "center": { "x": 19.96338, "y": -0.121196 },
+            "center": [19.96338, -0.121196],
             "kind": "circle",
             "part": "negation-bubble",
             "radius": 3.374313,
@@ -1416,14 +1470,41 @@
             }
           },
           {
-            "from": { "x": 23.337693, "y": 0 },
+            "from": [23.337693, 0],
             "kind": "line",
             "style": { "lineCap": "butt", "lineJoin": "miter", "strokeRole": "normal" },
-            "to": { "x": 30, "y": 0 }
+            "to": [30, 0]
+          },
+          {
+            "from": [-10, -15.504847],
+            "kind": "line",
+            "part": "vdd-lead",
+            "style": { "lineCap": "butt", "lineJoin": "miter", "strokeRole": "normal" },
+            "to": [-10, -20]
+          },
+          {
+            "from": [-10, 15.587068],
+            "kind": "line",
+            "part": "vss-lead",
+            "style": { "lineCap": "butt", "lineJoin": "miter", "strokeRole": "normal" },
+            "to": [-10, 20]
           }
         ],
         "schemaVersion": 1,
-        "variants": [],
+        "variants": [
+          {
+            "additionalPrimitives": [],
+            "hiddenPinNames": ["VDD", "VSS"],
+            "hiddenPrimitiveParts": ["vdd-lead", "vss-lead"],
+            "id": "signal-pins"
+          },
+          {
+            "additionalPrimitives": [],
+            "hiddenPinNames": [],
+            "hiddenPrimitiveParts": [],
+            "id": "supply-pins"
+          }
+        ],
         "viewBox": { "height": 48, "width": 88, "x": -44, "y": -24 }
       }
     }
@@ -1432,5 +1513,5 @@
   "simulationFolders": [],
   "source": { "dialect": "none", "entry": null, "files": [], "sourcePolicy": "copy" },
   "symbolLibrary": { "hash": "razavi-reference-v1", "id": "razavi-symbols", "version": "1" },
-  "structureRevision": 19
+  "structureRevision": 20
 }

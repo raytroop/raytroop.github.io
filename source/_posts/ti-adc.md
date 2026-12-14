@@ -320,9 +320,17 @@ a.k.a. <span style="background-color:yellow">**ring counter**</span>, generating
 
 ![image-20261018235719799](ti-adc/image-20261018235719799.png)
 
-![adc_clocking_ring](ti-adc/adc_clocking_ring.svg)
+![adc-clocking-ring](ti-adc/adc-clocking-ring.svg)
 
 all FFs initialized to 0
+
+<span style="background-color:yellow">**one-hot checker**</span>
+
+![one-hot-det.drawio](ti-adc/one-hot-det.drawio.svg)
+
+ERR flags all-zero and anything that is not exactly one bit high
+
+
 
 
 

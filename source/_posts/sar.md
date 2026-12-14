@@ -87,9 +87,34 @@ The amplitude of the reference ripple is code-dependent as it is correlated with
 
 
 
+### Noise budgeting
+
+$$
+\text{SNR} = 20\log _{10}\frac{V_\text{sig,rms}}{V_\text{noise}}=20\log _{10}\frac{V_\text{amp}/\sqrt{2}}{\sqrt{n_\text{KT/C}^2 + n_\text{cmp}^2 + n_Q^2}}
+$$
+
+For $M$ uniform quantization intervals, the ADC full-scale range $V_{\mathrm{FS,pp}}$ determines the LSB. A sinusoid with peak amplitude $V_\text{amp}$ spans the full range only at $0\,\mathrm{dBFS}$. For an input backoff of $B$ dB,
+
+$$
+V_{\mathrm{FS,pp}} = 2V_\text{amp}\,10^{B/20}, \qquad
+n_Q \approx \frac{\mathrm{LSB}}{\sqrt{12}} = \frac{V_{\mathrm{FS,pp}}}{M\sqrt{12}}.
+$$
+
+> Analog Devices lists $-0.5\,\mathrm{dBFS}$ as a typical test level in [AN-835, “AC Test Definitions”](https://www.analog.com/en/resources/app-notes/an-835.html). 
+>
+> For a −0.5 dBFS sinusoidal input,
+>
+> $$
+>20\log_{10}\left(\frac{V_p}{V_{\mathrm{FS,pp}}/2}\right)=-0.5
+> $$
+
+
+
+
+
 ## Comparator
 
-### Comparator input cap effect
+### Comparator input capacitance
 
 ![image-20240907194621524](sar/image-20240907194621524.png)
 $$
@@ -525,6 +550,8 @@ $$
 
 ## Synchronous SAR ADC
 
+> D. Bankman, A. Yu, K. Zheng and B. Murmann, "Understanding Metastability in SAR ADCs: Part I: *Synchronous*," in *IEEE Solid-State Circuits Magazine*, vol. 11, no. 2, pp. 86-97, Spring 2019 [[https://sci-hub.ru/10.1109/MSSC.2019.2910647](https://sci-hub.ru/10.1109/MSSC.2019.2910647)]
+
 It also divides a full conversion into several comparison stages in a way similar to the *pipeline ADC*, except the algorithm is executed **sequentially** rather than in *parallel* as in the pipeline case.
 
 However, the sequential operation of the SA algorithm has traditionally been a *limitation in achieving high-speed operation*
@@ -566,6 +593,12 @@ $$
 > —. "Asynchronous SAR ADC: Past, Present and Beyond"
 >
 > H. Karrari, P. Andreani and S. Tan, "Asynchronous vs Synchronous SAR ADCs – Performance Beyond Nominal Speed," *2024 19th Conference on Ph.D Research in Microelectronics and Electronics (PRIME)*, Larnaca, Cyprus, 2024, pp. 1-4, doi: 10.1109/PRIME61930.2024.10559690.
+>
+> Andrew Yu. Understanding Metastability in SAR ADCs: *Part II: Asynchronous* [[https://github.com/phonon/sar-adc-metastability](https://github.com/phonon/sar-adc-metastability)] [[https://sci-hub.jp/10.1109/MSSC.2019.2922890](https://sci-hub.jp/10.1109/MSSC.2019.2922890)]
+
+![image-20261214233631056](sar/image-20261214233631056.png)
+
+$t_\text{reg}$: *regeneration time*
 
 The comparator itself trigger the next bit-conversion cycle as soon as the present bit decision has been taken
 
@@ -1076,9 +1109,7 @@ Harpe, P. J. A. (2022). Low-Power SAR ADCs: Basic Techniques and Trends. IEEE Op
 
 ---
 
-L. Jie et al., "An Overview of Noise-Shaping SAR ADC: From Fundamentals to the Frontier," in IEEE Open Journal of the Solid-State Circuits Society, vol. 1, pp. 149-161, 2021 [[pdf](https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=9569768)]
+L. Jie et al., "An Overview of Noise-Shaping SAR ADC: From Fundamentals to the Frontier," in IEEE Open Journal of the Solid-State Circuits Society, vol. 1, pp. 149-161, 2021 [[https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=9569768](https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=9569768)]
 
----
 
-Andrew Yu. Understanding Metastability in SAR ADCs: Part II: Asynchronous [[https://github.com/phonon/sar-adc-metastability](https://github.com/phonon/sar-adc-metastability)] [[pdf](https://sci-hub.jp/10.1109/MSSC.2019.2922890)]
 

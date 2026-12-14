@@ -230,7 +230,7 @@ $$
 
 
 
-## analytical expression for HD<sub>3</sub>
+## HD<sub>3</sub> nonlinear distortion
 
 > Boris Murmann, MEAD2026 [[https://github.com/bmurmann/MEAD2026](https://github.com/bmurmann/MEAD2026)]
 >

@@ -230,7 +230,7 @@ The CAL clock must therefore be **coarsely phase-positioned sufficiently close t
 
 
 
-## N-Way Sampling Error (PAM-4 Signal)
+## $N$-Way Sampling Error (PAM-4 Signal)
 
 > H. Park *et al*., "6.2 A 4.63pJ/b 112Gb/s DSP-Based PAM-4 Transceiver for a Large-Scale Switch in 5nm FinFET," *2023 IEEE International Solid-State Circuits Conference (ISSCC)*, San Francisco, CA, USA, 2023, pp. 5-7 [[https://sci-net.xyz/10.1109/ISSCC42615.2023.10067613](https://sci-net.xyz/10.1109/ISSCC42615.2023.10067613)]
 >

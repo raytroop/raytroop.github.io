@@ -974,7 +974,7 @@ Given Square-law NMOS
 
 $$\begin{align}
 HD_2 &\approx \frac{1}{2}\omega C V_m \frac{\mathcal{d} R_{on}}{\mathcal{d}v_{in}}\bigg\rvert_{v_{in}=0}=\frac{1}{2}\omega C V_m\frac{R_{ON}}{V_{OV}} = \frac{1}{2}\frac{\omega}{\omega_c}\frac{V_m}{V_{OV}} \\
-HD_3 &\approx \frac{1}{4}\omega C V_m^2 \frac{\mathcal{d}^2 R_{on}}{\mathcal{d}v_{in}^2}\bigg\rvert_{v_{in}=0}=\frac{1}{4}\omega C V_m^2\frac{R_{ON}}{V_{OV}^2} = \textcolor{red}{\frac{1}{4}}\frac{\omega}{\omega_c}\left(\frac{V_m}{V_{OV}}\right)^2
+HD_3 &\approx \textcolor{red}{\frac{1}{8}}\omega C V_m^2 \frac{\mathcal{d}^2 R_{on}}{\mathcal{d}v_{in}^2}\bigg\rvert_{v_{in}=0}=\textcolor{red}{\frac{1}{8}}\omega C V_m^2\frac{R_{ON}}{V_{OV}^2} = \textcolor{red}{\frac{1}{4}}\frac{\omega}{\omega_c}\left(\frac{V_m}{V_{OV}}\right)^2
 \end{align}$$
 
 where $V_{OV}=V_{DD}-V_{IN}-V_t$, $R_{ON}=\frac{1}{\mu C_{ox}W/LV_{OV}}$ and $\omega_c=1/R_{ON}C$

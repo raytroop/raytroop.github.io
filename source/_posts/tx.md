@@ -1005,6 +1005,48 @@ With the capacitor initially uncharged, the upper envelope of $V_o$ decays expon
 
 ![image-20231121230225895](tx/image-20231121230225895.png)
 
+---
+
+> A. Szczepanek, “[SERDES Compatible FLP AN Proposal](https://www.ieee802.org/3/ap/public/jul04/szczepanek_01_0704.pdf#page=17),” IEEE 802.3ap, July 2004, slides 16–19.
+
+<span style="color:white; background-color:black">**TX common-mode hold during electrical idle**</span>
+
+![image-20261216002022719](tx/image-20261216002022719.png)
+
+![image-20261216002124558](tx/image-20261216002124558.png)
+
+For each leg, define the coupling-capacitor voltage as $V_C(t)=V_{\mathrm{RX}}(t)-V_{\mathrm{TX}}(t)$. With DC-balanced data, its average is
+
+$$
+\overline{V_C}=V_{\mathrm{CM,RX}}-V_{\mathrm{CM,TX}}=960\,\mathrm{mV}-800\,\mathrm{mV}=160\,\mathrm{mV}.
+$$
+
+With negligible channel loss and droop, an $800\,\mathrm{mV}$ peak-to-peak **single-ended swing at the loaded TX pin** produces the same swing at the RX pin, offset by $160\,\mathrm{mV}$.
+
+| Pin | Low (mV) | High (mV) | Common mode (mV) |
+| --- | -------: | --------: | ---------------: |
+| TX  | 400      | 1200      | 800              |
+| RX  | 560      | 1360      | 960              |
+
+If disabling the TX pulls both outputs up to $1200\,\mathrm{mV}$, a sufficiently long idle interval changes $\overline{V_C}$ from $160\,\mathrm{mV}$ to $-240\,\mathrm{mV}$. When transmission resumes, the capacitor must recharge, temporarily lowering the RX common-mode voltage. **Holding both TX outputs at $800\,\mathrm{mV}$ during idle** preserves the capacitor bias and avoids this transient.
+
+**AC ripple and phase shift**
+
+Zero average current still allows AC ripple. For current flowing from TX to RX, $i_C(t)=-C\,dV_C(t)/dt$. In the differential-mode half-circuit, the AC phasors satisfy $j\omega C(v_{\mathrm{TX}}-v_{\mathrm{RX}})=v_{\mathrm{RX}}/R_{\mathrm{RX}}$, giving
+
+$$
+\frac{v_{\mathrm{RX}}}{v_{\mathrm{TX}}}
+=\frac{j\omega R_{\mathrm{RX}}C}{1+j\omega R_{\mathrm{RX}}C},
+\qquad
+v_C=v_{\mathrm{RX}}-v_{\mathrm{TX}}
+=\frac{j}{\omega R_{\mathrm{RX}}C}v_{\mathrm{RX}}.
+$$
+
+With this polarity, $v_C$ leads $v_{\mathrm{RX}}$ by $90^\circ$, whereas $v_{\mathrm{RX}}$ leads $v_{\mathrm{TX}}$ by $\tan^{-1}[1/(\omega R_{\mathrm{RX}}C)]$. The startup time constant includes both terminations. The pin-to-pin ratio depends only on $R_{\mathrm{RX}}$ and $C$ because $v_{\mathrm{TX}}$ is measured at the loaded pin.
+
+For $R_{\mathrm{RX}}=50\,\Omega$ and $C=100\,\mathrm{nF}$, a $625\,\mathrm{MHz}$ sinusoid with a peak RX amplitude of $400\,\mathrm{mV}$ gives an RX phase lead of $0.00292^\circ$ and a peak capacitor ripple of $20.4\,\mu\mathrm{V}$. Thus, $V_C(t)\approx160\,\mathrm{mV}$ in steady state when $\omega R_{\mathrm{RX}}C\gg1$.
+
+
 
 
 ## FeedForward Equalization Theory

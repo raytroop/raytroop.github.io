@@ -544,8 +544,16 @@ connects the **last shift register's complemented output** to the input of the f
 ![image-20261129113425773](divider/image-20261129113425773.png)
 
 
+## frequency doubler
+
+To build a frequency doubler using a NOR SR latch, an XOR gate, and a 4-phase clock input
+
+Because a NOR SR latch is active-high ($S=1$ sets $Q=1$; $R=1$ resets $Q=0$; $S=R=1$ is forbidden), use non-overlapping phase pairs for $S$ and $R$
+
+![freqx2](divider/freqx2.svg)
 
 
+![freqX2_timing.drawio](divider/freqX2_timing.drawio.svg)
 
 ## reference
 

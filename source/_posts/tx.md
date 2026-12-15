@@ -40,9 +40,11 @@ $$
 
 To achieve the same differential output amplitude, CML topologies consume $4$ times the current of SST topologies
 
+<span style="background-color:yellow">**Differential Termination, Single-Ended Termination**</span>
 
+![image-20261215221408536](tx/image-20261215221408536.png)
 
----
+![image-20261215221419386](tx/image-20261215221419386.png)
 
 ---
 
@@ -935,11 +937,34 @@ $$
 ## Receiver Detection
 
 > Synopsys PHY IP PCIe7 PHY x4 for TSMC 3PFF Databook, *dwc_pcie7phy_tsmc3pff_x4ns* — Product Code: J132-0, PHY Version: 1.05a February 23, 2026 [[https://bbs.eetop.cn/thread-996408-1-1.html](https://bbs.eetop.cn/thread-996408-1-1.html)]
+>
+> Lattice Avant SERDES/PCS User Guide Preliminary Technical Note FPGA-TN-02313-0.83 August 2024 [[https://0x04.net/~mwk/doc/lattice/avant/FPGA-TN-02313-0-83-Avant-SERDES-PCS-User-Guide.pdf](https://0x04.net/~mwk/doc/lattice/avant/FPGA-TN-02313-0-83-Avant-SERDES-PCS-User-Guide.pdf)]
+>
+> Samie B. Samaan, Dan Froelich, and Samuel Johnson, "High-speed Serial Bus Repeater Primer: Re-driver and Re-timer Micro-architecture, Properties, and Usage" (Revision 1.2, October 2015), [[https://www.intel.com/content/dam/www/public/us/en/documents/white-papers/serial-bus-white-paper.pdf](https://www.intel.com/content/dam/www/public/us/en/documents/white-papers/serial-bus-white-paper.pdf)]
+>
+> TX Receiver Detect Support for PCI Express Designs [[https://docs.amd.com/r/en-US/am002-versal-gty-transceivers/TX-Receiver-Detect-Support-for-PCI-Express-Designs](https://docs.amd.com/r/en-US/am002-versal-gty-transceivers/TX-Receiver-Detect-Support-for-PCI-Express-Designs)]
+
+detect the receiver **with termination enabled**, the detection is an AC mechanism
+
+![img](tx/contentFt-Calling-App=ft%252Fturnkey-portal&Ft-Calling-App-Version=5.4.36&filename=ikk1509745486295.png)
+
+```
+The receiver detection sequence starts with the assertion of CH*_TXDETECTRX. In response, the receiver detection logic drives TXN and TXP to (VDD - VSWING/2) and then releases them. The levels of TXN and TXP are compared with a threshold voltage. 
+```
+
+[[https://www.linkedin.com/posts/pcie-phy-pma-is-responsible-for-detecting-share-7507324666089213952-xVgH/?utm_source=share&utm_medium=member_desktop&rcm=ACoAAD-cuiIBDJ62eh9q3qTSSdslYXr-XMd8TGw](https://www.linkedin.com/posts/pcie-phy-pma-is-responsible-for-detecting-share-7507324666089213952-xVgH/?utm_source=share&utm_medium=member_desktop&rcm=ACoAAD-cuiIBDJ62eh9q3qTSSdslYXr-XMd8TGw)]
+
+![img](tx/1789885678390.jpeg)
+
+![image-20261215222426799](tx/image-20261215222426799.png)
 
 ![image-20261118000329319](tx/image-20261118000329319.png)
 
+![image-20261215224208226](tx/image-20261215224208226.png)
 
-## DC Common Mode Voltage
+
+
+## TX Vcm hold
 
 > PCI Express® Base Specification Revision 7.0 June 05, 2025
 
@@ -947,6 +972,38 @@ $$
 
 ![image-20261121104525923](tx/image-20261121104525923.png)
 
+---
+
+<span style="color:white; background-color:black">**Steady-State DC Bias on Both Sides of an AC-Coupling Capacitor**</span>
+
+In periodic steady state, the average current through the coupling capacitor is zero. **Each side therefore sets its own DC bias**
+
+![image-20231121224940814](tx/image-20231121224940814.png)
+
+| Node  | $V_{\min}$ (V) | $V_{\max}$ (V) | $V_{\mathrm{DC}}$ (V) |
+| ----- | -------------: | -------------: | --------------------: |
+| $V_m$ |           0.25 |           0.75 |                  0.50 |
+| $V_o$ |          −0.25 |           0.25 |                  0.00 |
+
+![image-20231121225358509](tx/image-20231121225358509.png)
+
+
+
+---
+
+**RX high-level envelope during startup**
+
+time constant is
+
+$$
+\tau = (R_0 + R_1)C_0 = (50 + 50)\,\Omega \times 200\,\mathrm{nF} = 20\,\mu\mathrm{s}.
+$$
+
+With the capacitor initially uncharged, the upper envelope of $V_o$ decays exponentially from $500\,\mathrm{mV}$ to $250\,\mathrm{mV}$
+
+![image-20231121230155083](tx/image-20231121230155083.png)
+
+![image-20231121230225895](tx/image-20231121230225895.png)
 
 
 
@@ -1173,3 +1230,22 @@ Sam Palermo. High-Performance SERDES Design" Online Course (2025):  Current-Mode
 
 PCIe® 6.0 Specification: The Interconnect for I/O Needs of the Future PCI-SIG® Educational Webinar Series, [[https://pcisig.com/sites/default/files/files/PCIe%206.0%20Webinar_Final_.pdf](https://pcisig.com/sites/default/files/files/PCIe%206.0%20Webinar_Final_.pdf)]
 
+---
+
+CC Chen, Why TX Driver in a SerDes? [[https://youtu.be/_3vJzohIcsA](https://youtu.be/_3vJzohIcsA)]
+
+—, Why Voltage Mode Driver in a SerDes? [[https://youtu.be/QSyh94vZODA](https://youtu.be/QSyh94vZODA)]
+
+—, Why Current Mode TX Driver in a SerDes? [[https://youtu.be/L0YF8Fi1QwA](https://youtu.be/L0YF8Fi1QwA)]
+
+—, Why TXFFE? [[https://youtu.be/BVM3HMCVtuA](https://youtu.be/BVM3HMCVtuA)]
+
+—, Why NOT TXFFE-Only? [[https://youtu.be/QLuV6HIm7kY](https://youtu.be/QLuV6HIm7kY)]
+
+—, Why DAC-based TX Driver in a SerDes? [[https://youtu.be/yLnGF-fmq_Q](https://youtu.be/yLnGF-fmq_Q)]
+
+—, Why A T-Coil for A Voltage-Mode Transmitter? [[https://youtu.be/2iCVcPA9-OU](https://youtu.be/2iCVcPA9-OU)]
+
+—, Why Do CML Transmitters Use T-Coils? [[https://youtu.be/YrcAUYEu4gM](https://youtu.be/YrcAUYEu4gM)]
+
+—, Why DC Coupling or AC Coupling between TX & RX in Serial Interface? [[https://youtu.be/f87cSjKhyrc](https://youtu.be/f87cSjKhyrc)]

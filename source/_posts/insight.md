@@ -827,35 +827,6 @@ That is $\Delta V_R = \frac{I_D}{ g_m} \cdot \frac{\Delta R}{R}$
 
 
 
-## AC coupling
-
-$V_m=\frac{1}{4},\space \frac{3}{4}$ and its common voltage $\frac{1}{2}$
-
-$V_o=-\frac{1}{4},\space \frac{1}{4}$ and its common voltage $0$
-
-
-![image-20231121224940814](insight/image-20231121224940814.png)
-
-![image-20231121225358509](insight/image-20231121225358509.png)
-
-
-
----
-
-$$
-\tau = 200 \text{nF} \times (50+50)\text{ohm} = 20 \mu s
-$$
-
-high level envelope:
-
-![image-20231121230155083](insight/image-20231121230155083.png)
-
-
-
-![image-20231121230225895](insight/image-20231121230225895.png)
-
-
-
 
 
 ## Current mirror with source degeneration

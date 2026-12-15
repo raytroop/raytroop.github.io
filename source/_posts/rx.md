@@ -251,6 +251,16 @@ $$
 
 
 
+## RXLOS (receiver loss of signal)
+
+> M. Chen, L. Hsu, J. Natonio, K. D. Selander, M. A. Sorna, and S. J. Zier, "Signal detector with calibration circuit arrangement," U.S. Patent 7 486 114 B2, Feb. 3, 2009. [[https://patents.google.com/patent/US7486114B2/en](https://patents.google.com/patent/US7486114B2/en)]
+>
+> S. Dong, C. M. Chen, Y. Xu, D. H. Wang, and J. Tian, "Simplified and effective offset calibration circuit for RxLOS in serdes," U.S. Patent 9 444 660 B2, Sep. 13, 2016 [[https://patents.google.com/patent/US20150312068A1/en](https://patents.google.com/patent/US20150312068A1/en)]
+
+*TODO* &#128197;
+
+
+
 ## reference
 
 T. Chan Carusone, T. O. Dickson, S. Palermo, S. Shekhar and M. Mansuri, "Modern Wireline Transceivers," in *IEEE Journal of Solid-State Circuits*, vol. 61, no. 2, pp. 395-422, Feb. 2026 [[https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=11311714](https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=11311714)]

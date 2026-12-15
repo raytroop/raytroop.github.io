@@ -238,7 +238,9 @@ $$
 
 In most differential designs, $HD_3$ is of primary concern, where even harmonics are absent
 
-<span style="background-color:yellow">$\frac{1}{2}$ may be an effective approximation for the SG13G2 transistor model, rather than the universal square-law result ($\frac{1}{4}$)</span>
+<span style="background-color:yellow">Murmann's **1/2** appears to account for the stronger nonlinear curvature of the real MOS switch at this
+  operating point</span>
+
 
 
 ***Plain NMOS switch***

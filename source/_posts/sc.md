@@ -238,6 +238,9 @@ $$
 
 In most differential designs, $HD_3$ is of primary concern, where even harmonics are absent
 
+<span style="background-color:yellow">$\frac{1}{2}$ may be an effective approximation for the SG13G2 transistor model, rather than the universal square-law result ($\frac{1}{4}$)</span>
+
+
 ***Plain NMOS switch***
 
 [[https://github.com/bmurmann/MEAD2026/blob/main/xschem/tb_track_nmos.sch](https://github.com/bmurmann/MEAD2026/blob/main/xschem/tb_track_nmos.sch)]

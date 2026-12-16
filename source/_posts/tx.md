@@ -963,6 +963,9 @@ The receiver detection sequence starts with the assertion of CH*_TXDETECTRX. In 
 ![image-20261215224208226](tx/image-20261215224208226.png)
 
 
+After power-up (or after a certain input control pin is toggled), an Rx-Detect cycle is performed periodically (typically every **12ms**)
+
+
 
 ## TX Vcm hold
 
@@ -971,6 +974,12 @@ The receiver detection sequence starts with the assertion of CH*_TXDETECTRX. In 
 **maintain the DC common-mode bias at the transmitter output pins**
 
 ![image-20261121104525923](tx/image-20261121104525923.png)
+
+
+with output driver Hi-Z, output common mode voltage is foreced by common mode feedback loop
+
+![vcm-hold.svg](tx/vcm-hold.svg)
+
 
 ---
 

@@ -195,6 +195,20 @@ Fig 9. works for D0–D2, but the D3 path races. So Fig. 9 is probably simplifie
 
 
 
+---
+
+![latch_dff_0d5T.drawio](tx/latch_dff_0d5T.drawio.svg)
+
+
+
+---
+
+<span style="background-color:yellow">**8 to 4 and 1UI stagger using latch and 8 phase input clock**</span>
+
+![8t4_1UI_stagger.drawio](tx/8t4_1UI_stagger.drawio.svg)
+
+
+
 ## 1-UI Pulse Generator
 
 > Noman Hai, Synopsys. CMOS Circuit Techniques for Wireline Transmitters [[https://www.synopsys.com/webinars/wireline-transmitters-part-1.html](https://www.synopsys.com/webinars/wireline-transmitters-part-1.html)]

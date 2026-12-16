@@ -197,6 +197,8 @@ Fig 9. works for D0–D2, but the D3 path races. So Fig. 9 is probably simplifie
 
 ---
 
+<span style="background-color:yellow">**timing diagram of latch and flipflop, output timing relationship**</span>
+
 ![latch_dff_0d5T.drawio](tx/latch_dff_0d5T.drawio.svg)
 
 

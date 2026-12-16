@@ -189,7 +189,7 @@ a **tap delay generator** retime the incoming data and provide **1-UI-staggered 
 
 Fig 9. works for D0–D2, but the D3 path races. So Fig. 9 is probably simplified
 
-**Fix:** add one C4_Q latch to the D3 path, giving C4_I → C4_Q → C4_QB. 
+**Fix:** add one $\text{C4}_Q$ latch to the D3 path, giving $\text{C4}_I \to \text{C4}_Q \to \text{C4}_{QB}$ 
 
 ![tap_delay_gen_fig9-D3 path fixed (8 latches).drawio](tx/tap_delay_gen_fig9-D3%20path%20fixed%20(8%20latches).drawio.svg)
 

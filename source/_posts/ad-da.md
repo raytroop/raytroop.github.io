@@ -1115,6 +1115,8 @@ Ali, Ahmed M. A. *High Speed Data Converters*. The Institution of Engineering an
 
 Razavi B. *Analysis and Design of Data Converters*. Cambridge University Press; 2025.
 
+Jungwirth, Patrick. *Sampling Theory and Analog-to-Digital Conversion*. Independently published, 2018.
+
 ---
 
 Aaron Buchwald, ISSCC2010 T1: "Specifying & Testing ADCs"

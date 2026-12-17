@@ -1093,6 +1093,23 @@ This confirms the earlier claim: a **floating capacitor** $C_C$ across $P$ and $
 
 
 
+## SAR Logic with Shift Register
+
+The SAR logic often consists of two sets of registers
+
+- First one is used to monitor the current conversion bit
+- Second one records the decision result for each bit and drives the capacitor array
+
+![image-20261217213056441](sar/image-20261217213056441.png)
+
+
+
+
+
+
+
+
+
 ## reference
 
 Andrea Baschirotto, ISSCC2009 T6: SAR ADCs

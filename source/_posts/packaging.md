@@ -1,5 +1,5 @@
 ---
-title: SerDes Package
+title: SerDes PCB and Packaging
 date: 2022-11-20 15:22:56
 tags:
 categories:
@@ -92,3 +92,4 @@ J. H. Lau and K.-N. Chiang, Cu-Interconnects, Glass, and AI-Assisted Simulation 
 
 socionextus, 224G / 448Gbps High‑Speed SerDes Realistic Package Design Analysis [[pdf](https://socionextus.com/wp-content/uploads/2026/02/Socionext-Whitepaper_Package-Analysis-for-224G-448Gbps-High%E2%80%91Speed-SerDes-1.pdf)]
 
+DesignWare Cores SERDES PCB and Packaging Design Guide Application Note, 2020

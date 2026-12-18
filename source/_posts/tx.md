@@ -211,6 +211,14 @@ Fig 9. works for D0–D2, but the D3 path races. So Fig. 9 is probably simplifie
 
 
 
+---
+
+<span style="background-color:yellow">**4 to 2 and 1UI stagger**</span>
+
+![4t2_1UI_stagger.drawio](tx/4t2_1UI_stagger.drawio.svg)
+
+
+
 ## 1-UI Pulse Generator
 
 > Noman Hai, Synopsys. CMOS Circuit Techniques for Wireline Transmitters [[https://www.synopsys.com/webinars/wireline-transmitters-part-1.html](https://www.synopsys.com/webinars/wireline-transmitters-part-1.html)]
@@ -346,6 +354,8 @@ The **retimer** between the final stage of the MUX and the output driver is used
 ---
 
 ![image-20261024162210709](tx/image-20261024162210709.png)
+
+The DFFs in final 2-to-1 help masking the glitches at d<sub>02</sub>, d<sub>13</sub> by DFF's edge triggering property
 
 ![image-20261024162248410](tx/image-20261024162248410.png)
 

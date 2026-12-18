@@ -650,6 +650,20 @@ RS is a forward error-correction (**FEC**) algorithm used to correct data corrup
 
 
 
+## Loopback Functions
+
+> dwc_pcie7phy_tsmc3pff_x4ns_databook.pdf PHY Version: 1.05a February 23, 2026 [[https://bbs.eetop.cn/thread-1004193-1-1.html](https://bbs.eetop.cn/thread-1004193-1-1.html)]
+
+<span style="color:white; background-color:black">**TX-to-RX Serial (Pre-Driver) Loopback**</span>
+
+![image-20261218211646067](phy/image-20261218211646067.png)
+
+
+
+<span style="color:white; background-color:black">**RX-to-TX Parallel Loopback**</span>
+
+![image-20261218211756354](phy/image-20261218211756354.png)
+
 
 
 ## CMI & DMI

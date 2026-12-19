@@ -69,8 +69,6 @@ $T/8$ is the shortest stage delay that keeps all 8 outputs on the $45^\circ$ gri
 
 ---
 
----
-
 <span style="color:white; background-color:black">ph\<0:3\> 4UI clock to oph\<0:7\> 8UI clock</span>
 
 ![image-20260929211324839](mpcg/image-20260929211324839.png)

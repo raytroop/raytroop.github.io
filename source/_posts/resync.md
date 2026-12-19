@@ -51,6 +51,16 @@ mathjax: true
 
 
 
+---
+
+> Synchronizers And Data FlipFlops are Different [[https://ee.usc.edu/async2015/web/wp-content/uploads/2015/03/S1_P4_ASYNC2015IndustrialPaperDFF.pdf](https://ee.usc.edu/async2015/web/wp-content/uploads/2015/03/S1_P4_ASYNC2015IndustrialPaperDFF.pdf)]
+
+![image-20261219144119218](resync/image-20261219144119218.png)
+
+
+
+
+
 ## Ran Ginosar
 
 > ISCAS 2008 tutorial:  Synchronization Circuits for Multiple Clock Domains SoCs
@@ -168,13 +178,25 @@ In fact, one popular definition says that if the output of a *flip-flop* changes
 
 > [[https://vlsiuniverse.blogspot.com/2016/09/reset-synchronizer.html](https://vlsiuniverse.blogspot.com/2016/09/reset-synchronizer.html)]
 >
-> Clifford E. Cummings, Asynchronous & Synchronous Reset Design Techniques - Part Deux [[http://staff.ustc.edu.cn/~wyu0725/FPGA/snug_collection/2SNUG%20Design/Asynchronous%20and%20Synchronous%20Reset%20Design%20Techniques_ppt.pdf](http://staff.ustc.edu.cn/~wyu0725/FPGA/snug_collection/2SNUG%20Design/Asynchronous%20and%20Synchronous%20Reset%20Design%20Techniques_ppt.pdf)]
+> Clifford E. Cummings, Asynchronous & Synchronous Reset Design Techniques - Part Deux [[http://staff.ustc.edu.cn/~wyu0725/FPGA/snug_collection/2SNUG%20Design/Asynchronous%20and%20Synchronous%20Reset%20Design%20Techniques_ppt.pdf](http://staff.ustc.edu.cn/~wyu0725/FPGA/snug_collection/2SNUG%20Design/Asynchronous%20and%20Synchronous%20Reset%20Design%20Techniques_ppt.pdf)] [[https://trilobyte.com/pdf/CummingsSNUG2003Boston_Resets_rev1_2.pdf](https://trilobyte.com/pdf/CummingsSNUG2003Boston_Resets_rev1_2.pdf)]
+
+
 
 The way most of the designs have been modelled needs asynchronous reset assertion and <span style="background-color:yellow">**synchronous de-assertion**</span>
 
 ![img](resync/reset_synchronizer.png)
 
 ![image-20261113111551243](resync/image-20261113111551243.png)
+
+---
+
+![image-20261219150117355](resync/image-20261219150117355.png)
+
+
+
+---
+
+![image-20261219151711889](resync/image-20261219151711889.png)
 
 
 
@@ -186,7 +208,61 @@ The way most of the designs have been modelled needs asynchronous reset assertio
 
 **using `rst_sync_n` to reset all three data synchronizer stages is a standard, reasonable arrangement**, provided both synchronizers use the same `local_clk`. It implements **asynchronous reset assertion and synchronous reset deassertion**
 
+![image-20261219150050082](resync/image-20261219150050082.png)
 
+
+
+---
+
+![image-20261219152359757](resync/image-20261219152359757.png)
+
+![image-20261219152407298](resync/image-20261219152407298.png)
+
+![image-20261219152417872](resync/image-20261219152417872.png)
+
+## Recovery and Removal
+
+![image-20261219202158430](resync/image-20261219202158430.png)
+
+![image-20261219203611511](resync/image-20261219203611511.png)
+
+
+
+## Clock Gating
+
+> The Ultimate Guide to Clock Gating [https://anysilicon.com/the-ultimate-guide-to-clock-gating/ ](https://anysilicon.com/the-ultimate-guide-to-clock-gating/)
+
+**Clock Gating** is defined as: "Clock gating is a technique/methodology to turn off the clock to certain parts of the digital design when not needed".
+
+<span style="color:white; background-color:black">AND gate-based clock gating</span>
+
+In *simplest form* a clock gating can be achieved by using an *AND gate* as shown in picture below
+
+![clock gating](resync/AND-gate-based-clock-gating.png)
+
+However, this simplest form of clock gating technique has some problem of generating **glitches** in the clock provide to the FF, which are not desirable.
+
+![img](resync/Glitches-in-enable-gated-clock.png)
+
+<span style="background-color:yellow">Glitches in enable/gated clock</span>
+
+
+
+<span style="color:white; background-color:black">Latch based clock gating</span>
+
+These glitches can be removed by introducing a negative edge triggered FF (assuming downstream FFs are positive edge) or low-level sensitive latch at the output of the clock enable signal.
+
+![clock gating](resync/Latch-based-clock-gating.png)
+
+This will make sure that any glitch in the clock enable signal will not be visible to the gated clock output. The Latch output will only be updated during the negative clock cycle and thus input to AND gate will be stable high.
+
+![clock gating](resync/Glitch-Free-Gated-Clock.png)
+
+<span style="background-color:yellow">Glitch Free Gated Clock</span>
+
+
+
+![image-20261219195638933](resync/image-20261219195638933.png)
 
 
 
@@ -199,8 +275,6 @@ R. Ginosar, "Metastability and Synchronizers: A Tutorial," in IEEE Design & Test
 Steve Golson. Synchronization and Metastability [[https://trilobyte.com/pdf/golson_snug14.pdf](https://trilobyte.com/pdf/golson_snug14.pdf)]
 
 Kinniment, D. J. Synchronization and arbitration in digital systems. John Wiley & Sons Ltd (2007).
-
-Synchronizers And Data FlipFlops are Different [[https://ee.usc.edu/async2015/web/wp-content/uploads/2015/03/S1_P4_ASYNC2015IndustrialPaperDFF.pdf](https://ee.usc.edu/async2015/web/wp-content/uploads/2015/03/S1_P4_ASYNC2015IndustrialPaperDFF.pdf)]
 
 S. Beer, R. Ginosar, M. Priel, R. Dobkin and A. Kolodny, "The Devolution of Synchronizers," *2010 IEEE Symposium on Asynchronous Circuits and Systems*, Grenoble, France, 2010 [[pdf](https://kolodny.net.technion.ac.il/files/2016/07/The-devolution-of-synchronizers-ASYNC-2010.pdf)]
 

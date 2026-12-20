@@ -219,6 +219,16 @@ Fig 9. works for D0–D2, but the D3 path races. So Fig. 9 is probably simplifie
 
 
 
+
+
+---
+
+<span style="background-color:yellow">**Data path delay is usually longer than clock path delay**</span>
+
+![why-stagger.drawio](tx/why-stagger.drawio.svg)
+
+
+
 ## 1-UI Pulse Generator
 
 > Noman Hai, Synopsys. CMOS Circuit Techniques for Wireline Transmitters [[https://www.synopsys.com/webinars/wireline-transmitters-part-1.html](https://www.synopsys.com/webinars/wireline-transmitters-part-1.html)]

@@ -722,15 +722,122 @@ which need **1 subtraction** and **2 multiplication**
 
 ![image-20261205143353350](eq-cdr/image-20261205143353350.png)
 
-Eq. 3 is equivalent with
+In [US8693596B1](https://patents.google.com/patent/US8693596B1/en?utm_source=chatgpt.com), Eq. (1) is the conventional Mueller–Muller TED:
+
 $$
-\boxed{\Delta T_n =  \text{ERR}_\text{n}\textcolor{red}{\times} (\text{D}_\text{n-1} \textcolor{red}{-} \text{D}_\text{n+1})}
+\varepsilon_n=y_n d_{n-1}-y_{n-1}d_n
 $$
-**which save 1 multiplication**
+
+The patent rearranges it into Eq. (3):
+
+$$
+\boxed{\varepsilon'_n=y_n(d_{n-1}-d_{n+1})}
+$$
+
+Here, $y_n$ is the **multibit received sample**, and $d_n\in\{-1,+1\}$ is the hard decision. [Google Patents](https://patents.google.com/patent/US8693596B1/en?utm_source=chatgpt.com)
+
+Under stationarity,
+
+$$
+E[y_{n-1}d_n]=E[y_nd_{n+1}]
+$$
+
+Therefore,
+
+$$
+\boxed{E[\varepsilon_n]=E[\varepsilon'_n]}
+$$
+
+They have the same **mean timing-error characteristic**, although their instantaneous outputs can differ.
+
+By rearranging the timing-error estimator, the conventional MM-TED can be implemented with a **single multiplication** and a **decision-level subtraction** while preserving its mean timing-error characteristic
 
 
 
-### Reference Level Choice
+### Role of the Error Slicer in the SS-MMPD
+
+<span style="color:blue">**The data slicer discards this amplitude difference**, which carries timing information</span>
+
+For NRZ signaling, let $x_k$ be the received sample and $d_k=\operatorname{sgn}(x_k)$ its hard decision. Since $x_k=d_k|x_k|$, the Mueller–Muller timing estimator can be written as
+
+$$
+\begin{aligned}
+z_k &= \frac{1}{2}(x_k d_{k-1}-x_{k-1}d_k) \\
+    &= \frac{1}{2}d_k d_{k-1}(|x_k|-|x_{k-1}|)
+\end{aligned}
+$$
+
+<span style="background-color:yellow">The timing information comes from the **amplitude difference between consecutive samples**, together with their **polarities**</span>
+
+Replacing each sample $x_k$ with its hard decision $d_k$ gives
+
+$$
+z_k = \frac{1}{2}\left(d_k d_{k-1} - d_{k-1} d_k\right) = \boxed{0}
+$$
+
+Both hard decisions have unit magnitude, so the **difference in magnitude between consecutive samples** is lost. The estimator therefore outputs zero for every data pattern, regardless of sampling phase.
+
+The SS-MMPD retains one additional bit per UI. The error slicer compares the sample magnitude with $V_{\mathrm{REF}}$ to generate $e_k$. Following [Chen et al., Eqs. (2)–(5)](https://www.mdpi.com/2079-9292/13/21/4218), the quantized estimator is
+
+$$
+\begin{aligned}
+e_k &= \operatorname{sgn}(|x_k|-V_{\mathrm{REF}}) \\
+z_k^{\mathrm{SS}} &= \frac{1}{4}d_k d_{k-1}(e_k-e_{k-1})
+\end{aligned}
+$$
+
+<span style="background-color:yellow">The error slicer provides an additional bit of amplitude information</span>
+
+An ADC-based receiver can use the multibit samples directly or perform the error comparison digitally, eliminating the need for a dedicated analog error slicer.
+
+
+
+### Signed Error and Magnitude Error in the SS-MMPD
+
+For NRZ signaling, the **signed error** indicates whether the sample lies above or below the decided symbol level. The **magnitude error** indicates whether its magnitude exceeds the target amplitude. For $d_k=\operatorname{sgn}(x_k)\in\{-1,+1\}$ and $V_{\mathrm{REF}}>0$, the two error bits are
+
+$$
+\begin{aligned}
+e_k^{\mathrm{signed}} &= \operatorname{sgn}(x_k-d_k V_{\mathrm{REF}}) \\
+e_k^{\mathrm{mag}} &= \operatorname{sgn}(|x_k|-V_{\mathrm{REF}})
+\end{aligned}
+$$
+
+The two conventions agree for positive samples and have opposite signs for negative samples. For example, with $V_{\mathrm{REF}}=100\,\mathrm{mV}$, a sample of $-90\,\mathrm{mV}$ lies **above** its target of $-100\,\mathrm{mV}$ but has **less** than the target magnitude.
+
+| $x_k$ (mV) | $d_k$ | $d_k V_{\mathrm{REF}}$ (mV) | $e_k^{\mathrm{signed}}$ | $e_k^{\mathrm{mag}}$ |
+| ----------: | ----: | --------------------------: | ----------------------: | -------------------: |
+| $+110$      | $+1$  | $+100$                      | $+1$                    | $+1$                 |
+| $+90$       | $+1$  | $+100$                      | $-1$                    | $-1$                 |
+| $-90$       | $-1$  | $-100$                      | $+1$                    | $-1$                 |
+| $-110$      | $-1$  | $-100$                      | $-1$                    | $+1$                 |
+
+Since $x_k=d_k|x_k|$, the signed error before quantization is $x_k-d_kV_{\mathrm{REF}}=d_k(|x_k|-V_{\mathrm{REF}})$. Excluding exact threshold ties, taking the sign gives
+
+$$
+\boxed{e_k^{\mathrm{signed}}=d_k e_k^{\mathrm{mag}}}
+\qquad
+\boxed{e_k^{\mathrm{mag}}=d_k e_k^{\mathrm{signed}}}
+$$
+
+**Hardware implementation.** The [XOR circuit in Liu et al., Fig. 1](https://www.mdpi.com/2079-9292/10/16/1888) combines the two outer-threshold decisions to produce the magnitude-error bit. With $+1$ encoded as logic 1 and $-1$ as logic 0, a single XNOR of this bit and the data bit produces the signed-error bit.
+
+**Timing update.** Substituting the identity above into the SS-MMPD equation gives
+
+$$
+\begin{aligned}
+z_k^{\mathrm{SS}}
+&= \frac{1}{4}\left(e_k^{\mathrm{signed}}d_{k-1}
+                  -e_{k-1}^{\mathrm{signed}}d_k\right) \\
+&= \frac{1}{4}d_kd_{k-1}\left(e_k^{\mathrm{mag}}-e_{k-1}^{\mathrm{mag}}\right)
+\end{aligned}
+$$
+
+Both forms produce **the same timing vote on every UI**. The factor $d_kd_{k-1}$ accounts for the two data polarities when using magnitude errors. The unqualified $e_k$ in the adjacent sections denotes $e_k^{\mathrm{mag}}$.
+
+
+
+### Effect of Error-Slicer Threshold on MMPD Gain
 
 > Chen, J., Gu, Y., Feng, X., Chi, R., Wu, J., & Chen, Y. (2024). Analysis of Mueller–Muller Clock and Data Recovery Circuits with a Linearized Model. *Electronics*, *13*(21), 4218 [[https://www.mdpi.com/2079-9292/13/21/4218](https://www.mdpi.com/2079-9292/13/21/4218)]
 >
@@ -738,23 +845,97 @@ $$
 >
 > Gu, Youzhi & Feng, Xinjie & Chi, Runze & Chen, Yongzhen & Wu, Jiangfeng. (2022). Analysis of Mueller-Muller Clock and Data Recovery Circuits with a Linearized Model. [[10.21203/rs.3.rs-1817774/v1](https://www.researchgate.net/publication/362028333_Analysis_of_Mueller-Muller_Clock_and_Data_Recovery_Circuits_with_a_Linearized_Model)]
 
+<span style="color:white; background-color:black">Threshold Dependence After Sign Quantization</span>
+
+Let $E_k=|x_k|-V_{\mathrm{REF}}$ denote the unquantized amplitude error. If the reference is constant over two consecutive samples, it cancels in the difference
+
+$$
+\begin{aligned}
+E_k-E_{k-1}
+&=(|x_k|-V_{\mathrm{REF}})-(|x_{k-1}|-V_{\mathrm{REF}}) \\
+&=|x_k|-|x_{k-1}|
+\end{aligned}
+$$
+
+The SS-MMPD quantizes each error **before** taking the difference, so the reference no longer cancels.
+
+$$
+e_k-e_{k-1}
+=\operatorname{sgn}(|x_k|-V_{\mathrm{REF}})
+-\operatorname{sgn}(|x_{k-1}|-V_{\mathrm{REF}})
+$$
+
+For $|x_{k-1}|=90\,\mathrm{mV}$ and $|x_k|=110\,\mathrm{mV}$, the unquantized difference is always $20\,\mathrm{mV}$. The quantized difference depends on the threshold.
+
+| $V_{\mathrm{REF}}$ | $e_{k-1}$ | $e_k$ | $e_k-e_{k-1}$ |
+| ------------------: | --------: | ----: | -------------: |
+| 70 mV               | $+1$      | $+1$  | $0$ (HOLD)     |
+| 95 mV               | $-1$      | $+1$  | $+2$           |
+| 100 mV              | $-1$      | $+1$  | $+2$           |
+| 105 mV              | $-1$      | $+1$  | $+2$           |
+| 130 mV              | $-1$      | $-1$  | $0$ (HOLD)     |
+
+Excluding exact threshold ties, **a timing vote occurs only when the two sample magnitudes straddle the threshold**.
+
+<span style="color:white; background-color:black">Threshold Selection Near Lock</span>
+
+Consider the two middle samples of `0110` in the noiseless three-cursor NRZ model. With $0\mapsto-1$, $1\mapsto+1$, and $\Delta h=h_1-h_{-1}$,
+
+$$
+\begin{aligned}
+x_{011} &= h_0-h_1+h_{-1} = h_0-\Delta h \\
+x_{110} &= h_0+h_1-h_{-1} = h_0+\Delta h
+\end{aligned}
+$$
+
+Assuming both samples are positive, the error slicer distinguishes them when
+
+$$
+h_0-|\Delta h| < V_{\mathrm{REF}} < h_0+|\Delta h|
+$$
+
+or, equivalently,
+
+$$
+\boxed{|h_1-h_{-1}| > |V_{\mathrm{REF}}-h_0|}
+$$
+
+As the CDR approaches the ideal MM lock point, $h_1-h_{-1}\to 0$. A threshold mismatch therefore creates a range around lock in which this pattern produces **HOLD**. Setting $V_{\mathrm{REF}}=h_0$ allows even an arbitrarily small nonzero cursor imbalance to generate a timing vote in this model.
+
+With jitter, the small-signal MMPD gain is the slope of the mean detector output at lock. Gu et al. show below that moving the threshold above or below $h_0$ reduces this slope. [Chen et al., Fig. 7 and Eq. (14)](https://www.mdpi.com/2079-9292/13/21/4218) use the average crossing voltage of the `011` and `110` waveforms as the reference target. In the three-cursor model, both waveforms cross at $h_0$ when $h_1=h_{-1}$.
+
 ![image-20260317224052868](eq-cdr/image-20260317224052868.png)
 
 ![image-20260320231224829](eq-cdr/image-20260320231224829.png)
 
 
 
-### Adjust Locking Point
+### Lock-Point Control in Baud-Rate CDRs
 
-> Avago Technologies, US8649476B2 Adjusting sampling phase in a baud-rate CDR using timing skew [[pdf](https://patentimages.storage.googleapis.com/03/d4/ec/906e619ce1d719/US8649476.pdf)]
->
-> Y. Jung, H. -J. Shin, J. Kim, S. Lee, J. -S. Park and K. Park, "A 28-Gb/s Receiver with Baud-Rate CDR Employing Integrated Pattern-Based Phase Detector Achieving ISI Invariant Phase Locking," *2025 IEEE Asian Solid-State Circuits Conference (A-SSCC)*, Daejeon, Korea, Republic of, 2025,
->
 > R. Dokania *et al*., "10.5 A 5.9pJ/b 10Gb/s serial link with unequalized MM-CDR in 14nm tri-gate CMOS," *2015 IEEE International Solid-State Circuits Conference - (ISSCC) Digest of Technical Papers*, San Francisco, CA, USA, 2015 [[https://sci-hub.jp/10.1109/ISSCC.2015.7062987](https://sci-hub.jp/10.1109/ISSCC.2015.7062987)]
 >
+> M. Shim, W. Lee, Y. Lee, K. Park and D. -K. Jeong, "A 12-Gbps, 0.24-pJ/b/dB PAM-4 Receiver With Dead-Zone Free SS-MMSE PD for CIS Link," in *IEEE Access*, vol. 11, pp. 46513-46521, 2023, doi: 10.1109/ACCESS.2023.3275441 [[https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10122941](https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10122941)]
+>
+> W. Jung, K. Lee, K. Park, H. Ju, J. Lee and D. -K. Jeong, "A 48 Gb/s PAM-4 Receiver With Pre-Cursor Adjustable Baud-Rate Phase Detector in 40 nm CMOS," in *IEEE Journal of Solid-State Circuits*, vol. 58, no. 5, pp. 1414-1424, May 2023, [[https://sci-net.xyz/10.1109/JSSC.2022.3212541](https://sci-net.xyz/10.1109/JSSC.2022.3212541)]
+>
+> Y. Jung, H. -J. Shin, J. Kim, S. Lee, J. -S. Park and K. Park, "22.3 A 28-Gb/s Receiver with Baud-Rate CDR Employing Integrated Pattern-Based Phase Detector Achieving ISI Invariant Phase Locking," *2025 IEEE Asian Solid-State Circuits Conference (A-SSCC)*, Daejeon, Korea, Republic of, 2025 [[https://sci-net.xyz/10.1109/A-SSCC67472.2025.11349543](https://sci-net.xyz/10.1109/A-SSCC67472.2025.11349543)]
+>
+> Avago Technologies, US8649476B2 Adjusting sampling phase in a baud-rate CDR using timing skew [[pdf](https://patentimages.storage.googleapis.com/03/d4/ec/906e619ce1d719/US8649476.pdf)]
+>
 > H. Zhang, B. Jiao, Y. Liao, and G. Zhang, "A Tutorial on PAM4 Signaling for 56G Serial Link,"  [[DesignCon  2016](https://www.xilinx.com/publications/events/designcon/2016/slides-pam4signalingfor56gserial-zhang-designcon.pdf)], [[DesignCon  2017](https://www.oldfriend.url.tw/article/IEEE_paper/PAM4/SLIDES_10_PAM4_Signaling_for_56G_Serial_Zhang_1_.pdf)]
+>
+> CC Chen, Why Can the DFE Weaken the CDR’s Timing Signal? [[https://youtu.be/fAqyPa-SvXQ](https://youtu.be/fAqyPa-SvXQ)]
 
 *TODO* &#128197;
+
+<span style="background-color:yellow">**baud-rate CDR and adaptive DFE interaction**</span>
+
+| Paper                | Technique                       | Objective                   |
+| -------------------- | ------------------------------- | --------------------------- |
+| Dokania, ISSCC 2015  | Scaled DFE tap injection        | Shift lock point            |
+| Shim, Access 2023    | Biased SS-MMSE state            | Eliminate dead zone         |
+| W. Jung, JSSC 2023   | Adjustable precursor            | Target vertical eye opening |
+| Y. Jung, A-SSCC 2025 | Statistically weighted patterns | ISI-invariant phase locking |
 
 ![image-20260315220455757](eq-cdr/image-20260315220455757.png)
 

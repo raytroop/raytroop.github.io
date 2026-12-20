@@ -3002,7 +3002,7 @@ JYJ
 06-05美国
 
 ---
-https://www.xiaohongshu.com/explore/6a1f712e000000002101bafd?xsec_token=CBYrTPs-Pqwa_zDMdbGafxaK7wP-lDQAQQ_k7Qc-eCSkw
+69 【假如当时接offer的时候all in MRVL - 葫芦狐狸糊涂 | 小红书 - 你的生活兴趣社区】 😆 zm4hp0v4ldn6ScW 😆 https://www.xiaohongshu.com/discovery/item/6a1f712e000000002101bafd?source=webshare&xhsshare=pc_web&xsec_token=CBYrTPs-Pqwa_zDMdbGafxaK7wP-lDQAQQ_k7Qc-eCSkw&xsec_source=pc_share
 ```
 
 
@@ -3043,6 +3043,27 @@ momo
 ---
 88 【脾气好但性格软弱会怎样 - 圣女果的救赎 | 小红书 - 你的生活兴趣社区】 😆 FhKjC7IA5hkL8r4 😆 https://www.xiaohongshu.com/discovery/item/6b1faed9000000000a03d970?source=webshare&xhsshare=pc_web&xsec_token=CBIQXvC-4qnKOl5w8yjHN0Pzob9EOBPXuorsNPhKl5x0c=&xsec_source=pc_share
 ```
+
+
+
+```
+
+哦豁、
+
+其实博主的意思就是，希望双方都能有点个人空间，因为博主是有朋友的，有时候也是会和朋友出去玩的，但对象没有任何社交，唯一的双人活动只有和博主两个人，这样一个人有社交一个人没设计就会很难受，有社交的那个就会被限制，因为对象会每时每刻希望是你俩在一起干嘛干嘛，但博主又很难做到，选择了一个就要放弃另一个（ps，我也是这样，所以我大概能get博主的意思）
+12-10江苏
+
+好喜欢我的菠萝饭
+作者
+
+哈哈哈，是这样的。其实我不太想和朋友断了联系，毕竟她们对我也挺好的，但是男朋友这样我又实在放心不下了：他一这么说，我就替他难受。我现在好纠结
+
+
+---
+85 【男朋友没什么朋友怎么办？ - 好喜欢我的菠萝饭 | 小红书 - 你的生活兴趣社区】 😆 X9kNWVIx7txCqLC 😆 https://www.xiaohongshu.com/discovery/item/6b180ce1000000002601107b?source=webshare&xhsshare=pc_web&xsec_token=CBq--od6NOEUFND4ALL5kgBZ8WsnB1iUVBguFIs2t--vk=&xsec_source=pc_share
+```
+
+
 
 
 

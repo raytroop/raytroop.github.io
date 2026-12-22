@@ -249,19 +249,6 @@ $P_i$:  programming input
 
 
 
----
-
-> Q. J. Gu and Z. Gao, "A CMOS High Speed Multi-Modulus Divider With Retiming for Jitter Suppression," in *IEEE Microwave and Wireless Components Letters*, vol. 23, no. 10, pp. 554-556, Oct. 2013, doi: 10.1109/LMWC.2013.2248080 [[https://www.ece.ucdavis.edu/hsics/wp-content/uploads/sites/4/2015/04/2013_A-CMOS-High-Speed-Multi-Modulus-Divider-With-Retiming-for-Jitter-Suppression.pdf](https://www.ece.ucdavis.edu/hsics/wp-content/uploads/sites/4/2015/04/2013_A-CMOS-High-Speed-Multi-Modulus-Divider-With-Retiming-for-Jitter-Suppression.pdf)]
-
-<span style="color:white; background-color:black">**Multi-Modulus Divider With Retiming**</span>
-
-![image-20260815214721784](divider/image-20260815214721784.png)
-
-<span style="background-color:yellow">***extra one cycle delay*** vs ***reducing accumulated noise*** from the last retiming DFF</span>
-
-![image-20260815221958790](divider/image-20260815221958790.png)
-
-
 
 ---
 
@@ -329,9 +316,29 @@ In Vaucher’s Fig. 4 $D_4=\mathrm{modin}\land Q_2$. **In steady state, $Q_2=0$ 
 
 ---
 
+> Q. J. Gu and Z. Gao, "A CMOS High Speed Multi-Modulus Divider With Retiming for Jitter Suppression," in *IEEE Microwave and Wireless Components Letters*, vol. 23, no. 10, pp. 554-556, Oct. 2013, doi: 10.1109/LMWC.2013.2248080 [[https://www.ece.ucdavis.edu/hsics/wp-content/uploads/sites/4/2015/04/2013_A-CMOS-High-Speed-Multi-Modulus-Divider-With-Retiming-for-Jitter-Suppression.pdf](https://www.ece.ucdavis.edu/hsics/wp-content/uploads/sites/4/2015/04/2013_A-CMOS-High-Speed-Multi-Modulus-Divider-With-Retiming-for-Jitter-Suppression.pdf)]
+
+<span style="color:white; background-color:black">**Multi-Modulus Divider With Retiming**</span>
+
+![image-20260815214721784](divider/image-20260815214721784.png)
+
+<span style="background-color:yellow">***extra one cycle delay*** vs ***reducing accumulated noise*** from the last retiming DFF</span>
+
+![image-20260815221958790](divider/image-20260815221958790.png)
+
+---
+
 > Y. Zhao, M. Forghani and B. Razavi, "A 20-GHz PLL With 20.9-fs Random Jitter," in IEEE Journal of Solid-State Circuits, vol. 58, no. 6, pp. 1597-1609, June 2023, doi: 10.1109/JSSC.2022.3225105 [[https://www.seas.ucla.edu/brweb/papers/Journals/Yu_JSSC_2023_20fs.pdf](https://www.seas.ucla.edu/brweb/papers/Journals/Yu_JSSC_2023_20fs.pdf)]
+>
+> Y. Zhao, "Low Jitter Techniques for High-Speed Phase-Locked Loops," Ph.D. dissertation, Dept. Elect. Comput. Eng., Univ. California, Los Angeles, Los Angeles, CA, USA, 2022. [[https://escholarship.org/content/qt4t69s8z1/qt4t69s8z1.pdf](https://escholarship.org/content/qt4t69s8z1/qt4t69s8z1.pdf)]
 
 <span style="color:white; background-color:black">Multi-Stage Flip-Flop Retiming for MMD</span>
+
+To alleviate retiming flipflop metastability, cascaded flipflop are used
+
+![image-20261222204306060](divider/image-20261222204306060.png)
+
+![image-20261222204529930](divider/image-20261222204529930.png)
 
 
 

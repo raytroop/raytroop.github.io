@@ -12,11 +12,23 @@ mathjax: true
 
 > Spectre Tech Tips: Spectre Assert and Design Check Overview [[https://community.cadence.com/cadence_blogs_8/b/cic/posts/spectre-tech-tips-spectre-assert-and-design-check-overview](https://community.cadence.com/cadence_blogs_8/b/cic/posts/spectre-tech-tips-spectre-assert-and-design-check-overview)]
 >
-> Static and Dynamic Checks (RAK)
+> Checks and Assertions (RAK),  Spectre Device Checks/Asserts (RAK), Static and Dynamic Checks (RAK)
 >
-> Spectre Device Checks/Asserts (RAK)
->
-> Checks and Assertions (RAK)
+> Introduction to Device Safe Operating Area (SOA) Circuit Conditions and Asserts Workshop Rapid Adoption Kit (RAK)
+
+![img](ade/8015.assert.png)
+
+![image-20261222211728656](ade/image-20261222211728656.png)
+
+```verilog
+check1 assert mod=nch_svt_mac expr="(V(g)-V(s))" message="Maximum voltage exceeded !!" min=-0.96 max=0.96
+check2 assert mod=nch_svt_mac expr="(V(g)-V(d))" message="Maximum voltage exceeded !!" min=-0.96 max=0.96
+check3 assert mod=nch_svt_mac expr="(V(g)-V(b))" message="Maximum voltage exceeded !!" min=-0.96 max=0.96
+check4 assert mod=nch_svt_mac expr="(V(d)-V(s))" message="Maximum voltage exceeded !!" min=-0.96 max=0.96
+check5 assert mod=nch_svt_mac expr="(V(b)-V(s))" message="Maximum voltage exceeded !!" min=-0.96 max=0.96
+check6 assert mod=nch_svt_mac expr="(V(b)-V(d))" message="Maximum voltage exceeded !!" min=-0.96 max=0.96
+```
+
 
 
 

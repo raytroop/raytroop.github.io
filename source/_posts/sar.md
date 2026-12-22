@@ -1095,6 +1095,8 @@ This confirms the earlier claim: a **floating capacitor** $C_C$ across $P$ and $
 
 ## SAR Logic with Shift Register
 
+> Bagheri, M. (2019). Design Techniques for High-Performance SAR A/D Converters. PhD thesis, University of Cambridge, Department of Engineering, Clare Hall College, July 2019, p. 70. [[https://api.repository.cam.ac.uk/server/api/core/bitstreams/4c406097-6066-4470-96a7-133d761a9674/content?utm_source=chatgpt.com#page=70](https://api.repository.cam.ac.uk/server/api/core/bitstreams/4c406097-6066-4470-96a7-133d761a9674/content?utm_source=chatgpt.com#page=70)]
+
 The SAR logic often consists of two sets of registers
 
 - First one is used to monitor the current conversion bit
@@ -1103,9 +1105,7 @@ The SAR logic often consists of two sets of registers
 ![image-20261217213056441](sar/image-20261217213056441.png)
 
 
-
-
-
+![syn-sar-logic](sar/syn-sar-logic.svg)
 
 
 

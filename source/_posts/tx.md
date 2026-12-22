@@ -228,6 +228,11 @@ Fig 9. works for D0–D2, but the D3 path races. So Fig. 9 is probably simplifie
 ![why-stagger.drawio](tx/why-stagger.drawio.svg)
 
 
+The 1-UI pulse must capture the latter half of the data eye to compensate for the delay mismatch between the data and clock paths
+
+![1UI_pulse_loc.drawio](tx/1UI_pulse_loc.drawio.svg)
+
+
 
 ## 1-UI Pulse Generator
 

@@ -31,6 +31,53 @@ check6 assert mod=nch_svt_mac expr="(V(b)-V(d))" message="Maximum voltage exceed
 
 
 
+```verilog
+* voltage assert.
+simulator lang=spice
+.model nmos nmos Level=49 vth0=0.5
+.model pmos pmos Level=49 vth0=-0.5
+.model diode1 diode CJO=20E-12
+
+simulator lang=spectre
+global 0 vdd
+parameters vdc=5
+include "./mos_bsim4.scs"
+subckt inv in out
+        MP1 (out in vdd vdd) pch w=4u l=45n
+        MN1 (out in 0 0) nch w=2u l=45n
+ends
+
+subckt buffer in out
+        X21 (in middle) inv
+        X22 (middle out) inv
+ends
+simulator lang=spice
+Vin in 0 pwl 0 0 1n 0 1.1n 5 50n 5 50.1n 0 50.2n -5 100n -5 100.1n 0
+R1 in  mid 0.1k
+simulator lang=spectre
+D1 0   mid diode1
+D2 mid vdd diode1
+C1  (mid 0) capacitor c=10f
+X2 mid out2 inv
+C2  (out2 0) capacitor c=10f
+I2 (out2 out3) buffer
+C3 (out3 0) capacitor c=10f
+MP1 (out out3 vdd vdd) pch w=4u l=45n
+MN1 (out out3 0 0) nch w=2u l=45n 
+C4 (out 0) capacitor c=10f
+
+V0 (vdd 0) vsource type=dc dc=vdc 
+
+vtg_range_invalid assert subs=[inv] mod=nch param=vgs min=-11 max=1.0 message="Maximum voltage exceeded !!" duration=0.1n
+cap_vtg assert dev=C1 param=V(1) min=-1 max=1 message="cap terminal voltage exceeded beyond +/-1V !!" duration=0.1n
+diode_vtg_assert assert mod=diode1 param=v min=-1 max=0.5 message="Maximum diode voltage exceeded - Improper bias - diode forward biased !!" duration=1n
+
+tran tran stop=120n errpreset=conservative method=gear2only annotate=steps
+assertOpts options checklimitdest=file
+save D2:all
+save I2.X21.MN1:vgs
+```
+
 
 
 ## export verilog model from virtuoso

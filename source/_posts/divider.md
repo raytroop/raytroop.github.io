@@ -327,6 +327,14 @@ In Vaucher’s Fig. 4 $D_4=\mathrm{modin}\land Q_2$. **In steady state, $Q_2=0$ 
 ![image-20261202223244168](divider/image-20261202223244168.png)
 
 
+---
+
+> Y. Zhao, M. Forghani and B. Razavi, "A 20-GHz PLL With 20.9-fs Random Jitter," in IEEE Journal of Solid-State Circuits, vol. 58, no. 6, pp. 1597-1609, June 2023, doi: 10.1109/JSSC.2022.3225105 [[https://www.seas.ucla.edu/brweb/papers/Journals/Yu_JSSC_2023_20fs.pdf](https://www.seas.ucla.edu/brweb/papers/Journals/Yu_JSSC_2023_20fs.pdf)]
+
+<span style="color:white; background-color:black">Multi-Stage Flip-Flop Retiming for MMD</span>
+
+
+
 
 ## divide by 1.5
 

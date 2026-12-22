@@ -11,6 +11,12 @@ mathjax: true
 ## Spectre Assert Checks
 
 > Spectre Tech Tips: Spectre Assert and Design Check Overview [[https://community.cadence.com/cadence_blogs_8/b/cic/posts/spectre-tech-tips-spectre-assert-and-design-check-overview](https://community.cadence.com/cadence_blogs_8/b/cic/posts/spectre-tech-tips-spectre-assert-and-design-check-overview)]
+>
+> Static and Dynamic Checks (RAK)
+>
+> Spectre Device Checks/Asserts (RAK)
+>
+> Checks and Assertions (RAK)
 
 
 

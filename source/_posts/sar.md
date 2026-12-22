@@ -1095,7 +1095,7 @@ This confirms the earlier claim: a **floating capacitor** $C_C$ across $P$ and $
 
 ## SAR Logic with Shift Register
 
-> Bagheri, M. (2019). Design Techniques for High-Performance SAR A/D Converters. PhD thesis, University of Cambridge, Department of Engineering, Clare Hall College, July 2019, p. 70. [[https://api.repository.cam.ac.uk/server/api/core/bitstreams/4c406097-6066-4470-96a7-133d761a9674/content?utm_source=chatgpt.com#page=70](https://api.repository.cam.ac.uk/server/api/core/bitstreams/4c406097-6066-4470-96a7-133d761a9674/content?utm_source=chatgpt.com#page=70)]
+> Bagheri, M. (2019). Design Techniques for High-Performance SAR A/D Converters [Apollo - University of Cambridge Repository]. [[https://doi.org/10.17863/CAM.58748](https://doi.org/10.17863/CAM.58748)]
 
 The SAR logic often consists of two sets of registers
 
@@ -1105,7 +1105,28 @@ The SAR logic often consists of two sets of registers
 ![image-20261217213056441](sar/image-20261217213056441.png)
 
 
+
+### synchronous SAR logic
+
+![image-20261222215209008](sar/image-20261222215209008.png)
+
+*trail & keep scheme*
+
 ![syn-sar-logic](sar/syn-sar-logic.svg)
+
+
+
+### asynchronous SAR Logic
+
+> M. van Elzakker, E. van Tuijl, P. Geraedts, D. Schinkel, E. Klumperink and B. Nauta, "A 1.9μW 4.4fJ/Conversion-step 10b 1MS/s Charge-Redistribution ADC," *2008 IEEE International Solid-State Circuits Conference - Digest of Technical Papers*, San Francisco, CA, USA, 2008, pp. 244-610 [[https://sci-hub.ru/10.1109/ISSCC.2008.4523148](https://sci-hub.ru/10.1109/ISSCC.2008.4523148)]
+>
+> P. Harpe, C. Zhou, X. Wang, G. Dolmans and H. de Groot, "A 30fJ/conversion-step 8b 0-to-10MS/s asynchronous SAR ADC in 90nm CMOS," *2010 IEEE International Solid-State Circuits Conference - (ISSCC)*, San Francisco, CA, USA, 2010, pp. 388-389 [[https://sci-hub.ru/10.1109/ISSCC.2010.5433967](https://sci-hub.ru/10.1109/ISSCC.2010.5433967)]
+>
+> P. Harpe, E. Cantatore and A. van Roermund, "A 10b/12b 40 kS/s SAR ADC With Data-Driven Noise Reduction Achieving up to 10.1b ENOB at 2.2 fJ/Conversion-Step," in *IEEE Journal of Solid-State Circuits*, vol. 48, no. 12, pp. 3011-3018, Dec. 2013 [[https://sci-hub.ru/10.1109/JSSC.2013.2278471](https://sci-hub.ru/10.1109/JSSC.2013.2278471)]
+
+![image-20261222215352241](sar/image-20261222215352241.png)
+
+
 
 
 
@@ -1114,7 +1135,7 @@ The SAR logic often consists of two sets of registers
 
 Andrea Baschirotto, ISSCC2009 T6: SAR ADCs
 
-Pieter Harpe, ISSCC 2016 Tutorial: "Basics of SAR ADCs Circuits & Architectures"
+Pieter Harpe, ISSCC 2016 T5: "Basics of SAR ADCs Circuits & Architectures"
 
 Yun Chiu, ISSCC2023 T3: "Fundamentals of Data Converters" [[https://personal.utdallas.edu/~yxc101000/courses/7327/handout/isscc2023_tutorial.pdf](https://personal.utdallas.edu/~yxc101000/courses/7327/handout/isscc2023_tutorial.pdf)]
 

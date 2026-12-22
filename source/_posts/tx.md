@@ -228,11 +228,6 @@ Fig 9. works for D0–D2, but the D3 path races. So Fig. 9 is probably simplifie
 ![why-stagger.drawio](tx/why-stagger.drawio.svg)
 
 
-The 1-UI pulse must capture the latter half of the data eye in design to compensate for the delay mismatch between the data and clock paths
-
-![1UI_pulse_loc.drawio](tx/1UI_pulse_loc.drawio.svg)
-
-
 
 ## 1-UI Pulse Generator
 
@@ -304,6 +299,14 @@ $\text{C4x}=1$ and $\text{C4X} + 90^\circ=0$ select the current transmission gat
 ![image-20260921231822433](tx/image-20260921231822433.png)
 
 ![image-20260921231842187](tx/image-20260921231842187.png)
+
+
+
+---
+
+<span style="background-color:yellow">The 1-UI pulse must capture the latter half of the data eye in design to compensate for the delay mismatch between the data and clock paths</span>
+
+![1UI_pulse_loc.drawio](tx/1UI_pulse_loc.drawio.svg)
 
 
 

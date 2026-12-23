@@ -352,10 +352,6 @@ sweep the setup time between ideal pulse input and clock, sample the output of S
 
 > N. G. Jayaraman, “High speed buffering for time-interleaved ADCs with reduced ISI and increased voltage gain,” WO Patent 2018164928 A1, Sep. 13, 2018. [Online]. Available: [[https://patents.google.com/patent/WO2018164928A1](https://patents.google.com/patent/WO2018164928A1)]
 >
-> T. Ali *et al*., "6.4 A 180mW 56Gb/s DSP-Based Transceiver for High Density IOs in Data Center Switches in 7nm FinFET Technology," *2019 IEEE International Solid-State Circuits Conference - (ISSCC)*, San Francisco, CA, USA, 2019, pp. 118-120 [[https://sci-hub.se/10.1109/ISSCC.2019.8662523](https://sci-hub.se/10.1109/ISSCC.2019.8662523)]
->
-> E. -H. Chen *et al*., "7.1 A 212.5Gb/s DSP-Based PAM-4 Transceiver with 50dB Loss Compensation for Large AI System Interconnects in 4nm FinFET," *2025 IEEE International Solid-State Circuits Conference (ISSCC)*, San Francisco, CA, USA, 2025, pp. 1-3, [[https://sci-net.xyz/10.1109/ISSCC49661.2025.10904601](https://sci-net.xyz/10.1109/ISSCC49661.2025.10904601)]
->
 > Y. Shifman, Y. Krupnik, U. Virobnik, A. Khairi, Y. Sanhedrai and A. Cohen, "A 1.64mW Differential Super Source-Follower Buffer with 9.7GHz BW and 43dB PSRR for Time-Interleaved ADC Applications in 10nm," *2019 IEEE Asian Solid-State Circuits Conference (A-SSCC)*, Macau, Macao, 2019 [[https://sci-hub.ru/10.1109/A-SSCC47793.2019.9056969](https://sci-hub.ru/10.1109/A-SSCC47793.2019.9056969)]
 
 
@@ -386,9 +382,15 @@ $$
 
 The front-end (Rank-1) tracking bandwidth scales linearly to approximately **twice** the sampling frequency
 
+![image-20261224001722887](hs-adc-serdes/image-20261224001722887.png)
+
+
+
 ---
 
-
+> T. Ali *et al*., "6.4 A 180mW 56Gb/s DSP-Based Transceiver for High Density IOs in Data Center Switches in 7nm FinFET Technology," *2019 IEEE International Solid-State Circuits Conference - (ISSCC)*, San Francisco, CA, USA, 2019, pp. 118-120 [[https://sci-hub.se/10.1109/ISSCC.2019.8662523](https://sci-hub.se/10.1109/ISSCC.2019.8662523)]
+>
+> E. -H. Chen *et al*., "7.1 A 212.5Gb/s DSP-Based PAM-4 Transceiver with 50dB Loss Compensation for Large AI System Interconnects in 4nm FinFET," *2025 IEEE International Solid-State Circuits Conference (ISSCC)*, San Francisco, CA, USA, 2025, pp. 1-3, [[https://sci-net.xyz/10.1109/ISSCC49661.2025.10904601](https://sci-net.xyz/10.1109/ISSCC49661.2025.10904601)]
 
 
 

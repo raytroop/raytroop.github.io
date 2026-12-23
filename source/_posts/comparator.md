@@ -194,6 +194,14 @@ here, fundamental frequency = fclk; integrated noise (0 ~ 0.5fclk)
 
 ---
 
+> Y. Duan, "Design Techniques for Ultra-High-Speed Time-Interleaved Analog-to-Digital Converters (ADCs)," Ph.D. dissertation, Dept. Elect. Eng. Comput. Sci., Univ. of California, Berkeley, Berkeley, CA, USA, 2015. [Online]. Available: [[https://www2.eecs.berkeley.edu/Pubs/TechRpts/2017/Archive/EECS-2017-10.pdf](https://www2.eecs.berkeley.edu/Pubs/TechRpts/2017/Archive/EECS-2017-10.pdf)]
+
+![image-20261223225122320](comparator/image-20261223225122320.png)
+
+
+
+---
+
 > Zhishuai Zhang. czy_lowNS_comp. 2026. Analog Canvas circuit revision 2365569f-0b63-417d-9c46-df8aa944c4e5. [[https://analog-canvas.tokenzhang.com/g/cmbb75na5q/r/2365569f-0b63-417d-9c46-df8aa944c4e5](https://analog-canvas.tokenzhang.com/g/cmbb75na5q/r/2365569f-0b63-417d-9c46-df8aa944c4e5)]
 
 ![fnred-comp](comparator/fnred-comp.svg)

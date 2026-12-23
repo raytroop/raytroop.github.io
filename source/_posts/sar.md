@@ -1122,7 +1122,7 @@ The SAR logic often consists of two sets of registers
 >
 > P. Harpe, C. Zhou, X. Wang, G. Dolmans and H. de Groot, "A 30fJ/conversion-step 8b 0-to-10MS/s asynchronous SAR ADC in 90nm CMOS," *2010 IEEE International Solid-State Circuits Conference - (ISSCC)*, San Francisco, CA, USA, 2010, pp. 388-389 [[https://sci-hub.ru/10.1109/ISSCC.2010.5433967](https://sci-hub.ru/10.1109/ISSCC.2010.5433967)]
 >
-> P. Harpe, E. Cantatore and A. van Roermund, "A 10b/12b 40 kS/s SAR ADC With Data-Driven Noise Reduction Achieving up to 10.1b ENOB at 2.2 fJ/Conversion-Step," in *IEEE Journal of Solid-State Circuits*, vol. 48, no. 12, pp. 3011-3018, Dec. 2013 [[https://sci-hub.ru/10.1109/JSSC.2013.2278471](https://sci-hub.ru/10.1109/JSSC.2013.2278471)]
+> —, "A 10b/12b 40 kS/s SAR ADC With Data-Driven Noise Reduction Achieving up to 10.1b ENOB at 2.2 fJ/Conversion-Step," in *IEEE Journal of Solid-State Circuits*, vol. 48, no. 12, pp. 3011-3018, Dec. 2013 [[https://sci-hub.ru/10.1109/JSSC.2013.2278471](https://sci-hub.ru/10.1109/JSSC.2013.2278471)]
 
 ![image-20261222215352241](sar/image-20261222215352241.png)
 

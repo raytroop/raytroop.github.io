@@ -54,6 +54,18 @@ $$
 
 
 
+### Noise Filtering using Integrators
+
+> F. van der Goes *et al*., "11.4 A 1.5mW 68dB SNDR 80MS/s 2× interleaved SAR-assisted pipelined ADC in 28nm CMOS," *2014 IEEE International Solid-State Circuits Conference Digest of Technical Papers (ISSCC)*, San Francisco, CA, USA, 2014, pp. 200-201 [[https://sci-hub.ru/10.1109/ISSCC.2014.6757399](https://sci-hub.ru/10.1109/ISSCC.2014.6757399)]
+>
+> —, "A 1.5 mW 68 dB SNDR 80 Ms/s 2 × Interleaved Pipelined SAR ADC in 28 nm CMOS," in *IEEE Journal of Solid-State Circuits*, vol. 49, no. 12, pp. 2835-2845, Dec. 2014 [[https://sci-hub.ru/10.1109/JSSC.2014.2361774](https://sci-hub.ru/10.1109/JSSC.2014.2361774)]
+
+![image-20261223220708090](comparator/image-20261223220708090.png)
+
+![image-20261223220820157](comparator/image-20261223220820157.png)
+
+
+
 
 
 ## Noise Simulation
@@ -168,6 +180,25 @@ here, fundamental frequency = fclk; integrated noise (0 ~ 0.5fclk)
 ![image-20260906141852047](comparator/image-20260906141852047.png)
 
 
+
+## Switched biasing technique
+
+> E. A. M. Klumperink, S. L. J. Gierkink, A. P. van der Wel and B. Nauta, "Reducing MOSFET 1/f noise and power consumption by switched biasing," in *IEEE Journal of Solid-State Circuits*, vol. 35, no. 7, pp. 994-1001, July 2000 [[https://sci-hub.ru/10.1109/4.848208](https://sci-hub.ru/10.1109/4.848208)]
+>
+> S. P. Astgimath, “A low noise, low power dynamic amplifier with common mode detect and a low power, low noise comparator for pipelined SAR-ADC,” M.S. thesis, Delft Univ. Technol., Delft, The Netherlands, Aug. 2012. [Online]. Available: [[TU Delft Repository](https://resolver.tudelft.nl/uuid:92f240dd-67ec-4f61-9210-4763d7b8a90a)]
+>
+
+<span style="background-color:yellow">Cycling a MOS transistor between **strong inversion** and **accumulation** reduces its **flicker noise**</span>
+
+![image-20261223221941937](comparator/image-20261223221941937.png)
+
+---
+
+> Zhishuai Zhang. czy_lowNS_comp. 2026. Analog Canvas circuit revision 2365569f-0b63-417d-9c46-df8aa944c4e5. [[https://analog-canvas.tokenzhang.com/g/cmbb75na5q/r/2365569f-0b63-417d-9c46-df8aa944c4e5](https://analog-canvas.tokenzhang.com/g/cmbb75na5q/r/2365569f-0b63-417d-9c46-df8aa944c4e5)]
+
+![fnred-comp](comparator/fnred-comp.svg)
+
+**$V_{DS}=0$ alone does not guarantee flicker-noise reduction.** Driving $V_{GS}$ sufficiently below threshold is the key feature here
 
 
 

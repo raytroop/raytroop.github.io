@@ -325,6 +325,8 @@ The qualification is that this compares their **instantaneous currents during re
 
 > K. Sun, G. Wang, Q. Zhang, S. Elahmadi and P. Gui, "A 56-GS/s 8-bit Time-Interleaved ADC With ENOB and BW Enhancement Techniques in 28-nm CMOS," in IEEE Journal of Solid-State Circuits, vol. 54, no. 3, pp. 821-833, March 2019 [[https://sci-hub.ru/10.1109/JSSC.2018.2884352](https://sci-hub.ru/10.1109/JSSC.2018.2884352)]
 >
+> Y. Krupnik et al., "112 Gb/s PAM4 ADC Based SERDES Receiver for Long-Reach Channels in 10nm Process," 2019 Symposium on VLSI Circuits, Kyoto, Japan, 2019, pp. C266-C267 [[https://sci-hub.st/10.23919/VLSIC.2019.8778136](https://sci-hub.st/10.23919/VLSIC.2019.8778136)]
+>
 > Y. Shifman, Y. Krupnik, U. Virobnik, A. Khairi, Y. Sanhedrai and A. Cohen, "A 1.64mW Differential Super Source-Follower Buffer with 9.7GHz BW and 43dB PSRR for Time-Interleaved ADC Applications in 10nm," *2019 IEEE Asian Solid-State Circuits Conference (A-SSCC)*, Macau, Macao, 2019 [[https://sci-hub.ru/10.1109/A-SSCC47793.2019.9056969](https://sci-hub.ru/10.1109/A-SSCC47793.2019.9056969)]
 >
 > Y. Krupnik *et al*., "112-Gb/s PAM4 ADC-Based SERDES Receiver With Resonant AFE for Long-Reach Channels," in *IEEE Journal of Solid-State Circuits*, vol. 55, no. 4, pp. 1077-1085, April 2020 [[https://sci-hub.ru/10.1109/JSSC.2019.2959511](https://sci-hub.ru/10.1109/JSSC.2019.2959511)]
@@ -333,7 +335,7 @@ The qualification is that this compares their **instantaneous currents during re
 
 ![image-20261224000735234](hs-adc-serdes/image-20261224000735234.png)
 
-### SFE Pulse Response
+### Extracting SFE Pulse Response
 
 > Y. Frans, "ADC-based Wireline Transceiver," *2019 IEEE Custom Integrated Circuits Conference (CICC)*, Austin, TX, USA, 2019, pp. 1-89 [[https://sci-hub.jp/10.1109/CICC.2019.8780306](https://sci-hub.jp/10.1109/CICC.2019.8780306)]
 >
@@ -358,10 +360,10 @@ sweep the setup time between ideal pulse input and clock, sample the output of S
 
 ![image-20261110231036441](hs-adc-serdes/image-20261110231036441.png)
 
-By charge conservation at the input of this buffer
+By charge conservation at the input of this buffer, voltage error on the buffer’s output with its gain is approximately *1*
 
 $$
-V_iC_i + \Delta V_{b1}C_{PAR} = V_{bo}C_i \qquad \Longrightarrow \qquad V_{bo} = V_i + \color{blue}\Delta V_{b1}\frac{C_{PAR}}{C_i}
+V_iC_i + \Delta V_{b1}C_{PAR} = V_{io}C_i \qquad \Longrightarrow \qquad V_{io} = V_i + \color{blue}\Delta V_{b1}\frac{C_{PAR}}{C_i}
 $$
 
 i.e.

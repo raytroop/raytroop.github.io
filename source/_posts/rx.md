@@ -261,6 +261,40 @@ $$
 
 
 
+## input termination
+
+> 7.0-1.0-PUB — PCI Express® Base Specification Revision 7.0
+>
+> dwc_pcie7phy_tsmc3pff_x4ns_databook.pdf PHY Version: 1.05a February 23, 2026 [[https://bbs.eetop.cn/thread-1004193-1-1.html](https://bbs.eetop.cn/thread-1004193-1-1.html)]
+>
+> Mike Dudek Marvell, *Differential-mode to Common-mode and Common-mode to Differential-mode reflection specifications* [[https://www.ieee802.org/3/dj/public/25_07/dudek_3dj_01_2507.pdf](https://www.ieee802.org/3/dj/public/25_07/dudek_3dj_01_2507.pdf)]
+>
+> Ali Ghiasi Ghiasi Quantum LLC, *Differential, Conversion, and Common Mode Return Losses* [[https://www.ieee802.org/3/ck/public/20_07/ghiasi_3ck_03a_0720.pdf](https://www.ieee802.org/3/ck/public/20_07/ghiasi_3ck_03a_0720.pdf)]
+
+
+
+![image-20261224214917365](rx/image-20261224214917365.png)
+
+![image-20261224214403186](rx/image-20261224214403186.png)
+
+The bypass capacitor provide a low-impedance path to ground for common-mode noise and the AC component of the signal in the presence of skew
+
+<span style="background-color:yellow">Moreover, the bypass capacitor is essential to improve $S_{CC11}$</span>
+
+
+
+---
+
+> Differential Termination by Dr. Howard Johnson. First printed in EDN magazine, July 5, 2000 [[https://www.sigcon.com/Pubs/edn/DifferentialTermination.htm](https://www.sigcon.com/Pubs/edn/DifferentialTermination.htm)]
+
+![Common-mode termination applied to a differential pair](rx/DifTermFig1.gif)
+
+The **single-resistor scheme (a single 120-Ω resistor across the two lines)** terminates all differential-mode signals into an impedance of 120 Ω but **provides no termination for common-mode signals**.
+
+The difference between these two styles matters only if a common-mode signal is present. 
+
+
+
 ## reference
 
 T. Chan Carusone, T. O. Dickson, S. Palermo, S. Shekhar and M. Mansuri, "Modern Wireline Transceivers," in *IEEE Journal of Solid-State Circuits*, vol. 61, no. 2, pp. 395-422, Feb. 2026 [[https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=11311714](https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=11311714)]

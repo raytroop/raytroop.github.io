@@ -325,26 +325,45 @@ The qualification is that this compares their **instantaneous currents during re
 
 > K. Sun, G. Wang, Q. Zhang, S. Elahmadi and P. Gui, "A 56-GS/s 8-bit Time-Interleaved ADC With ENOB and BW Enhancement Techniques in 28-nm CMOS," in IEEE Journal of Solid-State Circuits, vol. 54, no. 3, pp. 821-833, March 2019 [[https://sci-hub.ru/10.1109/JSSC.2018.2884352](https://sci-hub.ru/10.1109/JSSC.2018.2884352)]
 >
-> Y. Krupnik et al., "112 Gb/s PAM4 ADC Based SERDES Receiver for Long-Reach Channels in 10nm Process," 2019 Symposium on VLSI Circuits, Kyoto, Japan, 2019, pp. C266-C267 [[https://sci-hub.st/10.23919/VLSIC.2019.8778136](https://sci-hub.st/10.23919/VLSIC.2019.8778136)]
->
 > Y. Shifman, Y. Krupnik, U. Virobnik, A. Khairi, Y. Sanhedrai and A. Cohen, "A 1.64mW Differential Super Source-Follower Buffer with 9.7GHz BW and 43dB PSRR for Time-Interleaved ADC Applications in 10nm," *2019 IEEE Asian Solid-State Circuits Conference (A-SSCC)*, Macau, Macao, 2019 [[https://sci-hub.ru/10.1109/A-SSCC47793.2019.9056969](https://sci-hub.ru/10.1109/A-SSCC47793.2019.9056969)]
 >
-> Y. Krupnik *et al*., "112-Gb/s PAM4 ADC-Based SERDES Receiver With Resonant AFE for Long-Reach Channels," in *IEEE Journal of Solid-State Circuits*, vol. 55, no. 4, pp. 1077-1085, April 2020 [[https://sci-hub.ru/10.1109/JSSC.2019.2959511](https://sci-hub.ru/10.1109/JSSC.2019.2959511)]
->
 > G. Li *et al*., "18.1 A 600Gb/s DP-QAM64 Coherent Optical Transceiver Frontend with 4x105GS/s 8b ADC/DAC in 16nm CMOS," *2024 IEEE International Solid-State Circuits Conference (ISSCC)*, San Francisco, CA, USA, 2024, pp. 338-340 [[https://sci-net.xyz/10.1109/ISSCC49657.2024.10454499](https://sci-net.xyz/10.1109/ISSCC49657.2024.10454499)]
+>
+> J. Im *et al*., "6.1 A 112Gb/s PAM-4 Long-Reach Wireline Transceiver Using a 36-Way Time-Interleaved SAR-ADC and Inverter-Based RX Analog Front-End in 7nm FinFET," *2020 IEEE International Solid-State Circuits Conference - (ISSCC)*, San Francisco, CA, USA, 2020, pp. 116-118 [[https://sci-hub.ru/10.1109/ISSCC19947.2020.9063081](https://sci-hub.ru/10.1109/ISSCC19947.2020.9063081)]
+>
+> —, "A 112-Gb/s PAM-4 Long-Reach Wireline Transceiver Using a 36-Way Time-Interleaved SAR ADC and Inverter-Based RX Analog Front-End in 7-nm FinFET," in IEEE Journal of Solid-State Circuits, vol. 56, no. 1, pp. 7-18, Jan. 2021 [[https://sci-hub.ru/10.1109/JSSC.2020.3024261](https://sci-hub.ru/10.1109/JSSC.2020.3024261)]
 
-![image-20261224000735234](hs-adc-serdes/image-20261224000735234.png)
 
-### Extracting SFE Pulse Response
+
+![image-20261224222216284](hs-adc-serdes/image-20261224222216284.png)
+
+
+
+![image-20261025121943854](hs-adc-serdes/image-20261025121943854.png)
+
+The front-end (Rank-1) tracking bandwidth scales linearly to approximately **twice** the sampling frequency
+
+
+
+
+
+### SFE Pulse Response
 
 > Y. Frans, "ADC-based Wireline Transceiver," *2019 IEEE Custom Integrated Circuits Conference (CICC)*, Austin, TX, USA, 2019, pp. 1-89 [[https://sci-hub.jp/10.1109/CICC.2019.8780306](https://sci-hub.jp/10.1109/CICC.2019.8780306)]
->
 
-![image-20250107234500537](hs-adc-serdes/image-20250107234500537.png)
+Abstract sampling front using pulse response, which is useful for system-level link modeling
 
-sweep the setup time between ideal pulse input and clock, sample the output of SFE at falling edge
+![image-20261224225107029](hs-adc-serdes/image-20261224225107029.png)
 
 
+
+![image-20261224224209311](hs-adc-serdes/image-20261224224209311.png)
+
+
+
+
+
+---
 
 
 
@@ -356,55 +375,58 @@ sweep the setup time between ideal pulse input and clock, sample the output of S
 >
 > Y. Shifman, Y. Krupnik, U. Virobnik, A. Khairi, Y. Sanhedrai and A. Cohen, "A 1.64mW Differential Super Source-Follower Buffer with 9.7GHz BW and 43dB PSRR for Time-Interleaved ADC Applications in 10nm," *2019 IEEE Asian Solid-State Circuits Conference (A-SSCC)*, Macau, Macao, 2019 [[https://sci-hub.ru/10.1109/A-SSCC47793.2019.9056969](https://sci-hub.ru/10.1109/A-SSCC47793.2019.9056969)]
 
+<span style="color:white; background-color:black">**ISI due to input to output capacitance**</span>
 
+![image-20261224231057547](hs-adc-serdes/image-20261224231057547.png)
 
-![image-20261110231036441](hs-adc-serdes/image-20261110231036441.png)
-
-By charge conservation at the input of this buffer, voltage error on the buffer’s output with its gain is approximately *1*
+The voltage error on the buffer's output with its gain is approximately *1* and using charge conservation at the input of this buffer
 
 $$
 V_iC_i + \Delta V_{b1}C_{PAR} = V_{io}C_i \qquad \Longrightarrow \qquad V_{io} = V_i + \color{blue}\Delta V_{b1}\frac{C_{PAR}}{C_i}
 $$
 
 i.e.
-
 $$
 \varepsilon_\text{symbol8} = \Delta V_{b1}\frac{C_{PAR}}{C_i}
 $$
 
+![image-20261028211316651](hs-adc-serdes/image-20261028211316651.png)
 
+<span style="background-color:yellow">Cross-connection capacitor Cgsx and Cgdx</span>
 
----
-
-> J. Im *et al*., "6.1 A 112Gb/s PAM-4 Long-Reach Wireline Transceiver Using a 36-Way Time-Interleaved SAR-ADC and Inverter-Based RX Analog Front-End in 7nm FinFET," *2020 IEEE International Solid-State Circuits Conference - (ISSCC)*, San Francisco, CA, USA, 2020, pp. 116-118 [[https://sci-hub.ru/10.1109/ISSCC19947.2020.9063081](https://sci-hub.ru/10.1109/ISSCC19947.2020.9063081)]
->
-> —, "A 112-Gb/s PAM-4 Long-Reach Wireline Transceiver Using a 36-Way Time-Interleaved SAR ADC and Inverter-Based RX Analog Front-End in 7-nm FinFET," in IEEE Journal of Solid-State Circuits, vol. 56, no. 1, pp. 7-18, Jan. 2021 [[https://sci-hub.ru/10.1109/JSSC.2020.3024261](https://sci-hub.ru/10.1109/JSSC.2020.3024261)]
-
-![image-20261025121943854](hs-adc-serdes/image-20261025121943854.png)
-
-The front-end (Rank-1) tracking bandwidth scales linearly to approximately **twice** the sampling frequency
-
-![image-20261224001722887](hs-adc-serdes/image-20261224001722887.png)
+![image-20261224231902821](hs-adc-serdes/image-20261224231902821.png)
 
 
 
 ---
 
-> T. Ali *et al*., "6.4 A 180mW 56Gb/s DSP-Based Transceiver for High Density IOs in Data Center Switches in 7nm FinFET Technology," *2019 IEEE International Solid-State Circuits Conference - (ISSCC)*, San Francisco, CA, USA, 2019, pp. 118-120 [[https://sci-hub.se/10.1109/ISSCC.2019.8662523](https://sci-hub.se/10.1109/ISSCC.2019.8662523)]
+> Y. Krupnik et al., "112 Gb/s PAM4 ADC Based SERDES Receiver for Long-Reach Channels in 10nm Process," 2019 Symposium on VLSI Circuits, Kyoto, Japan, 2019, pp. C266-C267 [[https://sci-hub.st/10.23919/VLSIC.2019.8778136](https://sci-hub.st/10.23919/VLSIC.2019.8778136)]
 >
+> —, "112-Gb/s PAM4 ADC-Based SERDES Receiver With Resonant AFE for Long-Reach Channels," in *IEEE Journal of Solid-State Circuits*, vol. 55, no. 4, pp. 1077-1085, April 2020 [[https://sci-hub.ru/10.1109/JSSC.2019.2959511](https://sci-hub.ru/10.1109/JSSC.2019.2959511)]
+
+<span style="color:white; background-color:black">**ISI due to BW limitation**</span>
+
+2nd stage of sampling switches TH<sub>2</sub>
+
+![image-20261224232841880](hs-adc-serdes/image-20261224232841880.png)
+
+
+
+---
+
 > E. -H. Chen *et al*., "7.1 A 212.5Gb/s DSP-Based PAM-4 Transceiver with 50dB Loss Compensation for Large AI System Interconnects in 4nm FinFET," *2025 IEEE International Solid-State Circuits Conference (ISSCC)*, San Francisco, CA, USA, 2025, pp. 1-3, [[https://sci-net.xyz/10.1109/ISSCC49661.2025.10904601](https://sci-net.xyz/10.1109/ISSCC49661.2025.10904601)]
 
 
 
-![image-20261029000508257](hs-adc-serdes/image-20261029000508257.png)
-
-![image-20261029005134950](hs-adc-serdes/image-20261029005134950.png)
-
-![image-20261029005414797](hs-adc-serdes/image-20261029005414797.png)
 
 
 
-![image-20261028211316651](hs-adc-serdes/image-20261028211316651.png)
+
+![image-20261224231518969](hs-adc-serdes/image-20261224231518969.png)
+
+<span style="background-color:yellow">*Periodic AC gain (PAC)* & *dip*</span>
+
+![image-20261224231428576](hs-adc-serdes/image-20261224231428576.png)
 
 
 
@@ -457,6 +479,16 @@ $$
 
 
 
+### C<sub>DAC</sub> Reset
+
+> T. Ali *et al*., "6.4 A 180mW 56Gb/s DSP-Based Transceiver for High Density IOs in Data Center Switches in 7nm FinFET Technology," *2019 IEEE International Solid-State Circuits Conference - (ISSCC)*, San Francisco, CA, USA, 2019, pp. 118-120 [[https://sci-hub.ru/10.1109/ISSCC.2019.8662523](https://sci-hub.ru/10.1109/ISSCC.2019.8662523)]
+
+![image-20261029000508257](hs-adc-serdes/image-20261029000508257.png)
+
+<span style="background-color:yellow">**Reset C<sub>DAC</sub> before sampling**</span>
+
+![image-20261029002053008](hs-adc-serdes/image-20261029002053008.png)
+
 
 
 ### PVT-insensitive biasing
@@ -469,13 +501,55 @@ $$
 
 
 
+## Conversion speed detector
+
+> T. Ali *et al*., "6.4 A 180mW 56Gb/s DSP-Based Transceiver for High Density IOs in Data Center Switches in 7nm FinFET Technology," *2019 IEEE International Solid-State Circuits Conference - (ISSCC)*, San Francisco, CA, USA, 2019, pp. 118-120 [[https://sci-hub.ru/10.1109/ISSCC.2019.8662523](https://sci-hub.ru/10.1109/ISSCC.2019.8662523)]
+
+![image-20261225001310584](hs-adc-serdes/image-20261225001310584.png)
+
+![image-20261225001459934](hs-adc-serdes/image-20261225001459934.png)
+
+| Signal       | Meaning                                                      |
+| ------------ | ------------------------------------------------------------ |
+| `LSB_finish` | LSB conversion completion flag, equivalent to `conversion_done` |
+| `LSB_FD`     | Delayed version of `LSB_finish`, likely **LSB Finish Delayed** |
+| $T_D$        | Intentional delay representing the desired timing margin     |
+
+Define the available timing margin as
+
+$$
+T_{\mathrm{margin}} =t_{\mathrm{clk,next}}-t_{\mathrm{finish}}
+$$
+
+Then, ideally,
+
+$$
+\boxed{ \mathrm{LSB\_FD}_{\mathrm{sampled}}= \begin{cases} 1,&T_{\mathrm{margin}}>T_D\\ 0,&T_{\mathrm{margin}}<T_D \end{cases}}
+$$
+
+In the illustrated waveform, `LSB_FD` is sampled as **1**, indicating sufficient timing margin.
+
+<span style="color:blue">Introducing $T_D$ allows the detector to determine whether conversion has completed **with sufficient timing margin**</span>
+
+Since comparator decision time varies with input voltage difference and noise, the calibration logic collects statistics over multiple conversions.
+
+$$
+P=\Pr\left(T_{\mathrm{margin}}>T_D\right)
+$$
+
+| Probability          | Interpretation             | Calibration action      |
+| -------------------- | -------------------------- | ----------------------- |
+| $P>75\%$           | Excessive timing margin    | Decrease tail PMOS size |
+| $25\%\le P\le75\%$ | Acceptable timing margin   | Retain current size     |
+| $P<25\%$           | Insufficient timing margin | Increase tail PMOS size |
+
 
 
 ## reference
 
 Samuel Palermo, ISSCC 2018 T10: ADC-Based Serial Links: Design and Analysis
 
-Yohan Frans, CICC2019 ES3-3- "ADC-based Wireline Transceivers" [[https://sci-hub.jp/10.1109/CICC.2019.8780306](https://sci-hub.jp/10.1109/CICC.2019.8780306)]
+Yohan Frans, CICC2019 ES3-3- "ADC-based Wireline Transceivers" [[https://sci-hub.ru/10.1109/CICC.2019.8780306](https://sci-hub.ru/10.1109/CICC.2019.8780306)]
 
 Nhat Nguyen and Masum Hossain, ISSCC 2021 Forum *F6.7: 112Gb/s-and-Beyond Long-Reach and Short-Reach Electrical Interfaces*
 

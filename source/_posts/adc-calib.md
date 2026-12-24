@@ -82,6 +82,16 @@ For Scherier FoM (DR, SNDR)
 
 ![image-20250825152414651](adc-calib/image-20250825152414651.png)
 
+
+
+## Gain Calibration
+
+> T. Ali *et al*., "6.4 A 180mW 56Gb/s DSP-Based Transceiver for High Density IOs in Data Center Switches in 7nm FinFET Technology," *2019 IEEE International Solid-State Circuits Conference - (ISSCC)*, San Francisco, CA, USA, 2019, pp. 118-120 [[https://sci-hub.ru/10.1109/ISSCC.2019.8662523](https://sci-hub.ru/10.1109/ISSCC.2019.8662523)]
+
+![image-20261225000535252](adc-calib/image-20261225000535252.png)
+
+
+
 ##  Offset Calibration
 
 **measured** in **digital** domain: **long-term averages** of ADC out

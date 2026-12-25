@@ -341,7 +341,7 @@ The qualification is that this compares their **instantaneous currents during re
 
 ![image-20261025121943854](hs-adc-serdes/image-20261025121943854.png)
 
-The front-end (Rank-1) tracking bandwidth scales linearly to approximately **twice** the sampling frequency
+<span style="color:blue">The front-end (Rank-1) tracking bandwidth scales linearly to approximately **twice** the sampling frequency</span>
 
 
 
@@ -349,7 +349,7 @@ The front-end (Rank-1) tracking bandwidth scales linearly to approximately **twi
 
 ### SFE Pulse Response
 
-> Y. Frans, "ADC-based Wireline Transceiver," *2019 IEEE Custom Integrated Circuits Conference (CICC)*, Austin, TX, USA, 2019, pp. 1-89 [[https://sci-hub.jp/10.1109/CICC.2019.8780306](https://sci-hub.jp/10.1109/CICC.2019.8780306)]
+> Y. Frans, "ADC-based Wireline Transceiver," *2019 IEEE Custom Integrated Circuits Conference (CICC)*, Austin, TX, USA, 2019, pp. 1-89 [[https://sci-hub.ru/10.1109/CICC.2019.8780306](https://sci-hub.ru/10.1109/CICC.2019.8780306)]
 
 Abstract sampling front using pulse response, which is useful for system-level link modeling
 
@@ -359,15 +359,22 @@ Abstract sampling front using pulse response, which is useful for system-level l
 
 ![image-20261224224209311](hs-adc-serdes/image-20261224224209311.png)
 
+<span style="background-color:yellow">transient simulation: ideal pulse input, sweep sampling clock phase</span>
 
-
-
+sweeping the relative timing between a 1-UI input pulse and the sampling clock
 
 ---
 
-ISI happens after $N$-symbol in a $N$-way interleaving T/H system
+<span style="color:blue">ISI happens after $N$-symbol in a $N$-way interleaving T/H system</span>
 
 ![TH1_ISI.drawio](hs-adc-serdes/TH1_ISI.drawio.svg)
+
+![image-20261225212352581](hs-adc-serdes/image-20261225212352581.png)
+
+sampling hold state value just before next track pulse
+
+![image-20261225212159768](hs-adc-serdes/image-20261225212159768.png)
+
 
 
 ### T/H BW & ISI
@@ -417,12 +424,6 @@ $$
 ---
 
 > E. -H. Chen *et al*., "7.1 A 212.5Gb/s DSP-Based PAM-4 Transceiver with 50dB Loss Compensation for Large AI System Interconnects in 4nm FinFET," *2025 IEEE International Solid-State Circuits Conference (ISSCC)*, San Francisco, CA, USA, 2025, pp. 1-3, [[https://sci-net.xyz/10.1109/ISSCC49661.2025.10904601](https://sci-net.xyz/10.1109/ISSCC49661.2025.10904601)]
-
-
-
-
-
-
 
 ![image-20261224231518969](hs-adc-serdes/image-20261224231518969.png)
 

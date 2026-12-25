@@ -112,6 +112,14 @@ For comparison, backward noise arrives at $x/v+x/v=2x/v$, so <span style="backgr
 
 
 
+---
+
+
+
+![image-20261226000711949](xtalk/image-20261226000711949.png)
+
+
+
 ## Wavelength vs. Frequency
 
 > Ali Sheikholeslami, ESSERC 2026 Circuit Insights: *Fundamentals of Circuit Design at High Frequencies*
@@ -272,32 +280,12 @@ C = (gamma_ftarget/Zline_ftarget).imag / omega
 
 
 
-## Decoupling Capacitor
-
-![image-20250705175343498](xtalk/image-20250705175343498-1751987296814-46.png)
-
-![image-20260125205518872](xtalk/image-20260125205518872.png)
-
-![image-20260125205941736](xtalk/image-20260125205941736.png)
-
-![image-20260125211108504](xtalk/image-20260125211108504.png)
-
 ## Grounding
 
 
 > Chapter 11 Layout and grounding [[http://ieb-srv1.upc.es/gieb/tecniques/doc/EMC/pdfs/ScienceDirect_articles_27Jul2018_12-16-10.699/Chapter-11---Layout-and-grounding_2007_EMC-for-Product-Designers.pdf](http://ieb-srv1.upc.es/gieb/tecniques/doc/EMC/pdfs/ScienceDirect_articles_27Jul2018_12-16-10.699/Chapter-11---Layout-and-grounding_2007_EMC-for-Product-Designers.pdf)]
 
 *TODO* 
-
-
-
-## 90<sup>o</sup> Turns
-
-> Mohammad Abu Khater, ISCAS2019 tutorial: High-Performance Printed Circuit Boards (PCBs)
->
-> Eric Bogatin, Should You Avoid 90-Degree Corners in PCB Traces? [[https://www.quilter.ai/blog/90-degree-corners-pcb-traces](https://www.quilter.ai/blog/90-degree-corners-pcb-traces)]
-
-![image-20260923225838811](xtalk/image-20260923225838811.png)
 
 
 

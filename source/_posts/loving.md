@@ -743,6 +743,17 @@ CPTSD幸存者成年并离开创伤性家庭后往往没有意识到自己的思
 
 
 ```
+"To say 'I love you' one must know first how to say the 'I'."
+
+为了说'我爱你’，一个人必须先知道如何说'我”
+
+---
+《源泉》安·兰德
+```
+
+
+
+```
 But you have to have absolute confidence. Keep right on going, and nothing will happen. 
 
 — Richard Feynman

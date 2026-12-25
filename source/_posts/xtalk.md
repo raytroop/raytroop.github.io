@@ -114,7 +114,7 @@ For comparison, backward noise arrives at $x/v+x/v=2x/v$, so <span style="backgr
 
 ---
 
-
+> DesignWare Cores SERDES PCB and Packaging Design Guide Application Note, 2021 [[https://bbs.eetop.cn/thread-932165-1-1.html](https://bbs.eetop.cn/thread-932165-1-1.html)]
 
 ![image-20261226000711949](xtalk/image-20261226000711949.png)
 

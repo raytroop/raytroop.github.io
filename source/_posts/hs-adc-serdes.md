@@ -365,8 +365,9 @@ Abstract sampling front using pulse response, which is useful for system-level l
 
 ---
 
+ISI happens after $N$-symbol in a $N$-way interleaving T/H system
 
-
+![TH1_ISI.drawio](hs-adc-serdes/TH1_ISI.drawio.svg)
 
 
 ### T/H BW & ISI
@@ -411,6 +412,7 @@ $$
 ![image-20261224232841880](hs-adc-serdes/image-20261224232841880.png)
 
 
+<span style="color:blue">Maybe, Reset CDAC before sampling help Reduce the slewing time & memory effect</span>
 
 ---
 

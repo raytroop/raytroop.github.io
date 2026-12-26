@@ -72,6 +72,20 @@ flowchart LR
 
 ```
 
+## Ferrite Beads
+
+> Basic Characteristics of Ferrite Beads and Inductors and Noise Countermeasures Using Them [[https://techweb.rohm.com/product/circuit-design/nowisee/8138/](https://techweb.rohm.com/product/circuit-design/nowisee/8138/)]
+>
+> AN-1368: Ferrite Bead Demystified [[https://www.analog.com/en/resources/app-notes/an-1368.html](https://www.analog.com/en/resources/app-notes/an-1368.html)]
+>
+> Zachariah Peterson |  Created: June 29, 2017  |  Updated: July 16, 2025, *How Do Ferrite Beads Work and How Do You Choose the Right One?* [[https://resources.altium.com/p/how-do-ferrite-beads-work-and-how-do-you-choose-right-one](https://resources.altium.com/p/how-do-ferrite-beads-work-and-how-do-you-choose-right-one)]
+
+A ferrite bead is preferred over a standard inductor for noise suppression because it turns high-frequency noise into heat rather than storing and reflecting it, which prevents circuit ringing and resonance
+
+
+![how-do-ferrite-beads-work-and-how-do-you-choose-right-one](packaging/how-do-ferrite-beads-work-and-how-do-you-choose-right-one.jpg)
+
+Ferrite beads are used as a passive low-pass filter by **dissipating radio frequency (RF) energy as heat by design**
 
 
 ## Keep-out Zone (KOZ) Layout Rules for HD MIM Capacitor

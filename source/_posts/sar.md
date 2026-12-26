@@ -350,9 +350,17 @@ $$
 
 > P. J. A. Harpe *et al*., "A 26 μ W 8 bit 10 MS/s Asynchronous SAR ADC for Low Energy Radios," in *IEEE Journal of Solid-State Circuits*, vol. 46, no. 7, pp. 1585-1595, July 2011 [[https://sci-hub.ru/10.1109/JSSC.2011.2143870](https://sci-hub.ru/10.1109/JSSC.2011.2143870)]
 >
-> P. Harpe, "A Compact 10-b SAR ADC With Unit-Length Capacitors and a Passive FIR Filter," in *IEEE Journal of Solid-State Circuits*, vol. 54, no. 3, pp. 636-645, March 2019 [[https://sci-hub.ru/10.1109/JSSC.2018.2878830](https://sci-hub.ru/10.1109/JSSC.2018.2878830)]
+> —, "A Compact 10-b SAR ADC With Unit-Length Capacitors and a Passive FIR Filter," in *IEEE Journal of Solid-State Circuits*, vol. 54, no. 3, pp. 636-645, March 2019 [[https://sci-hub.ru/10.1109/JSSC.2018.2878830](https://sci-hub.ru/10.1109/JSSC.2018.2878830)]
 
 ![image-20261001234819072](sar/image-20261001234819072.png)
+
+
+### common-mode shift
+
+> V. Giannini, P. Nuzzo, V. Chironi, A. Baschirotto, G. Van der Plas and J. Craninckx, "An 820μW 9b 40MS/s Noise-Tolerant Dynamic-SAR ADC in 90nm Digital CMOS," 2008 IEEE International Solid-State Circuits Conference - Digest of Technical Papers, San Francisco, CA, USA, 2008, pp. 238-610 
+>
+> P. Harpe, C. Zhou, X. Wang, G. Dolmans and H. de Groot, "A 30fJ/conversion-step 8b 0-to-10MS/s asynchronous SAR ADC in 90nm CMOS," *2010 IEEE International Solid-State Circuits Conference - (ISSCC)*, San Francisco, CA, USA, 2010, pp. 388-389 [[https://sci-hub.ru/10.1109/ISSCC.2010.5433967](https://sci-hub.ru/10.1109/ISSCC.2010.5433967)]
+
 
 
 
@@ -1121,6 +1129,8 @@ The SAR logic often consists of two sets of registers
 > M. van Elzakker, E. van Tuijl, P. Geraedts, D. Schinkel, E. Klumperink and B. Nauta, "A 1.9μW 4.4fJ/Conversion-step 10b 1MS/s Charge-Redistribution ADC," *2008 IEEE International Solid-State Circuits Conference - Digest of Technical Papers*, San Francisco, CA, USA, 2008, pp. 244-610 [[https://sci-hub.ru/10.1109/ISSCC.2008.4523148](https://sci-hub.ru/10.1109/ISSCC.2008.4523148)]
 >
 > P. Harpe, C. Zhou, X. Wang, G. Dolmans and H. de Groot, "A 30fJ/conversion-step 8b 0-to-10MS/s asynchronous SAR ADC in 90nm CMOS," *2010 IEEE International Solid-State Circuits Conference - (ISSCC)*, San Francisco, CA, USA, 2010, pp. 388-389 [[https://sci-hub.ru/10.1109/ISSCC.2010.5433967](https://sci-hub.ru/10.1109/ISSCC.2010.5433967)]
+>
+> —, "A 26  μ  W 8 bit 10 MS/s Asynchronous SAR ADC for Low Energy Radios," in IEEE Journal of Solid-State Circuits, vol. 46, no. 7, pp. 1585-1595, July 2011 [[https://sci-hub.ru/10.1109/JSSC.2011.2143870](https://sci-hub.ru/10.1109/JSSC.2011.2143870)]
 >
 > —, "Asynchronous SAR ADC," U.S. Patent Application Publication US 20110057823 A1, Mar. 10, 2011. [Online].  Available: [[https://patents.google.com/patent/US20110057823A1/en](https://patents.google.com/patent/US20110057823A1/en)]
 >

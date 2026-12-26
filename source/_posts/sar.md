@@ -110,6 +110,18 @@ $$
 
 
 
+---
+
+$k$, the Boltzmann Constant equal to approximately $1.38\times 10^{-23}~\text{J/K}$
+
+At standard room temperature, $T=300~\text{K}$, $kT\approx4.14\times 10^{-21}~\text{J}$
+
+| Capacitance (C) | Mean-Square Noise (kT/C) | RMS Noise Voltage ($\sqrt{kT/C}$) |
+| --------------- | ------------------------ | --------------------------------- |
+| **1 fF**        | 4.14 × 10⁻⁶ V²           | **2.04 mV** (2035 μV)             |
+| **10 fF**       | 4.14 × 10⁻⁷ V²           | **644 µV** (0.644 mV)             |
+| **100 fF**      | 4.14 × 10⁻⁸ V²           | **204 µV** (0.204 mV)             |
+
 
 
 ## Comparator
@@ -357,9 +369,11 @@ $$
 
 ### common-mode shift
 
-> V. Giannini, P. Nuzzo, V. Chironi, A. Baschirotto, G. Van der Plas and J. Craninckx, "An 820μW 9b 40MS/s Noise-Tolerant Dynamic-SAR ADC in 90nm Digital CMOS," 2008 IEEE International Solid-State Circuits Conference - Digest of Technical Papers, San Francisco, CA, USA, 2008, pp. 238-610 
->
-> P. Harpe, C. Zhou, X. Wang, G. Dolmans and H. de Groot, "A 30fJ/conversion-step 8b 0-to-10MS/s asynchronous SAR ADC in 90nm CMOS," *2010 IEEE International Solid-State Circuits Conference - (ISSCC)*, San Francisco, CA, USA, 2010, pp. 388-389 [[https://sci-hub.ru/10.1109/ISSCC.2010.5433967](https://sci-hub.ru/10.1109/ISSCC.2010.5433967)]
+> P. Harpe, C. Zhou, X. Wang, G. Dolmans and H. de Groot, "21.6 A 30fJ/conversion-step 8b 0-to-10MS/s asynchronous SAR ADC in 90nm CMOS," *2010 IEEE International Solid-State Circuits Conference - (ISSCC)*, San Francisco, CA, USA, 2010, pp. 388-389 [[https://sci-hub.ru/10.1109/ISSCC.2010.5433967](https://sci-hub.ru/10.1109/ISSCC.2010.5433967)]
+
+![image-20261226165513259](sar/image-20261226165513259.png)
+
+![image-20261226165623574](sar/image-20261226165623574.png)
 
 
 
@@ -1114,7 +1128,7 @@ The SAR logic often consists of two sets of registers
 
 
 
-### synchronous SAR logic
+### Synchronous SAR logic
 
 ![image-20261222215209008](sar/image-20261222215209008.png)
 
@@ -1124,21 +1138,72 @@ The SAR logic often consists of two sets of registers
 
 
 
-### asynchronous SAR Logic
+### Asynchronous Timing & Control Logic
 
 > M. van Elzakker, E. van Tuijl, P. Geraedts, D. Schinkel, E. Klumperink and B. Nauta, "A 1.9μW 4.4fJ/Conversion-step 10b 1MS/s Charge-Redistribution ADC," *2008 IEEE International Solid-State Circuits Conference - Digest of Technical Papers*, San Francisco, CA, USA, 2008, pp. 244-610 [[https://sci-hub.ru/10.1109/ISSCC.2008.4523148](https://sci-hub.ru/10.1109/ISSCC.2008.4523148)]
 >
-> P. Harpe, C. Zhou, X. Wang, G. Dolmans and H. de Groot, "A 30fJ/conversion-step 8b 0-to-10MS/s asynchronous SAR ADC in 90nm CMOS," *2010 IEEE International Solid-State Circuits Conference - (ISSCC)*, San Francisco, CA, USA, 2010, pp. 388-389 [[https://sci-hub.ru/10.1109/ISSCC.2010.5433967](https://sci-hub.ru/10.1109/ISSCC.2010.5433967)]
->
-> —, "A 26  μ  W 8 bit 10 MS/s Asynchronous SAR ADC for Low Energy Radios," in IEEE Journal of Solid-State Circuits, vol. 46, no. 7, pp. 1585-1595, July 2011 [[https://sci-hub.ru/10.1109/JSSC.2011.2143870](https://sci-hub.ru/10.1109/JSSC.2011.2143870)]
->
-> —, "Asynchronous SAR ADC," U.S. Patent Application Publication US 20110057823 A1, Mar. 10, 2011. [Online].  Available: [[https://patents.google.com/patent/US20110057823A1/en](https://patents.google.com/patent/US20110057823A1/en)]
->
-> —, "A 10b/12b 40 kS/s SAR ADC With Data-Driven Noise Reduction Achieving up to 10.1b ENOB at 2.2 fJ/Conversion-Step," in *IEEE Journal of Solid-State Circuits*, vol. 48, no. 12, pp. 3011-3018, Dec. 2013 [[https://sci-hub.ru/10.1109/JSSC.2013.2278471](https://sci-hub.ru/10.1109/JSSC.2013.2278471)]
 
 ![image-20261222215352241](sar/image-20261222215352241.png)
 
 
+
+
+
+---
+
+> P. Harpe, C. Zhou, X. Wang, G. Dolmans and H. de Groot, "A 30fJ/conversion-step 8b 0-to-10MS/s asynchronous SAR ADC in 90nm CMOS," *2010 IEEE International Solid-State Circuits Conference - (ISSCC)*, San Francisco, CA, USA, 2010, pp. 388-389 [[https://sci-hub.ru/10.1109/ISSCC.2010.5433967](https://sci-hub.ru/10.1109/ISSCC.2010.5433967)]
+>
+> —, "A 26  μ  W 8 bit 10 MS/s Asynchronous SAR ADC for Low Energy Radios," in IEEE Journal of Solid-State Circuits, vol. 46, no. 7, pp. 1585-1595, July 2011 [[https://sps.ewi.tudelft.nl/pubs/meijs11jssc.pdf](https://sps.ewi.tudelft.nl/pubs/meijs11jssc.pdf)]
+>
+> —, "Asynchronous SAR ADC," U.S. Patent Application Publication US 20110057823 A1, Mar. 10, 2011. [Online].  Available: [[https://patents.google.com/patent/US20110057823A1/en](https://patents.google.com/patent/US20110057823A1/en)]
+
+<span style="color:white; background-color:black">**asynchronous state machine and dynamic logic**</span>
+
+![image-20261226200208102](sar/image-20261226200208102.png)
+
+Capacitances $C_1$ up to $C_3$ are used as memory elements to store the **state** while dynamic logic is used to implement the state transitions
+
+![image-20261226200543435](sar/image-20261226200543435.png)
+
+
+
+---
+
+> C. Liu *et al*., "An 800GbE PAM-4 PHY Transceiver that Supports 42dB Copper and Direct-Drive Optical Applications in 7nm," *2025 IEEE Custom Integrated Circuits Conference (CICC)*, Boston, MA, USA, 2025, pp. 1-3 [[https://sci-net.xyz/10.1109/CICC63670.2025.10983780](https://sci-net.xyz/10.1109/CICC63670.2025.10983780)]
+>
+> —, "An 800GbE PAM-4 PHY Transceiver for 42 dB Copper and Direct-Drive Optical Applications in 7 nm," in *IEEE Solid-State Circuits Letters*, vol. 8, pp. 281-284, 2025 [[https://sci-net.xyz/10.1109/LSSC.2025.3608134](https://sci-net.xyz/10.1109/LSSC.2025.3608134)]
+>
+> —, “Bootstrapped High-Speed Successive Approximation Analog to Digital Converter,” U.S. Patent Application Publication US 20190131997 A1, May 2, 2019. [Online]. Available: [[https://patents.google.com/patent/US20190131997A1/en](https://patents.google.com/patent/US20190131997A1/en)]
+
+<span style="color:white; background-color:black">**self-pulse-generation (SPG) clocking scheme**</span>
+
+![image-20260919184658378](sar/image-20260919184658378.png)
+
+
+
+Taking the initial `Q/Qb` rising edge as $t=0$:
+
+$$
+t_{\mathrm{Clk\_pulse}\uparrow} =T_1+T_{\mathrm{dly}}+T_1 =T_1+T_{\mathrm{rst}}
+$$
+
+whereas
+
+$$
+t_{\mathrm{Q/Qb}\downarrow} =T_1+T_2+T_{\mathrm{rst}}
+$$
+
+Therefore, **the model predicts `Clk_pulse` rising $T_2$ before `Q/Qb` finish resetting.** This also conflicts with the drawing, which places `Q/Qb` falling before `Clk_pulse` rises.
+
+The qualification is that this compares their **instantaneous currents during reset**: `Q/Qb` may already be falling and weakening the NMOS. It does not necessarily require the PMOS to overpower a fully enabled NMOS under all conditions.
+
+![image-20260919192752296](sar/image-20260919192752296.png)
+
+![image-20260919192242210](sar/image-20260919192242210.png)
+
+
+
+![image-20260919185026347](sar/image-20260919185026347.png)
 
 
 

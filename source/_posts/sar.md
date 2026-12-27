@@ -1208,7 +1208,6 @@ The qualification is that this compares their **instantaneous currents during re
 
 shift-register unit, drived by previous unit bit reday and comparator's ouput
 
-![async-sar-register](sar/async-sar-register.svg)
 
 ## reference
 

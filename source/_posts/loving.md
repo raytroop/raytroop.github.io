@@ -743,7 +743,7 @@ CPTSD幸存者成年并离开创伤性家庭后往往没有意识到自己的思
 
 
 ```
-"To say 'I love you' one must know first how to say the 'I'."
+To say 'I love you' one must know first how to say the 'I.' 
 
 为了说'我爱你’，一个人必须先知道如何说'我”
 
@@ -752,6 +752,9 @@ CPTSD幸存者成年并离开创伤性家庭后往往没有意识到自己的思
 
 
 到你停止恨所有这一切，停止害怕它，学会不再注意它。
+
+I've given you, not my sacrifice or my pity, but my ego and my naked need. This is the only way you can wish to be loved. This is the only way I can want you to love me.
+I don't know how I'll live through tonight, but I will. I want you whole, as I am, as you'll remain in the battle you've chosen.
 
 
 ---

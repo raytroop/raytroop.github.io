@@ -1175,7 +1175,14 @@ Capacitances $C_1$ up to $C_3$ are used as memory elements to store the **state*
 >
 > —, “Bootstrapped High-Speed Successive Approximation Analog to Digital Converter,” U.S. Patent Application Publication US 20190131997 A1, May 2, 2019. [Online]. Available: [[https://patents.google.com/patent/US20190131997A1/en](https://patents.google.com/patent/US20190131997A1/en)]
 
-<span style="color:white; background-color:black">**self-pulse-generation (SPG) clocking scheme**</span>
+<span style="color:white; background-color:black">**self-pulse based SAR clock generation with dynamic logic**</span>
+
+<span style="color:blue">This approach allows the comparator to reset concurrently with the pulse generation</span>
+
+- The comparator output signals Q and Qb generate the rising edge of clock signals through one pull-down block and an inverter gate
+
+- The falling edge of the clock signal is generated through a delay cell and a pull-up block
+
 
 ![image-20260919184658378](sar/image-20260919184658378.png)
 
@@ -1201,10 +1208,7 @@ The qualification is that this compares their **instantaneous currents during re
 
 ![image-20260919192242210](sar/image-20260919192242210.png)
 
-
-
-![image-20260919185026347](sar/image-20260919185026347.png)
-
+<span style="background-color:yellow">**Risk**: possible **short path between VDD and VSS (PMOS, NMOS)** — timing must be controlled carefully</span>
 
 shift-register unit, driven by previous unit bit reday and comparator's ouput
 

@@ -1206,7 +1206,9 @@ The qualification is that this compares their **instantaneous currents during re
 ![image-20260919185026347](sar/image-20260919185026347.png)
 
 
+shift-register unit, drived by previous unit bit reday and comparator's ouput
 
+![async-sar-register](sar/async-sar-register.svg)
 
 ## reference
 

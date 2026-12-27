@@ -1210,7 +1210,9 @@ The qualification is that this compares their **instantaneous currents during re
 
 <span style="background-color:yellow">**Risk**: possible **short path between VDD and VSS (PMOS, NMOS)** — timing must be controlled carefully</span>
 
-shift-register unit, driven by previous unit bit reday and comparator's ouput
+shift-register unit, driven by previous unit bit ready ($\text{previous}~~ \text{RDY}_\text{BIT} ~~\longrightarrow ~~ \text{current}~\text{EN}_\text{BIT}$) and comparator's output
+
+![async-sar-register](sar/async-sar-register.svg)
 
 
 ## reference

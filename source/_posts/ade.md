@@ -8,6 +8,15 @@ mathjax: true
 ---
 
 
+
+## calcVal
+
+> Using calcVal and its Arguments with Virtuoso ADE Assembler Rapid Adoption Kit (RAK) Product Version: IC6.1.8 ISR29, ICADVM20.1 ISR29 December 2022
+
+pass evaluated output values or waveforms from one simulation test, corner, or run history to another
+
+
+
 ## Spectre Assert Checks
 
 > Spectre Tech Tips: Spectre Assert and Design Check Overview [[https://community.cadence.com/cadence_blogs_8/b/cic/posts/spectre-tech-tips-spectre-assert-and-design-check-overview](https://community.cadence.com/cadence_blogs_8/b/cic/posts/spectre-tech-tips-spectre-assert-and-design-check-overview)]

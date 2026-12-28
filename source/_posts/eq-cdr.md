@@ -590,6 +590,9 @@ ted = slc[i] ? slc[i-1] - slc[i+1] : slc[i+1] - slc[i-1]
 
 ![image-20260316001435496](eq-cdr/image-20260316001435496.png)
 
+
+$e_k=y_k-d_k h(\tau)$ is *Signed Error*
+
 ---
 
 ***Mueller-Muller type A timing function***
@@ -664,7 +667,7 @@ $E[y_k\cdot d_{k+1}] = E[y_{k-1}\cdot d_{k}] = h_{-1}$
 
 ### SS-MMPD
 
-> F. Spagna *et al*., "A 78mW 11.8Gb/s serial link transceiver with adaptive RX equalization and baud-rate CDR in 32nm CMOS," *2010 IEEE International Solid-State Circuits Conference - (ISSCC)*, San Francisco, CA, USA, 2010, [[https://sci-hub.ru/10.1109/ISSCC.2010.5433823](https://sci-hub.ru/10.1109/ISSCC.2010.5433823)]
+> F. Spagna *et al*., "20.4 A 78mW 11.8Gb/s serial link transceiver with adaptive RX equalization and baud-rate CDR in 32nm CMOS," *2010 IEEE International Solid-State Circuits Conference - (ISSCC)*, San Francisco, CA, USA, 2010, [[https://sci-hub.ru/10.1109/ISSCC.2010.5433823](https://sci-hub.ru/10.1109/ISSCC.2010.5433823)]
 >
 
 ![image-20240808001449664](eq-cdr/image-20240808001449664.png)
@@ -704,6 +707,8 @@ $$
 
 ---
 
+> Zhang, H., Krooswyk, S., & Ou, J. (2015). High speed digital design: Design of high speed interconnects and signaling. Morgan Kaufmann, Elsevier
+>
 > Rhee, Woogeun, and Zhiping Yu. *Phase-Locked Loops: System Perspectives and Circuit Design Aspects*. John Wiley & Sons, 2024.
 
 ![image-20261003225432249](eq-cdr/image-20261003225432249.png)
@@ -786,7 +791,7 @@ z_k^{\mathrm{SS}} &= \frac{1}{4}d_k d_{k-1}(e_k-e_{k-1})
 \end{aligned}
 $$
 
-<span style="background-color:yellow">The error slicer provides an additional bit of amplitude information</span>
+<span style="background-color:yellow">The error slicer provides an additional bit of amplitude information and it's *magnitude error*</span>
 
 An ADC-based receiver can use the multibit samples directly or perform the error comparison digitally, eliminating the need for a dedicated analog error slicer.
 
@@ -794,7 +799,9 @@ An ADC-based receiver can use the multibit samples directly or perform the error
 
 ### Signed Error and Magnitude Error in the SS-MMPD
 
-For NRZ signaling, the **signed error** indicates whether the sample lies above or below the decided symbol level. The **magnitude error** indicates whether its magnitude exceeds the target amplitude. For $d_k=\operatorname{sgn}(x_k)\in\{-1,+1\}$ and $V_{\mathrm{REF}}>0$, the two error bits are
+For NRZ signaling, the **signed error** indicates whether the sample lies above or below the decided symbol level. The **magnitude error** indicates whether its magnitude exceeds the target amplitude.
+
+For $d_k=\operatorname{sgn}(x_k)\in\{-1,+1\}$ and $V_{\mathrm{REF}}>0$, the two error bits are
 
 $$
 \begin{aligned}
@@ -824,16 +831,14 @@ $$
 
 **Timing update.** Substituting the identity above into the SS-MMPD equation gives
 
-$$
-\begin{aligned}
+$$\begin{aligned}
 z_k^{\mathrm{SS}}
-&= \frac{1}{4}\left(e_k^{\mathrm{signed}}d_{k-1}
-                  -e_{k-1}^{\mathrm{signed}}d_k\right) \\
-&= \frac{1}{4}d_kd_{k-1}\left(e_k^{\mathrm{mag}}-e_{k-1}^{\mathrm{mag}}\right)
-\end{aligned}
-$$
+&= \frac{1}{4}\left(\textcolor{red}{e_k^{\mathrm{signed}}}d_{k-1}
+                  -\textcolor{red}{e_{k-1}^{\mathrm{signed}}}d_k\right) \\
+&= \frac{1}{4}d_kd_{k-1}\left(\textcolor{blue}{e_k^{\mathrm{mag}}}-\textcolor{blue}{e_{k-1}^{\mathrm{mag}}}\right)
+\end{aligned}$$
 
-Both forms produce **the same timing vote on every UI**. The factor $d_kd_{k-1}$ accounts for the two data polarities when using magnitude errors. The unqualified $e_k$ in the adjacent sections denotes $e_k^{\mathrm{mag}}$.
+Both forms produce **the same timing vote on every UI**. <span style="background-color:yellow">The factor $d_kd_{k-1}$ accounts for the two data polarities when using magnitude errors</span>
 
 
 
@@ -879,7 +884,7 @@ Excluding exact threshold ties, **a timing vote occurs only when the two sample 
 
 <span style="color:white; background-color:black">Threshold Selection Near Lock</span>
 
-Consider the two middle samples of `0110` in the noiseless three-cursor NRZ model. With $0\mapsto-1$, $1\mapsto+1$, and $\Delta h=h_1-h_{-1}$,
+Consider the two middle samples of `0110` in the noiseless three-cursor NRZ model
 
 $$
 \begin{aligned}
@@ -887,6 +892,8 @@ x_{011} &= h_0-h_1+h_{-1} = h_0-\Delta h \\
 x_{110} &= h_0+h_1-h_{-1} = h_0+\Delta h
 \end{aligned}
 $$
+
+where $0\mapsto-1$, $1\mapsto+1$, and $\Delta h=h_1-h_{-1}$
 
 Assuming both samples are positive, the error slicer distinguishes them when
 

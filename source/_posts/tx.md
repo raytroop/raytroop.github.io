@@ -1014,6 +1014,8 @@ After power-up (or after a certain input control pin is toggled), an Rx-Detect c
 ## TX Vcm hold
 
 > PCI Express® Base Specification Revision 7.0 June 05, 2025
+>
+> F. Spagna et al., "A 78mW 11.8Gb/s serial link transceiver with adaptive RX equalization and baud-rate CDR in 32nm CMOS," 2010 IEEE International Solid-State Circuits Conference - (ISSCC), San Francisco, CA, USA, 2010, pp. 366-367 [[https://sci-hub.ru/10.1109/ISSCC.2010.5433823](https://sci-hub.ru/10.1109/ISSCC.2010.5433823)]
 
 **maintain the DC common-mode bias at the transmitter output pins**
 

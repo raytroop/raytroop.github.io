@@ -244,6 +244,10 @@ Signals may be routed beneath an on-chip inductor on deeper substrate layers, pr
 
 M. Swaminathan and A. E. Engin, *Power Integrity Modeling and Design for Semiconductors and Systems*. Pearson, 2007
 
+Zhang, H., Krooswyk, S., & Ou, J. (2015). High speed digital design: Design of high speed interconnects and signaling. Morgan Kaufmann, Elsevier
+
+Bogatin, E. (2018). *Signal and power integrity, simplified*. Prentice Hall. [[pdf](https://www.oldfriend.url.tw/article/SI_PI_book/Signal%20and%20Power%20Integrity%20-%20Simplified_2nd_Eric%20Bogatin_Prentice%20Hall%20PTR_2010.pdf)]
+
 R. Tummala, *Fundamentals of Device & Systems Packaging*, 2nd ed. McGraw Hill Education, 2020
 
 J. H. Lau and K.-N. Chiang, Cu-Interconnects, Glass, and AI-Assisted Simulation for Chiplets and Heterogeneous Integration. Singapore: Springer, 2026
@@ -251,5 +255,3 @@ J. H. Lau and K.-N. Chiang, Cu-Interconnects, Glass, and AI-Assisted Simulation 
 socionextus, 224G / 448Gbps High‑Speed SerDes Realistic Package Design Analysis [[pdf](https://socionextus.com/wp-content/uploads/2026/02/Socionext-Whitepaper_Package-Analysis-for-224G-448Gbps-High%E2%80%91Speed-SerDes-1.pdf)]
 
 DesignWare Cores SERDES PCB and Packaging Design Guide Application Note, 2021 [[https://bbs.eetop.cn/thread-932165-1-1.html](https://bbs.eetop.cn/thread-932165-1-1.html)]
-
-Bogatin, E. (2018). *Signal and power integrity, simplified*. Prentice Hall. [[pdf](https://www.oldfriend.url.tw/article/SI_PI_book/Signal%20and%20Power%20Integrity%20-%20Simplified_2nd_Eric%20Bogatin_Prentice%20Hall%20PTR_2010.pdf)]

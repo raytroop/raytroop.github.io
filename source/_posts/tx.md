@@ -980,6 +980,8 @@ $$
 
 ## Receiver Detection
 
+> Zhang, H., Krooswyk, S., & Ou, J. (2015). High speed digital design: Design of high speed interconnects and signaling. Morgan Kaufmann, Elsevier
+>
 > Synopsys PHY IP PCIe7 PHY x4 for TSMC 3PFF Databook, *dwc_pcie7phy_tsmc3pff_x4ns* — Product Code: J132-0, PHY Version: 1.05a February 23, 2026 [[https://bbs.eetop.cn/thread-996408-1-1.html](https://bbs.eetop.cn/thread-996408-1-1.html)]
 >
 > Lattice Avant SERDES/PCS User Guide Preliminary Technical Note FPGA-TN-02313-0.83 August 2024 [[https://0x04.net/~mwk/doc/lattice/avant/FPGA-TN-02313-0-83-Avant-SERDES-PCS-User-Guide.pdf](https://0x04.net/~mwk/doc/lattice/avant/FPGA-TN-02313-0-83-Avant-SERDES-PCS-User-Guide.pdf)]
@@ -987,6 +989,15 @@ $$
 > Samie B. Samaan, Dan Froelich, and Samuel Johnson, "High-speed Serial Bus Repeater Primer: Re-driver and Re-timer Micro-architecture, Properties, and Usage" (Revision 1.2, October 2015), [[https://www.intel.com/content/dam/www/public/us/en/documents/white-papers/serial-bus-white-paper.pdf](https://www.intel.com/content/dam/www/public/us/en/documents/white-papers/serial-bus-white-paper.pdf)]
 >
 > TX Receiver Detect Support for PCI Express Designs [[https://docs.amd.com/r/en-US/am002-versal-gty-transceivers/TX-Receiver-Detect-Support-for-PCI-Express-Designs](https://docs.amd.com/r/en-US/am002-versal-gty-transceivers/TX-Receiver-Detect-Support-for-PCI-Express-Designs)]
+
+1. DC-coupled link: voltage divider detection
+2. AC-coupled link: time constant detection
+
+![image-20261228223234403](tx/image-20261228223234403.png)
+
+---
+
+
 
 detect the receiver **with termination enabled**, the detection is an AC mechanism
 
@@ -1015,11 +1026,13 @@ After power-up (or after a certain input control pin is toggled), an Rx-Detect c
 
 > PCI Express® Base Specification Revision 7.0 June 05, 2025
 >
-> F. Spagna et al., "A 78mW 11.8Gb/s serial link transceiver with adaptive RX equalization and baud-rate CDR in 32nm CMOS," 2010 IEEE International Solid-State Circuits Conference - (ISSCC), San Francisco, CA, USA, 2010, pp. 366-367 [[https://sci-hub.ru/10.1109/ISSCC.2010.5433823](https://sci-hub.ru/10.1109/ISSCC.2010.5433823)]
+> F. Spagna et al., "20.4 A 78mW 11.8Gb/s serial link transceiver with adaptive RX equalization and baud-rate CDR in 32nm CMOS," 2010 IEEE International Solid-State Circuits Conference - (ISSCC), San Francisco, CA, USA, 2010, pp. 366-367 [[https://sci-hub.ru/10.1109/ISSCC.2010.5433823](https://sci-hub.ru/10.1109/ISSCC.2010.5433823)]
 
 **maintain the DC common-mode bias at the transmitter output pins**
 
 ![image-20261121104525923](tx/image-20261121104525923.png)
+
+![image-20261228205314487](tx/image-20261228205314487.png)
 
 
 with output driver Hi-Z, output common mode voltage is foreced by common mode feedback loop

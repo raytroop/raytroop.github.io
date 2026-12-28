@@ -1003,7 +1003,7 @@ The decoder identifies the **thermometer-code boundary** and generates three mut
 $$
 \mathrm{OFF}_i=\overline{S_i} \qquad \mathrm{SWEEP}_i=S_i\overline{S_{i+1}}C \qquad \mathrm{ON}_i=S_{i+1}+S_i\overline C
 $$
-For a valid thermometer code, the three control signals are mutually exclusive.
+For a valid thermometer code, the three control signals are mutually exclusive
 
 $$
 \mathrm{OFF}_i+\mathrm{ON}_i+\mathrm{SWEEP}_i=1
@@ -1058,6 +1058,60 @@ $$
 implements a **thermometer-to-one-hot conversion** by detecting the boundary between consecutive ones and zeros.
 
 When `ctrl = 0`, the selected SWEEP segment returns to the ON state
+
+
+
+## Glitch-free Technique
+
+| Technique          | Problem addressed                                            |
+| ------------------ | ------------------------------------------------------------ |
+| Registering        | Combinational logic glitches                                 |
+| Gray coding        | Inter-bit skew during adjacent code transitions              |
+| Thermometer coding | Simultaneous switching of multiple analog elements during adjacent updates |
+
+To suppress glitches caused by inter-bit routing skew, the DSP transmits a registered Gray-coded control word to the analog macro, where it is locally decoded into thermometer code. For consecutive $\pm1$-LSB updates, only one interface bit and one analog unit element change state, provided that the decoder is hazard-free.
+
+```mermaid
+flowchart LR
+    subgraph DSP
+        A[Binary control] --> B[Binary-to-Gray]
+        B --> C[Register]
+    end
+    subgraph Analog Macro
+        D[Gray-to-Thermometer] --> E[Unit elements]
+    end
+    C -->|Gray code| D
+```
+
+This architecture combines three advantages.
+
+- **Gray code** minimizes switching activity and eliminates skew-induced intermediate codes for adjacent updates
+- **Thermometer code** ensures that only one analog unit element changes state per LSB
+- **Local decoding** reduces routing overhead from $2^N-1$ wires to $N$ wires across the DSP–analog interface
+
+There are three important conditions.
+
+| Condition                                       | Reason                                                       |
+| ----------------------------------------------- | ------------------------------------------------------------ |
+| DSP updates by ±1 LSB                           | Multi-LSB jumps may toggle multiple Gray-code bits.          |
+| Gray code is **registered** before transmission | Combinational binary-to-Gray conversion can itself generate glitches. |
+| Gray-to-thermometer decoder is hazard-free      | Unequal internal propagation delays can generate glitches even when only one input changes |
+
+In particular, avoid an unregistered intermediate binary conversion.
+
+$$
+\underbrace{\text{Gray}\rightarrow\text{Binary} \rightarrow\text{Thermometer}}_{\text{Potential internal glitches}}
+$$
+
+Prefer direct, hazard-free Gray-to-thermometer decoding or register the thermometer outputs after the decoder settles
+
+
+
+---
+
+To facilitate simulation and measurement , following circuit bypass registered DFF
+
+![sync-bypass](sv-verilog/sync-bypass.svg)
 
 
 

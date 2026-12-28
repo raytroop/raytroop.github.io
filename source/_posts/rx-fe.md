@@ -781,17 +781,25 @@ If $C_{gd}$ is considered, and apply miller effect. half equivalent circuit is s
 
 ![image-20260801014821774](rx-fe/image-20260801014821774.png)
 
-??? which diodes are used in right topology — both pdiode and ndiode are used
+<span style="color:blue">**Ground-rail-only-structure** facilitate symmetric routing in high speed rx-front end layout, extremely</span>
 
 
 
-
+![only-ground-2diode](rx-fe/only-ground-2diode.svg)
 
 ---
 
 
 
 ![image-20260801022107783](rx-fe/image-20260801022107783.png)
+
+
+
+## Termination calibration circuit
+
+> Zhang, H., Krooswyk, S., & Ou, J. (2015). High speed digital design: Design of high speed interconnects and signaling. Morgan Kaufmann, Elsevier
+
+![image-20261229001938774](rx-fe/image-20261229001938774.png)
 
 
 

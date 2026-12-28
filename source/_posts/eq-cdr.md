@@ -401,11 +401,9 @@ $$
 
 
 
-### DLev (Desired Signal Level)
+### DLev adaptation
 
-a.k.a <span style="background-color:yellow">**Desired Symbol Level**</span>
-
-
+a.k.a <span style="background-color:yellow">**Desired Symbol Level, Desired Signal Level**</span>
 
 ![image-20260313001119286](eq-cdr/image-20260313001119286.png)
 
@@ -672,9 +670,9 @@ $E[y_k\cdot d_{k+1}] = E[y_{k-1}\cdot d_{k}] = h_{-1}$
 
 ![image-20240808001449664](eq-cdr/image-20240808001449664.png)
 
-![image-20260112221328785](eq-cdr/image-20260112221328785.png)
+<span style="color:blue">$\text{ERR}_n$ equal $\pm 1$ — the sign information</span>
 
-![image-20260320230335447](eq-cdr/image-20260320230335447.png)
+![image-20260112221328785](eq-cdr/image-20260112221328785.png)![image-20261228203637880](eq-cdr/image-20261228203637880.png)
 
 
 
@@ -707,11 +705,17 @@ $$
 
 ---
 
-> Zhang, H., Krooswyk, S., & Ou, J. (2015). High speed digital design: Design of high speed interconnects and signaling. Morgan Kaufmann, Elsevier
->
 > Rhee, Woogeun, and Zhiping Yu. *Phase-Locked Loops: System Perspectives and Circuit Design Aspects*. John Wiley & Sons, 2024.
 
 ![image-20261003225432249](eq-cdr/image-20261003225432249.png)
+
+---
+
+> Zhang, H., Krooswyk, S., & Ou, J. (2015). *High speed digital design: Design of high speed interconnects and signaling*. Morgan Kaufmann, Elsevier
+
+![image-20261228204654680](eq-cdr/image-20261228204654680.png)
+
+
 
 ---
 
@@ -927,8 +931,6 @@ With jitter, the small-signal MMPD gain is the slope of the mean detector output
 >
 > Y. Jung, H. -J. Shin, J. Kim, S. Lee, J. -S. Park and K. Park, "22.3 A 28-Gb/s Receiver with Baud-Rate CDR Employing Integrated Pattern-Based Phase Detector Achieving ISI Invariant Phase Locking," *2025 IEEE Asian Solid-State Circuits Conference (A-SSCC)*, Daejeon, Korea, Republic of, 2025 [[https://sci-net.xyz/10.1109/A-SSCC67472.2025.11349543](https://sci-net.xyz/10.1109/A-SSCC67472.2025.11349543)]
 >
-> Avago Technologies, US8649476B2 Adjusting sampling phase in a baud-rate CDR using timing skew [[pdf](https://patentimages.storage.googleapis.com/03/d4/ec/906e619ce1d719/US8649476.pdf)]
->
 > H. Zhang, B. Jiao, Y. Liao, and G. Zhang, "A Tutorial on PAM4 Signaling for 56G Serial Link,"  [[DesignCon  2016](https://www.xilinx.com/publications/events/designcon/2016/slides-pam4signalingfor56gserial-zhang-designcon.pdf)], [[DesignCon  2017](https://www.oldfriend.url.tw/article/IEEE_paper/PAM4/SLIDES_10_PAM4_Signaling_for_56G_Serial_Zhang_1_.pdf)]
 >
 > CC Chen, Why Can the DFE Weaken the CDR’s Timing Signal? [[https://youtu.be/fAqyPa-SvXQ](https://youtu.be/fAqyPa-SvXQ)]
@@ -979,6 +981,23 @@ During adapting,  we make
 - $s_{100}$ & $s_{001}$ are approaching to each other
 
 Then, $h_{-1}$ and $h_1$ are same, which is desired
+
+
+
+---
+
+> Avago Technologies, US8649476B2 Adjusting sampling phase in a baud-rate CDR using timing skew [[pdf](https://patentimages.storage.googleapis.com/03/d4/ec/906e619ce1d719/US8649476.pdf)]
+
+reference adaptation
+
+| Architecture        | $V_{\mathrm{REF}}$ | Signal amplitude     |
+| ------------------- | ------------------ | -------------------- |
+| Adaptive reference  | Adaptive           | Allowed to vary      |
+| Adaptive gain (AGC) | Fixed              | Adjusted by VGA/CTLE |
+
+**Spagna et al., ISSCC 2010** uses the second approach
+
+Conversely, **US8649476B2** explicitly describes adaptive error-sampler thresholds that track signal amplitude and eye opening
 
 
 

@@ -84,12 +84,6 @@ For Scherier FoM (DR, SNDR)
 
 
 
-## Gain Calibration
-
-> T. Ali *et al*., "6.4 A 180mW 56Gb/s DSP-Based Transceiver for High Density IOs in Data Center Switches in 7nm FinFET Technology," *2019 IEEE International Solid-State Circuits Conference - (ISSCC)*, San Francisco, CA, USA, 2019, pp. 118-120 [[https://sci-hub.ru/10.1109/ISSCC.2019.8662523](https://sci-hub.ru/10.1109/ISSCC.2019.8662523)]
-
-![image-20261225000535252](adc-calib/image-20261225000535252.png)
-
 
 
 ##  Offset Calibration
@@ -159,11 +153,125 @@ $$
 
 ![sar-dac-step-and-adc-gain](adc-calib/sar-dac-step-and-adc-gain.svg)
 
+
+
+---
+
+<span style="color:white; background-color:black">**dc offset calibration by accumulation and averaging**</span>
+
+![dc-remove.drawio](adc-calib/dc-remove.drawio.svg)
+
+
+
+## Gain Calibration
+
+> T. Ali *et al*., "6.4 A 180mW 56Gb/s DSP-Based Transceiver for High Density IOs in Data Center Switches in 7nm FinFET Technology," *2019 IEEE International Solid-State Circuits Conference - (ISSCC)*, San Francisco, CA, USA, 2019, pp. 118-120 [[https://sci-hub.ru/10.1109/ISSCC.2019.8662523](https://sci-hub.ru/10.1109/ISSCC.2019.8662523)]
+
+![image-20261225000535252](adc-calib/image-20261225000535252.png)
+
+
+
+---
+
+> Zhang, J., Zhang, H., Yang, B. and Zhang, R. (2019), Joint background calibration of gain and timing mismatch errors with low hardware cost for time-interleaved ADCs. IET Circuits Devices Syst., 13: 203-210. https://doi.org/10.1049/iet-cds.2018.5194
+>
+> M. Waltari, “N-path interleaving analog-to-digital converter (ADC) with offset gain and timing mismatch calibration,” U.S. Patent 9 281 834 B1, Mar. 8, 2016. [[Google Patents](https://patents.google.com/patent/US9281834B1/en)] [[PDF](https://patentimages.storage.googleapis.com/f0/20/51/e2c5d32ab7cc55/US9281834.pdf)]
+
+using `abs` to obtain the magnitude
+
+![gain-calib](adc-calib/gain-calib.svg)
+
+The gain detector estimates the mean absolute value (MAV) of each channel
+
+$$
+A_m[n]=\frac{1}{M}\sum_{k=0}^{M-1}|x_k^{(m)}|
+$$
+
+The iteration equation can be written as
+
+$$\begin{aligned}
+ g_m[n+1] =&\, g_m[n]\\ 
+&+\underbrace{\eta(g_{\mathrm{tgt}}[n]-A_m[n])}_{\text{Gain mismatch correction}}\\ 
+&-\underbrace{\eta_{\mathrm{ave\_rej}} \overline{ g}[n-1]}_{\text{Common-mode gain control}}
+\end{aligned}$$
+
+where
+
+$$
+\overline{ g}[n]= \frac{1}{P}\sum_{i=0}^{P-1} g_i[n]
+$$
+
+Here, $M$ is the number of samples per accumulation interval and $P$ is the number of sub-ADCs
+
+<span style="color:white; background-color:black">**Why is average gain rejection necessary?**</span>
+
+<span style="background-color:yellow">For a $P$-channel TI-ADC, there are only $P-1$ independent relative gain mismatches</span>
+
+<span style="background-color:yellow">However, there are \(P\) independently adjustable gain correction coefficients.</span>
+
+Consequently, **one additional constraint** is required to uniquely determine all correction coefficients
+
+The patent US9281834B1 proposes two solutions
+
+|                        | Fig. 7A                                     | Fig. 7B           |
+| ---------------------- | ------------------------------------------- | ----------------- |
+| Method                 | Average rejection                           | Reference channel |
+| Number of accumulators | $P$                                         | $P-1$             |
+| Additional constraint  | $\displaystyle\sum_{i=0}^{P-1}\Delta g_i=0$ | $\Delta g_0=0$    |
+| Channel treatment      | Symmetric                                   | Asymmetric        |
+
+![image-20261229232458479](adc-calib/image-20261229232458479.png)
+
+A suitable constraint is
+$$
+\boxed{\frac{1}{P}\sum_{i=0}^{P-1} g_i=0}
+$$
+
+which implies that the average digital correction multiplier is unity.
+
+$$
+\frac{1}{P}\sum_{i=0}^{P-1}(1+ g_i)=1
+$$
+
+
+
+
 ## Phase Calibration
 
 ![image-20260927112522831](adc-calib/image-20260927112522831.png)
 
 ![image-20260927112535725](adc-calib/image-20260927112535725.png)
+
+---
+
+> J. Shin and H. Hedayati, Xilinx, “Circuit for and method of compensating for mismatch in a time-interleaved analog-to-digital converter,” [[https://patents.google.com/patent/WO2017184285A1/en](https://patents.google.com/patent/WO2017184285A1/en)]
+
+For a <span style="color:blue">positive delay-control gain</span> and assuming $S_{AVG}$ is the average MAD across all channels
+
+$$
+skew_m[n+1] =\, skew_m[n]-\mu\left( \frac{1}{M}\sum_{k=0}^{M-1} TED_{skew,k}^{(m)} ~\mathbf{\textcolor{blue}{-}}~S_{AVG} \right)
+$$
+
+where $TED_{skew,k}^{(m)} = |adc_m(k)-adc_{m-1}(k)|$ and $\mu>0$
+
+For channel \(m=0\), the preceding sample should come from the previous interleaving frame
+
+$$
+TED_{skew_k}^{(0)} = |adc_0(k)-adc_{P-1}(k-1)|
+$$
+
+![phase-calib-tiadc](adc-calib/phase-calib-tiadc.svg)
+
+
+|                           | Autocorrelation | MAD       |
+| ------------------------- | --------------- | --------- |
+| Sampling interval         | Increases       | Increases |
+| Detector output           | Decreases       | Increases |
+| Detector output − Mean    | Negative        | Positive  |
+| Required delay adjustment | Decrease        | Decrease  |
+| Update polarity           | $+$             | $-$       |
+
+
 
 
 

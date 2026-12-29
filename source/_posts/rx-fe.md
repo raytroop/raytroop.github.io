@@ -734,19 +734,26 @@ Suppose $C_n=C_{gd}$,  effective *differential* input capacitance is *same* with
 
 
 
----
 
----
 
-***XCP with Capacitor***
+##  XCP as an impedance negator
 
-> B. Razavi, "The Cross-Coupled Pair - Part III [A Circuit for All Seasons]," IEEE Solid-State Circuits Magazine, Issue. 1, pp. 10-13, Winter 2015. [[https://www.seas.ucla.edu/brweb/papers/Journals/BR_Magzine3.pdf](https://www.seas.ucla.edu/brweb/papers/Journals/BR_Magzine3.pdf)]
+> B. Razavi, "The Cross-Coupled Pair - Part I [A Circuit for All Seasons]," in *IEEE Solid-State Circuits Magazine*, vol. 6, no. 3, pp. 7-10, Summer 2014 [[https://www.seas.ucla.edu/brweb/papers/Journals/BR_Magzine1.pdf](https://www.seas.ucla.edu/brweb/papers/Journals/BR_Magzine1.pdf)]
+>
+> —, "The Cross-Coupled Pair - Part III [A Circuit for All Seasons]," IEEE Solid-State Circuits Magazine, Issue. 1, pp. 10-13, Winter 2015. [[https://www.seas.ucla.edu/brweb/papers/Journals/BR_Magzine3.pdf](https://www.seas.ucla.edu/brweb/papers/Journals/BR_Magzine3.pdf)]
 >
 > S. Galal and B. Razavi, "10-Gb/s Limiting Amplifier and Laser/Modulator Driver in 0.18um CMOS Technology,” IEEE Journal of Solid-State Circuits, vol. 38, pp. 2138-2146, Dec. 2003.[[https://www.seas.ucla.edu/brweb/papers/Journals/G&RDec03_2.pdf](https://www.seas.ucla.edu/brweb/papers/Journals/G&RDec03_2.pdf)]
 >
 > A. Sheikholeslami, "Bandwidth Extension [Circuit Intuitions]," in IEEE Solid-State Circuits Magazine, vol. 7, no. 2, pp. 8-11, Spring 2015 [[https://www.eecg.utoronto.ca/~ali/papers/mag-spr-15-bandwidth-extention.pdf](https://www.eecg.utoronto.ca/~ali/papers/mag-spr-15-bandwidth-extention.pdf)]
 
 The **Cross-Coupled Pair (XCP)** can operate as an **impedance negator** [a.k.a. a **negative impedance converter** (**NIC**)]
+
+![image-20261010104124326](rx-fe/image-20261010104124326.png)
+$$
+\boxed{Z_\text{in1} = -Z_1 \textcolor{red}{-\frac{2}{g_m}} \qquad \qquad Z_\text{in2} = -Z_2 \textcolor{red}{+\frac{2}{g_m}}}
+$$
+
+![image-20251204223338959](rx-fe/image-20251204223338959.png)
 
 A common application is to create a *negative capacitance* that can cancel the *positive capacitance*
 seen at a port, thereby improving the *speed*
@@ -769,11 +776,9 @@ If $C_{gd}$ is considered, and apply miller effect. half equivalent circuit is s
 
 ---
 
-![image-20251204223338959](rx-fe/image-20251204223338959.png)
+> D. Lee, J. Han, E. Chang, G. Han and S. M. Park, "An 8.5Gb/s CMOS OEIC with on-chip photodiode for short-distance optical communications," *2010 IEEE International Solid-State Circuits Conference - (ISSCC)*, San Francisco, CA, USA, 2010, pp. 362-363 [[https://sci-hub.ru/10.1109/ISSCC.2010.5434720](https://sci-hub.ru/10.1109/ISSCC.2010.5434720)]
 
-
-
-
+![image-20261229210447038](rx-fe/image-20261229210447038.png)
 
 
 

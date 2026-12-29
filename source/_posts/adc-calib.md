@@ -190,8 +190,8 @@ $$
 The iteration equation can be written as
 
 $$\begin{aligned}
- g_m[n+1] =&\, g_m[n]\\ 
-&+\underbrace{\eta(g_{\mathrm{tgt}}[n]-A_m[n])}_{\text{Gain mismatch correction}}\\ 
+ g_m[n+1] =&\, g_m[n]\\
+&+\underbrace{\eta(g_{\mathrm{tgt}}[n]-A_m[n])}_{\text{Gain mismatch correction}}\\
 &-\underbrace{\eta_{\mathrm{ave\_rej}} \overline{ g}[n-1]}_{\text{Common-mode gain control}}
 \end{aligned}$$
 

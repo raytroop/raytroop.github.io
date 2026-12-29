@@ -25,6 +25,17 @@ mathjax: true
 
 
 
+## Conventional T-line clock distribution
+
+> E. Prete, D. Scheideler and A. Sanders, "A 100mW 9.6Gb/s Transceiver in 90nm CMOS for Next-Generation Memory Interfaces," 2006 IEEE International Solid State Circuits Conference - Digest of Technical Papers, San Francisco, CA, USA, 2006, pp. 253-262, [[https://sci-hub.ru/10.1109/ISSCC.2006.1696055](https://sci-hub.ru/10.1109/ISSCC.2006.1696055)]
+>
+> F. O'Mahony, M. Mansuri, B. Casper, J. E. Jaussi and R. Mooney, "A Low-Jitter PLL and Repeaterless Clock Distribution Network for a 20Gb/s Link," 2006 Symposium on VLSI Circuits, 2006. Digest of Technical Papers., Honolulu, HI, USA, 2006, pp. 29-, [[https://sci-hub.ru/10.1109/VLSIC.2006.1705296](https://sci-hub.ru/10.1109/VLSIC.2006.1705296)]
+>
+> G. Balamurugan et al., "A Scalable 5-15Gbps, 14-75mW Low Power I/O Transceiver in 65nm CMOS," 2007 IEEE Symposium on VLSI Circuits, Kyoto, Japan, 2007, pp. 270-271 [[https://sci-hub.ru/10.1109/VLSIC.2007.4342746](https://sci-hub.ru/10.1109/VLSIC.2007.4342746)]
+
+
+![image-2026-12-29_12-32](clock-dist/image-2026-12-29_12-32.png)
+
 
 
 ## Standing Wave Based Clock Distribution

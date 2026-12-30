@@ -8,6 +8,12 @@ mathjax: true
 ---
 
 
+## Low capacitance current mirror
+
+Low-capacitance current mirror achieved by separating the current-tuning circuitry from the main circuit
+
+![lowcap-ibias](biasing/lowcap-ibias.svg)
+
 
 ## noise in current mirror
 

@@ -505,17 +505,17 @@ $$
 V_{\mathrm{exc},N}= \begin{cases} V_{\mathrm{AVSS}}-V_{\mathrm{MID}}, & \mathrm{SEL}=1\\ V_{\mathrm{MID}}-V_{\mathrm{MID}}=0, & \mathrm{SEL}=0 \end{cases}
 $$
 
-With $V_{\mathrm{AVSS}}=0$ and $V_{\mathrm{MID}}=V_{\mathrm{AVDD}}/2$,
+With $V_{\mathrm{SS}}=0$ and $V_{\mathrm{MID}}=V_{\mathrm{DD}}/2$,
 
 | SEL  | Upper excitation         | Lower excitation         |
 | ---- | ------------------------ | ------------------------ |
 | 0    | $0$                    | $0$                    |
-| 1    | $+V_{\mathrm{AVDD}}/2$ | $-V_{\mathrm{AVDD}}/2$ |
+| 1    | $+V_{\mathrm{DD}}/2$ | $-V_{\mathrm{DD}}/2$ |
 
 Therefore, the upper half-circuit is equivalent to a conventional R–2R DAC with
 
 $$
-\boxed{V_{\mathrm{REF}}=\frac{V_{\mathrm{AVDD}}}{2}}
+\boxed{V_{\mathrm{REF}}=\frac{V_{\mathrm{DD}}}{2}}
 $$
 
 plus the additional bias branch and output termination

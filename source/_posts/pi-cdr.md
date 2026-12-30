@@ -532,6 +532,10 @@ $$
 
 
 
+## PI INL/DNL simulation
+
+*TODO* &#128197;
+
 
 
 ## reference

@@ -483,6 +483,54 @@ $$
 
 
 
+---
+
+> Guerber, J., Venkatram, H., Gande, M., & Moon, U. (2013). Ternary R2R DAC design for improved energy efficiency. *Electronics Letters, 49*, 329-330. [[https://sci-hub.ru/10.1049/EL.2012.4224](https://sci-hub.ru/10.1049/EL.2012.4224)]
+>
+> Lim, B., Kim, D. and Yoo, C. (2020), Voltage-mode PAM4 driver with differential ternary R-2R DAC architecture. Electron. Lett., 56: 431-432. https://doi.org/10.1049/el.2019.3863 [[https://ietresearch.onlinelibrary.wiley.com/doi/10.1049/el.2019.3863](https://ietresearch.onlinelibrary.wiley.com/doi/10.1049/el.2019.3863)]
+
+<span style="color:white; background-color:black">**symmetric differential voltage-mode R–2R DAC**</span>
+
+![image-20261230213123775](biasing/image-20261230213123775.png)
+
+Taking $V_{\mathrm{MID}}$ as the virtual ground, the upper ladder excitation is
+
+$$
+V_{\mathrm{exc},P}= \begin{cases} V_{\mathrm{AVDD}}-V_{\mathrm{MID}}, & \mathrm{SEL}=1\\ V_{\mathrm{MID}}-V_{\mathrm{MID}}=0, & \mathrm{SEL}=0 \end{cases}
+$$
+
+Similarly, for the lower ladder,
+
+$$
+V_{\mathrm{exc},N}= \begin{cases} V_{\mathrm{AVSS}}-V_{\mathrm{MID}}, & \mathrm{SEL}=1\\ V_{\mathrm{MID}}-V_{\mathrm{MID}}=0, & \mathrm{SEL}=0 \end{cases}
+$$
+
+With $V_{\mathrm{AVSS}}=0$ and $V_{\mathrm{MID}}=V_{\mathrm{AVDD}}/2$,
+
+| SEL  | Upper excitation         | Lower excitation         |
+| ---- | ------------------------ | ------------------------ |
+| 0    | $0$                    | $0$                    |
+| 1    | $+V_{\mathrm{AVDD}}/2$ | $-V_{\mathrm{AVDD}}/2$ |
+
+Therefore, the upper half-circuit is equivalent to a conventional R–2R DAC with
+
+$$
+\boxed{V_{\mathrm{REF}}=\frac{V_{\mathrm{AVDD}}}{2}}
+$$
+
+plus the additional bias branch and output termination
+
+Remember to **restore the common-mode voltage** after calculating the half-circuit output.
+
+$$\begin{align}
+V_{Px}&=V_{\mathrm{MID}}+v_{Px}\\
+V_{Nx}&=V_{\mathrm{MID}}-v_{Px}\\
+\end{align}$$
+
+
+
+
+
 ## Programmable Voltage Dividers
 
 > C. Mangelsdorf, "Divider Magic [Shop Talk: What You Didn’t Learn in School]," in *IEEE Solid-State Circuits Magazine*, vol. 17, no. 3, pp. 18-25, Summer 2025 [[https://sci-net.xyz/10.1109/MSSC.2025.3582351](https://sci-net.xyz/10.1109/MSSC.2025.3582351)]

@@ -729,6 +729,8 @@ $$
 $$
 which need **1 subtraction** and **2 multiplication**
 
+![image-20261231235406631](eq-cdr/image-20261231235406631.png)
+
 ![image-20261205143353350](eq-cdr/image-20261205143353350.png)
 
 In [US8693596B1](https://patents.google.com/patent/US8693596B1/en?utm_source=chatgpt.com), Eq. (1) is the conventional Mueller–Muller TED:
@@ -743,7 +745,7 @@ $$
 \boxed{\varepsilon'_n=y_n(d_{n-1}-d_{n+1})}
 $$
 
-Here, $y_n$ is the **multibit received sample**, and $d_n\in\{-1,+1\}$ is the hard decision. [Google Patents](https://patents.google.com/patent/US8693596B1/en?utm_source=chatgpt.com)
+Here, $y_n$ is the **multibit received sample**, and $d_n\in\{-1,+1\}$ is the hard decision
 
 Under stationarity,
 

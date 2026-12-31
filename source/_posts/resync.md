@@ -131,10 +131,9 @@ mathjax: true
 
 
 
+---
 
-
-
-## DFF Simulation
+<span style="color:white; background-color:black">**DFF Simulation**</span>
 
 ![image-20250815012602436](resync/image-20250815012602436.png)
 
@@ -177,10 +176,13 @@ In fact, one popular definition says that if the output of a *flip-flop* changes
 
 
 
+---
 
-## Synchronizer effect – latency uncertainty
+<span style="color:white; background-color:black">**latency uncertainty effect**</span>
 
 ![image-20250814202542548](resync/image-20250814202542548.png)
+
+
 
 ## Reset Synchronizer
 
@@ -403,3 +405,6 @@ Matt Venn. Inside a flip-flop: exploring metastability [[https://zerotoasiccours
 
 Amr Adel Mohammady. Clock Domain Crossing [[linkedin](https://www.linkedin.com/posts/amradelm_clock-domain-crossing-all-parts-activity-7245373317526818816-tiO8?utm_source=share&utm_medium=member_desktop&rcm=ACoAAD-cuiIBDJ62eh9q3qTSSdslYXr-XMd8TGw)]
 
+N. Sharif, N. Ramzan, F. K. Lodhi, O. Hasan and S. R. Hasan, "Quantitative analysis of State-of-the-Art synchronizers: Clock domain crossing perspective," *2011 7th International Conference on Emerging Technologies*, Islamabad, Pakistan, 2011, pp. 1-6 [[https://sci-hub.ru/10.1109/ICET.2011.6048485](https://sci-hub.ru/10.1109/ICET.2011.6048485)]
+
+N. H. E. Weste and D. M. Harris, *CMOS VLSI Design: A Circuits and Systems Perspective*, 4th ed. Boston, MA, USA: Addison-Wesley, 2011.

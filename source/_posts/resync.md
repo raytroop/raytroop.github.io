@@ -9,6 +9,14 @@ mathjax: true
 
 
 
+<span style="background-color:yellow">*Only synchronize a signal **once** per clock domain*</span>
+
+
+
+---
+
+
+
 ![image-20250814200158666](resync/image-20250814200158666.png)
 
 
@@ -218,7 +226,116 @@ The way most of the designs have been modelled needs asynchronous reset assertio
 
 ![image-20261219152407298](resync/image-20261219152407298.png)
 
+
+
+## Gray Encoder
+> September 30, 2014 by EDN, Clock Domain Crossing Techniques & Synchronizers [[https://www.edn.com/synchronizer-techniques-for-multi-clock-domain-socs-fpgas/](https://www.edn.com/synchronizer-techniques-for-multi-clock-domain-socs-fpgas/)]
+>
+> SpyGlass® CDC Customer Training Release 5.1.0 [[https://www.myfpga.cn/zb_users/upload/2022/09/202209121662916142108366.pdf](https://www.myfpga.cn/zb_users/upload/2022/09/202209121662916142108366.pdf)]
+
+**Gray encoding for multi bits signal (data coherency)**
+
+In order to synchronize multi bit signal using 2 flip flop synchronizer method, only a single bit change must be guaranteed at a particular clock cycle. This can be achieved by **gray encoding**
+
+![contenteetimes-images-01mdunn-ic-synctechf7](resync/contenteetimes-images-01mdunn-ic-synctechf7.webp)
+
+![contenteetimes-images-01mdunn-ic-synctechf8](resync/contenteetimes-images-01mdunn-ic-synctechf8.webp)
+
+![image-20261231200836462](resync/image-20261231200836462.png)
+
+
+
+## Recirculation Mux Synchronizer
+
+> December 24, 2007 by EDN, Understanding Clock Domain Crossing Issues [[https://www.edn.com/understanding-clock-domain-crossing-issues/](https://www.edn.com/understanding-clock-domain-crossing-issues/)]
+>
+> IN3160 IN4160 Metastability and Clock domain crossing [[https://www.uio.no/studier/emner/matnat/ifi/IN3160/v23/forelesninger/in3160-clock-domains.pdf](https://www.uio.no/studier/emner/matnat/ifi/IN3160/v23/forelesninger/in3160-clock-domains.pdf)]
+
+**Problem**: Using 2DFF (double flopping) synchronizer for data wider than 1-bit may lead to functional error – Some bits arrive before others
+
+![media-1071287-apafig7](resync/media-1071287-apafig7.webp)
+
+<span style="background-color:yellow">***Data coherency** is lost in this case*</span>
+
+**Solution**: A control signal **EN**, generated in the source domain is synchronized in the destination domain using a multi-flop synchronizer.
+
 ![image-20261219152417872](resync/image-20261219152417872.png)
+
+
+
+![media-1071289-apafig8](resync/media-1071289-apafig8.webp)
+
+
+
+![image-20261231190328484](resync/image-20261231190328484.png)
+
+
+
+---
+
+
+
+![image-20261231200558350](resync/image-20261231200558350.png)
+
+![recirculation-mux-timing](resync/recirculation-mux-timing.svg)
+
+
+
+---
+
+<span style="color:white; background-color:black">**Enable Synchronizer**</span>
+
+![image-20261231190256143](resync/image-20261231190256143.png)
+
+
+
+
+
+## Edge-detecting Synchronizer
+
+> F. Meddi, **notes on synchronizer** [[https://www.roma1.infn.it/~meddif/ElettronicaDigitale-MaterialeDidattico/note_su_sincronizzatore_191117.pdf](https://www.roma1.infn.it/~meddif/ElettronicaDigitale-MaterialeDidattico/note_su_sincronizzatore_191117.pdf)]
+>
+> Synchronization and Edge-detection [[https://www.doulos.com/knowhow/fpga/synchronization-and-edge-detection/](https://www.doulos.com/knowhow/fpga/synchronization-and-edge-detection/)]
+
+synchronous notification of an asynchronous edge
+
+![image-20261231202018576](resync/image-20261231202018576.png)
+
+![img](resync/edge_detect.gif)
+
+
+
+
+
+---
+
+ combine the **edge-detecting synchronizer** with the **recirculation MUX synchroniz**
+
+| `clk2` edge | C1   | C2   | RISE  | Operation     |
+| ----------- | ---- | ---- | ----- | ------------- |
+| E1          | 0    | 0    | 0     | Hold A        |
+| E2          | 0    | 0    | 0     | Hold A        |
+| E3          | 1    | 0    | **1** | **Capture B** |
+| E4          | 1    | 1    | 0     | Hold B        |
+| E5          | 1    | 1    | 0     | Hold B        |
+
+![edge-detect-mux](resync/edge-detect-mux.svg)
+
+![rising-edge](resync/rising-edge.svg)
+
+
+
+## Pulse synchronizer
+
+> F. Meddi, **notes on synchronizer** [[https://www.roma1.infn.it/~meddif/ElettronicaDigitale-MaterialeDidattico/note_su_sincronizzatore_191117.pdf](https://www.roma1.infn.it/~meddif/ElettronicaDigitale-MaterialeDidattico/note_su_sincronizzatore_191117.pdf)]
+>
+> Synchronizers & Clock Domain Crossing [[https://chipverify.com/digital-fundamentals/synchronizers-clock-domain-crossing](https://chipverify.com/digital-fundamentals/synchronizers-clock-domain-crossing)]
+
+motivation: A one-cycle pulse from a fast domain can fall entirely between two edges of a slow clock and be missed.
+
+![image-20261231231818629](resync/image-20261231231818629.png)
+
+![Toggle synchronizer: a toggle flip-flop in the clk_a domain flips once per source pulse, the level passes through two clk_b flops and one more register, and an XOR of the last two samples produces one clk_b pulse per change, shown with waveforms](resync/8.6-toggle-synchronizer.svg)
 
 ## Recovery and Removal
 

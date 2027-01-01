@@ -1475,6 +1475,9 @@ def simulate(td_ui: int, kp: float, ki: float):
 ![image-20260831231004522](eq-cdr/image-20260831231004522.png)
 
 
+## CTLE/AGC/Slicer adaptation in RX
+
+AGC block may be used to ensure that amplitudes of analog signal are neither too low nor too high for input to ADC to ensure an acceptable quantization error during operation of ADC
 
 
 

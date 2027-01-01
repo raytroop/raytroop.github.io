@@ -413,6 +413,12 @@ The digital outputs of an $M$-way TI-ADC are nominally staggered by one aggregat
 
 
 
+---
+
+**4x8 TI-ADC retime and 2-to-1 MUX**
+
+![align-2to1.drawio](ti-adc/align-2to1.drawio.svg)
+
 
 
 

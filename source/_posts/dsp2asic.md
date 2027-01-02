@@ -333,7 +333,7 @@ using a 3-tap **RX FFE to adaptively** generate a $1+0.5D$ response for the 1-ta
 
 ### 1+αD generation
 
-> Mike Li, Hsinho Wu, Masashi Shimanouchi, Itamar Levin, Ariel Cohen, Ilia Radashkevich Intel Sept 4th, 2023, *Reference Receiver FFE with Floating Taps in COM Methodology* [[https://www.ieee802.org/3/dj/public/23_09/lim_3dj_05_2309.pd](https://www.ieee802.org/3/dj/public/23_09/lim_3dj_05_2309.pd)]
+> Mike Li, Hsinho Wu, Masashi Shimanouchi, Itamar Levin, Ariel Cohen, Ilia Radashkevich Intel Sept 4th, 2023, *Reference Receiver FFE with Floating Taps in COM Methodology* [[https://www.ieee802.org/3/dj/public/23_09/lim_3dj_05_2309.pdf](https://www.ieee802.org/3/dj/public/23_09/lim_3dj_05_2309.pdf)]
 
 <span style="color:white; background-color:black">**Method A — Fixed partial-response target**</span>
 

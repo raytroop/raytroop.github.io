@@ -1476,10 +1476,23 @@ def simulate(td_ui: int, kp: float, ki: float):
 
 ![image-20260831231004522](eq-cdr/image-20260831231004522.png)
 
-
 ## CTLE/AGC/Slicer adaptation in RX
 
+> Oh, Kyung Suk, and Xingchao Yuan. *High Speed Signaling Jitter Modeling, Analysis, and Budgeting*. Pearson Education, 2012
+
 AGC block may be used to ensure that amplitudes of analog signal are neither too low nor too high for input to ADC to ensure an acceptable quantization error during operation of ADC
+
+
+
+---
+
+> F. Spagna *et al*., "A 78mW 11.8Gb/s serial link transceiver with adaptive RX equalization and baud-rate CDR in 32nm CMOS," *2010 IEEE International Solid-State Circuits Conference - (ISSCC)*, San Francisco, CA, USA, 2010, pp. 366-367
+
+<span style="color:white; background-color:black">**error samplers**</span>
+
+![image-20270102182109319](eq-cdr/image-20270102182109319.png)
+
+
 
 
 

@@ -407,7 +407,7 @@ a.k.a <span style="background-color:yellow">**Desired Symbol Level, Desired Sig
 
 ![image-20260313001119286](eq-cdr/image-20260313001119286.png)
 
-with $e_n = dLev_n-y_n$
+with $\textcolor{blue}{e_n = dLev_n-y_n}$
 
 $$
 dLev_{n+1} = dLev_n - \frac{\Delta_{dLev}}{2}\left(\frac{\partial e_n^2}{\partial dLev_n}\right) = dLev_n - \Delta _{dLev} e_n\left(\frac{\partial (dLev_n-y_n)}{\partial dLev_n}\right) = \color{red} dLev_n - \Delta _{dLev} e_n
@@ -420,13 +420,15 @@ $$
 
 ![image-20260312235927742](eq-cdr/image-20260312235927742.png)
 
+where $\textcolor{gray}{e[n] = r[n] - Dlev_n\cdot \text{x}[n]}$
+
 ---
 
 > Kwangho Lee, Design of Receiver with Offset Cancellation of Adaptive Equalizer and Multi-Level Baud-Rate Phase Detector; Phd thesis, August 2021.[[pdf](https://s-space.snu.ac.kr/bitstream/10371/177584/1/000000167211.pdf)]
 
 ![image-20260312221305468](eq-cdr/image-20260312221305468.png)
 
-where $e[n] = d[n] - Dlev_n\cdot \text{tx}[n]$
+where $\textcolor{gray}{e[n] = d[n] - Dlev_n\cdot \text{x}[n]}$
 
 ![image-20260312215652390](eq-cdr/image-20260312215652390.png)
 

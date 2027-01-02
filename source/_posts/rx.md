@@ -221,7 +221,8 @@ f_{\mathrm{c,on-chip}} =
 $$
 
 
----
+
+### analog domain compenstaion
 
 > M. Pisati *et al*., "6.3 A Sub-250mW 1-to-56Gb/s Continuous-Range PAM-4 42.5dB IL ADC/DAC-Based Transceiver in 7nm FinFET," *2019 IEEE International Solid-State Circuits Conference - (ISSCC)*, San Francisco, CA, USA, 2019, pp. 116-118 [[https://sci-hub.ru/10.1109/ISSCC.2019.8662428](https://sci-hub.ru/10.1109/ISSCC.2019.8662428)]
 >
@@ -231,23 +232,58 @@ $$
 >
 > S. P. Kotagiri and A. V. Malipatil, “Adaptation of gain of baseline wander signal,” U.S. Patent 9 306 775, Apr. 5, 2016. [[https://patents.google.com/patent/US9306775B1/en](https://patents.google.com/patent/US9306775B1/en)]
 
-<span style="color:white; background-color:black">**compenstaion in analog domain**</span>
-
 ![image-20261128223418886](rx/image-20261128223418886.png)
 
-![image-20261128224338211](rx/image-20261128224338211.png)
 
-![image-20261128224353198](rx/image-20261128224353198.png)
+
+![image-20270102151345366](rx/image-20270102151345366.png)
+
+
+
+
+
+### digtal domain compenstaion
+
+> C. Liu, Y. Chen, Y. Guo and J. Wu, "A Fully Digital Baseline Wander Compensation Method in ADC-Based High-Speed Serdes Receiver," *2025 IEEE 68th International Midwest Symposium on Circuits and Systems (MWSCAS)*, Lansing/E. Lansing, MI, USA, 2025, pp. 961-965 [[https://sci-net.xyz/10.1109/MWSCAS53549.2025.11244440](https://sci-net.xyz/10.1109/MWSCAS53549.2025.11244440)]
+>
+> Y.-S. Chang, "Method and apparatus for baseline wander compensation in Ethernet application," U.S. Patent 8 107 573 B2, Jan. 31, 2012 [[https://patents.google.com/patent/US8107573B2/en](https://patents.google.com/patent/US8107573B2/en)]
+>
+> Baek, Jae Hyun, Ju Hyung Hong, Myung Hoon Sunwoo and Kyung U. Kim. “Efficient digital baseline wander algorithm and its architecture for fast Ethernet.” *IEEE Workshop onSignal Processing Systems, 2004. SIPS 2004.* (2004): 136-141. [[https://sci-hub.ru/10.1109/SIPS.2004.1363038](https://sci-hub.ru/10.1109/SIPS.2004.1363038)]
+>
+> S. A. Raghavan, "Digital baseline wander correction circuit," U.S. Patent 6,415,003 B1, Jul. 2, 2002. [[https://patents.google.com/patent/US6415003B1/en](https://patents.google.com/patent/US6415003B1/en)]
+
+![image-20270102163240941](rx/image-20270102163240941.png)
+
+<span style="color:white; background-color:black">**Error-based BLW estimation**</span>
+$$
+\boxed{V_{\mathrm{comp}}=\operatorname{LPF}(d-x)}
+$$
+
+The error itself contains amplitude information
+
+![image-20270102160924093](rx/image-20270102160924093.png)
+
+$$\begin{align}
+y_k &= x_k + B_k \\
+B_{k+1} &= B_{k} + \mu _b \sum_{n=0}^{N} e_n
+\end{align}$$
+
+Shift-average filtering usually refers to a moving average (MA) filter
 
 
 
 ---
 
-> C. Liu, Y. Chen, Y. Guo and J. Wu, "A Fully Digital Baseline Wander Compensation Method in ADC-Based High-Speed Serdes Receiver," *2025 IEEE 68th International Midwest Symposium on Circuits and Systems (MWSCAS)*, Lansing/E. Lansing, MI, USA, 2025, pp. 961-965 [[https://sci-net.xyz/10.1109/MWSCAS53549.2025.11244440](https://sci-net.xyz/10.1109/MWSCAS53549.2025.11244440)]
+> X. Zhang, D. Huang, J. Su, and C. Palusa, “Baseline wander correction gain adaptation,” U.S. Patent 9,917,607 B1, Mar. 13, 2018. [[https://patents.google.com/patent/US9917607B1/en](https://patents.google.com/patent/US9917607B1/en)]
 
-<span style="color:white; background-color:black">**compenstaion in digtal domain**</span>
+<span style="color:white; background-color:black">**Decision-based BLW reconstruction**</span>
+$$
+\boxed{V_{\mathrm{comp}}=G_{\mathrm{BLW}}\operatorname{LPF}(d)}
+$$
 
+The decisions contain polarity and pattern information, but their physical voltage scale has been lost through slicing. Therefore, $G_{\mathrm{BLW}}$ must be determined separately
 
+![image-20270102160316925](rx/image-20270102160316925.png)
 
 
 
@@ -281,7 +317,7 @@ The bypass capacitor provide a low-impedance path to ground for common-mode nois
 
 <span style="background-color:yellow">Moreover, the bypass capacitor is essential to improve $S_{CC11}$</span>
 
-
+To establish a well-defined DC bias when the differential inputs (RXP/N) are floating, a large-value resistor can be placed in parallel with the bypass capacitor
 
 ---
 

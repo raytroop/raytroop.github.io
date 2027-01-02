@@ -570,6 +570,22 @@ Because a NOR SR latch is active-high ($S=1$ sets $Q=1$; $R=1$ resets $Q=0$; $S=
 
 ![freqX2_timing.drawio](divider/freqX2_timing.drawio.svg)
 
+
+
+---
+
+<span style="color:white; background-color:black">**cross-coupled NOR-based SR latch**</span>
+
+**RST** is useful when both clocks are initially low
+
+- With both inputs and `RST` initially low, the DC operating point converged to on startup ambiguity
+
+![sr-reset](divider/sr-reset.svg)
+
+![NOR-latch-8T](divider/NOR-latch-8T.svg)
+
+
+
 ## reference
 
 B. Razavi, "The Design of a Millimeter-Wave Frequency Divider [The Analog Mind]," in *IEEE Solid-State Circuits Magazine*, vol. 14, no. 4, pp. 6-16, Fall 2022 [[https://www.seas.ucla.edu/brweb/papers/Journals/BR_SSCM_Fall_2022.pdf](https://www.seas.ucla.edu/brweb/papers/Journals/BR_SSCM_Fall_2022.pdf)]
